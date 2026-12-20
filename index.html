@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="fr">
 <head>
@@ -29,133 +30,495 @@
 
   <script src="app.js" defer></script>
 </head>
-  
+
 <body data-page="index">
+
 <a class="skip-link" href="#contenu">Aller au contenu</a>
+
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M11 33V11h12a8 8 0 0 1 0 16H11"/><path d="M23 27h10"/></svg></span>
-      <span class="brand-copy"><strong>Pont'o'Informatique</strong><small>Assistance & services numériques</small></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <path d="M11 33V11h12a8 8 0 0 1 0 16H11"/>
+          <path d="M23 27h10"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>Pont'o'Informatique</strong>
+        <small>Assistance & services numériques</small>
+      </span>
     </a>
+
     <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Ouvrir le menu">
       <span></span><span></span><span></span>
     </button>
+
     <nav class="site-nav" id="navlinks" aria-label="Navigation principale" inert>
       <a href="index.html" data-page="index">Accueil</a>
       <a href="services.html" data-page="services">Services</a>
       <a href="contact.html" data-page="contact">Contact</a>
       <a class="mobile-nav-cta" href="reservation.html">Demander une intervention <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="button button-primary header-cta" href="reservation.html">Demander une intervention <span aria-hidden="true">↗</span></a>
+
+    <a class="button button-primary header-cta" href="reservation.html">
+      Demander une intervention <span aria-hidden="true">↗</span>
+    </a>
   </div>
 </header>
+
 <main id="contenu">
 
-<section class="hero hero-home">
-  <div class="container hero-grid">
-    <div class="hero-copy reveal">
-      <p class="eyebrow"><span class="eyebrow-line"></span> Assistance informatique de proximité</p>
-      <h1>Votre informatique.<br><span class="gradient-text">Entre de bonnes mains.</span></h1>
-      <p class="hero-lead">Dépannage, installation et accompagnement numérique. Chaque demande est étudiée pour comprendre votre situation et définir une prise en charge adaptée.</p>
-      <div class="button-row">
-        <a class="button button-primary" href="reservation.html">Demander une intervention <span aria-hidden="true">↗</span></a>
-        <a class="button button-secondary" href="services.html">Découvrir nos services</a>
+  <!-- HERO -->
+  <section class="hero hero-home">
+    <div class="container hero-grid">
+
+      <div class="hero-copy reveal">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          Assistance informatique de proximité
+        </p>
+
+        <h1>
+          Votre informatique.<br>
+          <span class="gradient-text">Entre de bonnes mains.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Pont'o'Informatique propose des services de dépannage,
+          d'installation et d'assistance informatique à Pontault-Combault
+          et dans les communes voisines. Chaque demande est étudiée
+          pour définir une solution adaptée à votre situation.
+        </p>
+
+        <div class="button-row">
+          <a class="button button-primary" href="reservation.html">
+            Demander une intervention <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href="services.html">
+            Découvrir nos services
+          </a>
+        </div>
+
+        <div class="hero-proof">
+          <span><i></i> Sur demande et selon faisabilité</span>
+          <span><i></i> Modalités discutées en amont</span>
+        </div>
       </div>
-      <div class="hero-proof"><span><i></i> Sur demande et selon faisabilité</span><span><i></i> Modalités discutées en amont</span></div>
-    </div>
-    <div class="hero-art reveal" aria-label="Illustration stylisée d'un ordinateur et d'une interface de diagnostic" role="img">
-      <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-      <div class="hero-device">
-        <div class="device-top"><span></span><span></span><span></span><b>PO / SYSTEM VIEW</b></div>
-        <div class="device-screen">
-          <div class="screen-sidebar"><span class="sidebar-logo">P</span><i></i><i></i><i></i><i></i></div>
-          <div class="screen-main"><div class="screen-heading"><span>Diagnostic</span><small>APERÇU INTERFACE</small></div>
-            <div class="screen-status"><span class="status-ring">✓</span><div><strong>Analyse structurée</strong><small>Comprendre avant d'agir</small></div></div>
-            <div class="screen-lines"><i></i><i></i><i></i></div>
-            <div class="screen-bottom"><span>Équipement</span><b>PC / Système</b></div>
+
+      <div class="hero-art reveal" aria-label="Illustration stylisée d'un ordinateur et d'une interface de diagnostic" role="img">
+        <div class="art-glow"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+
+        <div class="hero-device">
+          <div class="device-top">
+            <span></span><span></span><span></span>
+            <b>PO / SYSTEM VIEW</b>
           </div>
-        </div><div class="device-base"></div>
+
+          <div class="device-screen">
+            <div class="screen-sidebar">
+              <span class="sidebar-logo">P</span>
+              <i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="screen-main">
+              <div class="screen-heading">
+                <span>Diagnostic</span>
+                <small>APERÇU INTERFACE</small>
+              </div>
+
+              <div class="screen-status">
+                <span class="status-ring">✓</span>
+                <div>
+                  <strong>Analyse structurée</strong>
+                  <small>Comprendre avant d'agir</small>
+                </div>
+              </div>
+
+              <div class="screen-lines">
+                <i></i><i></i><i></i>
+              </div>
+
+              <div class="screen-bottom">
+                <span>Équipement</span>
+                <b>PC / Système</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-base"></div>
+        </div>
+
+        <div class="float-chip chip-diagnostic">
+          <span class="chip-icon">⌕</span>
+          <span>
+            <b>Diagnostic</b>
+            <small>Identifier le besoin</small>
+          </span>
+        </div>
+
+        <div class="float-chip chip-support">
+          <span class="chip-icon">⌁</span>
+          <span>
+            <b>Accompagnement</b>
+            <small>Une approche adaptée</small>
+          </span>
+        </div>
+
+        <div class="art-caption">
+          <span></span> TECH SUPPORT · LOCAL SERVICE
+        </div>
       </div>
-      <div class="float-chip chip-diagnostic"><span class="chip-icon">⌕</span><span><b>Diagnostic</b><small>Identifier le besoin</small></span></div>
-      <div class="float-chip chip-support"><span class="chip-icon">⌁</span><span><b>Accompagnement</b><small>Une approche adaptée</small></span></div>
-      <div class="art-caption"><span></span> TECH SUPPORT · LOCAL SERVICE</div>
-    </div>
-  </div>
-  <div class="container hero-bottom-line"><span>01 / 04</span><span>Un besoin clair. Une démarche structurée.</span><span>77340 · Seine-et-Marne</span></div>
-</section>
 
-<section class="section section-services" id="services">
-  <div class="container">
-    <div class="section-heading heading-split reveal"><div><p class="eyebrow">Nos domaines d'intervention</p><h2>Des solutions pour<br><span class="gradient-text">votre quotidien numérique.</span></h2></div><p>Du dépannage à la création web, découvrez les domaines dans lesquels Pont'o'Informatique peut étudier votre besoin.</p></div>
-    <div class="service-grid">
-      <a class="service-card service-card-featured reveal" href="services.html#assistance"><span class="card-index">01 / ASSISTANCE</span><span class="service-icon">⌘</span><h3>Dépannage & diagnostic</h3><p>Comprendre les dysfonctionnements et identifier les pistes de résolution adaptées.</p><span class="card-link">Explorer la catégorie <b>↗</b></span></a>
-      <a class="service-card reveal" href="services.html#systemes"><span class="card-index">02 / SYSTÈMES</span><span class="service-icon">▣</span><h3>Installation & systèmes</h3><p>Installation et configuration de Windows, Linux et de logiciels compatibles.</p><span class="card-link">Explorer la catégorie <b>↗</b></span></a>
-      <a class="service-card reveal" href="services.html#optimisation"><span class="card-index">03 / PERFORMANCE</span><span class="service-icon">✳</span><h3>Nettoyage & optimisation</h3><p>Entretien logiciel, analyse de sécurité et amélioration des performances.</p><span class="card-link">Explorer la catégorie <b>↗</b></span></a>
-      <a class="service-card reveal" href="services.html#donnees"><span class="card-index">04 / DONNÉES</span><span class="service-icon">◫</span><h3>Données & sauvegardes</h3><p>Organisation de sauvegardes et étude des possibilités de récupération.</p><span class="card-link">Explorer la catégorie <b>↗</b></span></a>
-      <a class="service-card reveal" href="services.html#reseaux"><span class="card-index">05 / CONNECTIVITÉ</span><span class="service-icon">⌁</span><h3>Réseaux & périphériques</h3><p>Configuration Wi-Fi, réseau local, imprimantes et équipements associés.</p><span class="card-link">Explorer la catégorie <b>↗</b></span></a>
-      <a class="service-card reveal" href="services.html#web"><span class="card-index">06 / CRÉATION</span><span class="service-icon">&lt;/&gt;</span><h3>Création web</h3><p>Conception et amélioration de sites internet selon votre projet.</p><span class="card-link">Explorer la catégorie <b>↗</b></span></a>
     </div>
-    <div class="section-action reveal"><a class="text-link" href="services.html">Voir le détail de toutes les prestations <span>↗</span></a></div>
-  </div>
-</section>
 
-<section class="section section-muted">
-  <div class="container">
-    <div class="section-heading reveal"><p class="eyebrow">L'approche Pont'o'Informatique</p><h2>Une relation fondée sur<br><span class="gradient-text">la clarté et l'adaptation.</span></h2><p>Chaque situation est différente. L'objectif est de comprendre le besoin avant de définir la suite.</p></div>
-    <div class="method-grid">
-      <article class="method-card reveal"><span class="method-number">01</span><span class="method-symbol">◈</span><h3>Solutions adaptées</h3><p>La demande est étudiée selon le matériel, le problème rencontré et le résultat recherché.</p></article>
-      <article class="method-card method-featured reveal"><span class="method-number">02</span><span class="method-symbol">⌖</span><h3>Proximité</h3><p>Une activité basée à Pontault-Combault, avec des possibilités à étudier dans les communes voisines.</p></article>
-      <article class="method-card reveal"><span class="method-number">03</span><span class="method-symbol">≋</span><h3>Communication claire</h3><p>Les conditions, le tarif et les modalités sont discutés avant toute éventuelle intervention.</p></article>
-      <article class="method-card reveal"><span class="method-number">04</span><span class="method-symbol">✳</span><h3>Accompagnement personnalisé</h3><p>Une démarche ajustée à chaque situation, sans solution standard imposée.</p></article>
+    <div class="container hero-bottom-line">
+      <span>01 / 04</span>
+      <span>Un besoin clair. Une démarche structurée.</span>
+      <span>77340 · Seine-et-Marne</span>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-heading heading-split reveal"><div><p class="eyebrow">Un déroulement lisible</p><h2>De la demande<br><span class="gradient-text">à l'intervention.</span></h2></div><p>Quatre étapes pour avancer de manière compréhensible, sans promesse de disponibilité automatique.</p></div>
-    <div class="steps-grid">
-      <article class="step-card reveal"><span class="step-number">01</span><div class="step-rule"></div><h3>Vous expliquez</h3><p>Vous présentez le besoin, l'équipement et les symptômes observés.</p></article>
-      <article class="step-card reveal"><span class="step-number">02</span><div class="step-rule"></div><h3>La demande est étudiée</h3><p>Les informations permettent d'évaluer les pistes et la faisabilité.</p></article>
-      <article class="step-card reveal"><span class="step-number">03</span><div class="step-rule"></div><h3>Les conditions sont convenues</h3><p>Les modalités et le tarif sont discutés avant de planifier quoi que ce soit.</p></article>
-      <article class="step-card reveal"><span class="step-number">04</span><div class="step-rule"></div><h3>L'intervention peut être organisée</h3><p>Elle intervient uniquement après accord sur les conditions convenues.</p></article>
+  <!-- SERVICES -->
+  <section class="section section-services" id="services">
+    <div class="container">
+
+      <div class="section-heading heading-split reveal">
+        <div>
+          <p class="eyebrow">Nos domaines d'intervention</p>
+          <h2>
+            Des solutions pour<br>
+            <span class="gradient-text">votre quotidien numérique.</span>
+          </h2>
+        </div>
+
+        <p>
+          Du dépannage à la création web, découvrez les domaines
+          dans lesquels Pont'o'Informatique peut étudier votre besoin.
+        </p>
+      </div>
+
+      <div class="service-grid">
+
+        <a class="service-card service-card-featured reveal" href="services.html#assistance">
+          <span class="card-index">01 / ASSISTANCE</span>
+          <span class="service-icon">⌘</span>
+          <h3>Dépannage & diagnostic</h3>
+          <p>Comprendre les dysfonctionnements et identifier les pistes de résolution adaptées.</p>
+          <span class="card-link">Explorer la catégorie <b>↗</b></span>
+        </a>
+
+        <a class="service-card reveal" href="services.html#systemes">
+          <span class="card-index">02 / SYSTÈMES</span>
+          <span class="service-icon">▣</span>
+          <h3>Installation & systèmes</h3>
+          <p>Installation et configuration de Windows, Linux et de logiciels compatibles.</p>
+          <span class="card-link">Explorer la catégorie <b>↗</b></span>
+        </a>
+
+        <a class="service-card reveal" href="services.html#optimisation">
+          <span class="card-index">03 / PERFORMANCE</span>
+          <span class="service-icon">✳</span>
+          <h3>Nettoyage & optimisation</h3>
+          <p>Entretien logiciel, analyse de sécurité et amélioration des performances.</p>
+          <span class="card-link">Explorer la catégorie <b>↗</b></span>
+        </a>
+
+        <a class="service-card reveal" href="services.html#donnees">
+          <span class="card-index">04 / DONNÉES</span>
+          <span class="service-icon">◫</span>
+          <h3>Données & sauvegardes</h3>
+          <p>Organisation de sauvegardes et étude des possibilités de récupération.</p>
+          <span class="card-link">Explorer la catégorie <b>↗</b></span>
+        </a>
+
+        <a class="service-card reveal" href="services.html#reseaux">
+          <span class="card-index">05 / CONNECTIVITÉ</span>
+          <span class="service-icon">⌁</span>
+          <h3>Réseaux & périphériques</h3>
+          <p>Configuration Wi-Fi, réseau local, imprimantes et équipements associés.</p>
+          <span class="card-link">Explorer la catégorie <b>↗</b></span>
+        </a>
+
+        <a class="service-card reveal" href="services.html#web">
+          <span class="card-index">06 / CRÉATION</span>
+          <span class="service-icon">&lt;/&gt;</span>
+          <h3>Création web</h3>
+          <p>Conception et amélioration de sites internet selon votre projet.</p>
+          <span class="card-link">Explorer la catégorie <b>↗</b></span>
+        </a>
+
+      </div>
+
+      <div class="section-action reveal">
+        <a class="text-link" href="services.html">
+          Voir le détail de toutes les prestations <span>↗</span>
+        </a>
+      </div>
+
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section section-muted">
-  <div class="container mode-layout">
-    <div class="section-heading reveal"><p class="eyebrow">Modalités possibles</p><h2>Le bon format,<br><span class="gradient-text">selon votre situation.</span></h2><p>Le mode de prise en charge dépend de la nature du problème, de l'équipement et de la faisabilité.</p></div>
-    <div class="mode-list">
-      <article class="mode-item reveal"><span class="mode-icon">▣</span><div><h3>Dépôt du matériel</h3><p>Prise en charge de l'équipement selon les modalités convenues au préalable.</p></div><span class="mode-arrow">↗</span></article>
-      <article class="mode-item reveal"><span class="mode-icon">⌂</span><div><h3>Intervention à domicile</h3><p>Envisageable sur rendez-vous lorsque la situation le nécessite et que le déplacement est possible.</p></div><span class="mode-arrow">↗</span></article>
-      <article class="mode-item reveal"><span class="mode-icon">⌁</span><div><h3>Assistance à distance</h3><p>Possible pour certains problèmes logiciels, avec votre accord et lorsque cela est adapté.</p></div><span class="mode-arrow">↗</span></article>
+  <!-- APPROCHE -->
+  <section class="section section-muted">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">L'approche Pont'o'Informatique</p>
+        <h2>
+          Une relation fondée sur<br>
+          <span class="gradient-text">la clarté et l'adaptation.</span>
+        </h2>
+        <p>
+          Chaque situation est différente. L'objectif est de comprendre
+          le besoin avant de définir la suite.
+        </p>
+      </div>
+
+      <div class="method-grid">
+
+        <article class="method-card reveal">
+          <span class="method-number">01</span>
+          <span class="method-symbol">◈</span>
+          <h3>Solutions adaptées</h3>
+          <p>La demande est étudiée selon le matériel, le problème rencontré et le résultat recherché.</p>
+        </article>
+
+        <article class="method-card method-featured reveal">
+          <span class="method-number">02</span>
+          <span class="method-symbol">⌖</span>
+          <h3>Proximité</h3>
+          <p>Une activité basée à Pontault-Combault, avec des possibilités à étudier dans les communes voisines.</p>
+        </article>
+
+        <article class="method-card reveal">
+          <span class="method-number">03</span>
+          <span class="method-symbol">≋</span>
+          <h3>Communication claire</h3>
+          <p>Les conditions, le tarif et les modalités sont discutés avant toute éventuelle intervention.</p>
+        </article>
+
+        <article class="method-card reveal">
+          <span class="method-number">04</span>
+          <span class="method-symbol">✳</span>
+          <h3>Accompagnement personnalisé</h3>
+          <p>Une démarche ajustée à chaque situation, sans solution standard imposée.</p>
+        </article>
+
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section section-compact">
-  <div class="container"><div class="cta-panel reveal"><div class="cta-orb"></div><div class="cta-content"><p class="eyebrow">Parlons de votre besoin</p><h2>Un problème informatique ?<br><span class="gradient-text">Commençons par en parler.</span></h2><p>Présentez votre situation pour préparer une première étude de votre demande.</p><div class="button-row"><a class="button button-primary" href="reservation.html">Préparer ma demande <span>↗</span></a><a class="button button-secondary" href="contact.html">Poser une question</a></div><small>Le formulaire est un prototype local : aucune demande n'est transmise.</small></div></div></div>
-</section>
+  <!-- DÉROULEMENT -->
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading heading-split reveal">
+        <div>
+          <p class="eyebrow">Un déroulement lisible</p>
+          <h2>
+            De la demande<br>
+            <span class="gradient-text">à l'intervention.</span>
+          </h2>
+        </div>
+
+        <p>
+          Quatre étapes pour avancer de manière compréhensible,
+          sans promesse de disponibilité automatique.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+
+        <article class="step-card reveal">
+          <span class="step-number">01</span>
+          <div class="step-rule"></div>
+          <h3>Vous expliquez</h3>
+          <p>Vous présentez le besoin, l'équipement et les symptômes observés.</p>
+        </article>
+
+        <article class="step-card reveal">
+          <span class="step-number">02</span>
+          <div class="step-rule"></div>
+          <h3>La demande est étudiée</h3>
+          <p>Les informations permettent d'évaluer les pistes et la faisabilité.</p>
+        </article>
+
+        <article class="step-card reveal">
+          <span class="step-number">03</span>
+          <div class="step-rule"></div>
+          <h3>Les conditions sont convenues</h3>
+          <p>Les modalités et le tarif sont discutés avant de planifier quoi que ce soit.</p>
+        </article>
+
+        <article class="step-card reveal">
+          <span class="step-number">04</span>
+          <div class="step-rule"></div>
+          <h3>L'intervention peut être organisée</h3>
+          <p>Elle intervient uniquement après accord sur les conditions convenues.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALITÉS -->
+  <section class="section section-muted">
+    <div class="container mode-layout">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">Modalités possibles</p>
+        <h2>
+          Le bon format,<br>
+          <span class="gradient-text">selon votre situation.</span>
+        </h2>
+        <p>
+          Le mode de prise en charge dépend de la nature du problème,
+          de l'équipement et de la faisabilité.
+        </p>
+      </div>
+
+      <div class="mode-list">
+
+        <article class="mode-item reveal">
+          <span class="mode-icon">▣</span>
+          <div>
+            <h3>Dépôt du matériel</h3>
+            <p>Prise en charge de l'équipement selon les modalités convenues au préalable.</p>
+          </div>
+          <span class="mode-arrow">↗</span>
+        </article>
+
+        <article class="mode-item reveal">
+          <span class="mode-icon">⌂</span>
+          <div>
+            <h3>Intervention à domicile</h3>
+            <p>Envisageable sur rendez-vous lorsque la situation le nécessite et que le déplacement est possible.</p>
+          </div>
+          <span class="mode-arrow">↗</span>
+        </article>
+
+        <article class="mode-item reveal">
+          <span class="mode-icon">⌁</span>
+          <div>
+            <h3>Assistance à distance</h3>
+            <p>Possible pour certains problèmes logiciels, avec votre accord et lorsque cela est adapté.</p>
+          </div>
+          <span class="mode-arrow">↗</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-compact">
+    <div class="container">
+
+      <div class="cta-panel reveal">
+        <div class="cta-orb"></div>
+
+        <div class="cta-content">
+          <p class="eyebrow">Parlons de votre besoin</p>
+
+          <h2>
+            Un problème informatique ?<br>
+            <span class="gradient-text">Commençons par en parler.</span>
+          </h2>
+
+          <p>
+            Présentez votre situation pour préparer une première étude
+            de votre demande.
+          </p>
+
+          <div class="button-row">
+            <a class="button button-primary" href="reservation.html">
+              Préparer ma demande <span>↗</span>
+            </a>
+            <a class="button button-secondary" href="contact.html">
+              Poser une question
+            </a>
+          </div>
+
+          <small>
+            Votre demande est transmise pour étude.
+            Toute intervention reste soumise à confirmation préalable.
+          </small>
+        </div>
+      </div>
+
+    </div>
+  </section>
 
 </main>
+
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
+
     <div class="footer-main">
+
       <div class="footer-identity">
         <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M11 33V11h12a8 8 0 0 1 0 16H11"/><path d="M23 27h10"/></svg></span>
-          <span class="brand-copy"><strong>Pont'o'Informatique</strong><small>Assistance & services numériques</small></span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44">
+              <path d="M11 33V11h12a8 8 0 0 1 0 16H11"/>
+              <path d="M23 27h10"/>
+            </svg>
+          </span>
+
+          <span class="brand-copy">
+            <strong>Pont'o'Informatique</strong>
+            <small>Assistance & services numériques</small>
+          </span>
         </a>
-        <p>Des solutions informatiques étudiées avec méthode, clarté et attention.</p>
+
+        <p>
+          Des solutions informatiques étudiées avec méthode,
+          clarté et attention.
+        </p>
       </div>
-      <div class="footer-column"><h2>Navigation</h2><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="reservation.html">Réservation</a></div>
-      <div class="footer-column"><h2>Prestations</h2><a href="services.html#assistance">Dépannage</a><a href="services.html#systemes">Systèmes</a><a href="services.html#optimisation">Optimisation</a><a href="services.html#reseaux">Réseaux & périphériques</a><a href="services.html#web">Création web</a></div>
-      <div class="footer-column footer-info"><h2>Informations</h2><p>Pontault-Combault et communes voisines.</p><p>Zone envisagée selon la demande et les modalités convenues.</p><a class="footer-text-link" href="contact.html">Consulter les informations pratiques <span aria-hidden="true">↗</span></a></div>
+
+      <div class="footer-column">
+        <h2>Navigation</h2>
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="reservation.html">Réservation</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Prestations</h2>
+        <a href="services.html#assistance">Dépannage</a>
+        <a href="services.html#systemes">Systèmes</a>
+        <a href="services.html#optimisation">Optimisation</a>
+        <a href="services.html#reseaux">Réseaux & périphériques</a>
+        <a href="services.html#web">Création web</a>
+      </div>
+
+      <div class="footer-column footer-info">
+        <h2>Informations</h2>
+        <p>Pontault-Combault et communes voisines.</p>
+        <p>Zone envisagée selon la demande et les modalités convenues.</p>
+        <a class="footer-text-link" href="contact.html">
+          Consulter les informations pratiques
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> Pont'o'Informatique.</span><span>Prototype de présentation — formulaires non connectés.</span></div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Pont'o'Informatique.</span>
+      <span>Les demandes sont étudiées selon leur faisabilité et les modalités convenues.</span>
+    </div>
+
   </div>
 </footer>
+
 </body>
 </html>
+```
