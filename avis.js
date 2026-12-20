@@ -1,3 +1,4 @@
+
 "use strict";
 
 (() => {
@@ -18,7 +19,8 @@
     requests: [],
     reviews: [],
     replies: [],
-    votes: new Map()
+    votes: new Map(),
+    loading: false
   };
 
   const elements = {
@@ -53,13 +55,17 @@
   }
 
   function formatDate(value) {
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "";
+
     return new Intl.DateTimeFormat("fr-FR", {
       dateStyle: "long"
-    }).format(new Date(value));
+    }).format(date);
   }
 
   function stars(value) {
-    const rating = Number(value) || 0;
+    const rating = Math.max(0, Math.min(5, Number(value) || 0));
     return "★".repeat(rating) + "☆".repeat(5 - rating);
   }
 
@@ -73,8 +79,14 @@
   }
 
   function displayName(userId) {
-    const profile = getProfile(userId);
-    return profile.full_name || "Membre";
+    return getProfile(userId).full_name || "Membre";
+  }
+
+  function isAdmin() {
+    return Boolean(
+      state.user &&
+      getProfile(state.user.id).role === "admin"
+    );
   }
 
   function badges(userId) {
@@ -110,7 +122,8 @@
   }
 
   function setLoading(message = "Chargement des avis...") {
-    elements.list.innerHTML = `<p class="reviews-loading">${escapeHTML(message)}</p>`;
+    elements.list.innerHTML =
+      `<p class="reviews-loading">${escapeHTML(message)}</p>`;
   }
 
   async function loadSession() {
@@ -208,6 +221,7 @@
     }
 
     await loadProfiles();
+
     renderReviews();
     updateSummary();
     updateReviewForm();
@@ -215,12 +229,21 @@
 
   function updateSummary() {
     const count = state.reviews.length;
+
     const average = count
-      ? state.reviews.reduce((total, review) => total + Number(review.rating), 0) / count
+      ? state.reviews.reduce(
+          (total, review) => total + Number(review.rating), 0
+        ) / count
       : 0;
 
-    elements.average.textContent = count ? average.toFixed(1).replace(".", ",") : "—";
-    elements.stars.textContent = count ? stars(Math.round(average)) : "☆☆☆☆☆";
+    elements.average.textContent = count
+      ? average.toFixed(1).replace(".", ",")
+      : "—";
+
+    elements.stars.textContent = count
+      ? stars(Math.round(average))
+      : "☆☆☆☆☆";
+
     elements.count.textContent = count
       ? `${count} avis publié${count > 1 ? "s" : ""}`
       : "Aucun avis pour le moment";
@@ -289,6 +312,46 @@
     elements.form.hidden = false;
   }
 
+  function renderReply(reply) {
+    const isAdminReply = getProfile(reply.user_id).role === "admin";
+
+    return `
+      <article class="review-reply ${isAdminReply ? "review-reply-admin" : ""}">
+        <div class="review-author-line">
+          ${avatar(reply.user_id)}
+          <div class="review-author-info">
+            <strong>${escapeHTML(displayName(reply.user_id))}</strong>
+            ${badges(reply.user_id)}
+            <time>${escapeHTML(formatDate(reply.created_at))}</time>
+          </div>
+        </div>
+
+        <p class="review-comment">${escapeHTML(reply.comment)}</p>
+
+        <div class="review-actions">
+          ${state.user ? `
+            <button type="button" data-action="reply-to-reply"
+              data-id="${escapeHTML(reply.id)}"
+              data-review="${escapeHTML(reply.review_id)}">
+              Répondre
+            </button>
+            <button type="button" data-action="report-reply"
+              data-id="${escapeHTML(reply.id)}">
+              Signaler
+            </button>
+          ` : ""}
+
+          ${isAdmin() ? `
+            <button type="button" data-action="moderate-reply"
+              data-id="${escapeHTML(reply.id)}" data-status="hidden">
+              Masquer
+            </button>
+          ` : ""}
+        </div>
+      </article>
+    `;
+  }
+
   function renderReplies(reviewId) {
     const replies = state.replies.filter(
       reply => reply.review_id === reviewId
@@ -314,49 +377,8 @@
     `;
   }
 
-  function renderReply(reply) {
-    const isAdmin = getProfile(reply.user_id).role === "admin";
-
-    return `
-      <article class="review-reply ${isAdmin ? "review-reply-admin" : ""}">
-        <div class="review-author-line">
-          ${avatar(reply.user_id)}
-          <div class="review-author-info">
-            <strong>${escapeHTML(displayName(reply.user_id))}</strong>
-            ${badges(reply.user_id)}
-            <time>${escapeHTML(formatDate(reply.created_at))}</time>
-          </div>
-        </div>
-
-        <p class="review-comment">${escapeHTML(reply.comment)}</p>
-
-        <div class="review-actions">
-          ${state.user ? `
-            <button type="button" data-action="reply-to-reply"
-              data-id="${escapeHTML(reply.id)}"
-              data-review="${escapeHTML(reply.review_id)}">
-              Répondre
-            </button>
-            <button type="button" data-action="report-reply"
-              data-id="${escapeHTML(reply.id)}">
-              Signaler
-            </button>
-          ` : ""}
-          ${isAdmin && state.user ? `
-            <button type="button" data-action="moderate-reply"
-              data-id="${escapeHTML(reply.id)}" data-status="hidden">
-              Masquer
-            </button>
-          ` : ""}
-        </div>
-      </article>
-    `;
-  }
-
   function renderReview(review) {
-    const author = displayName(review.user_id);
     const own = state.user?.id === review.user_id;
-    const admin = state.user && getProfile(state.user.id).role === "admin";
     const count = state.votes.get(review.id) || 0;
 
     return `
@@ -365,13 +387,13 @@
           <div class="review-author-line">
             ${avatar(review.user_id)}
             <div class="review-author-info">
-              <strong>${escapeHTML(author)}</strong>
+              <strong>${escapeHTML(displayName(review.user_id))}</strong>
               <div class="review-author-badges">${badges(review.user_id)}</div>
               <time>${escapeHTML(formatDate(review.created_at))}</time>
             </div>
           </div>
 
-          <div class="review-rating" aria-label="${review.rating} sur 5">
+          <div class="review-rating" aria-label="${Number(review.rating)} sur 5">
             ${stars(review.rating)}
           </div>
         </div>
@@ -395,7 +417,7 @@
             </button>
           ` : ""}
 
-          ${admin ? `
+          ${isAdmin() ? `
             <button type="button" data-action="moderate-review"
               data-id="${escapeHTML(review.id)}" data-status="hidden">
               Masquer
@@ -403,7 +425,8 @@
           ` : ""}
         </div>
 
-        <div class="review-reply-form-slot" id="reply-form-${escapeHTML(review.id)}"></div>
+        <div class="review-reply-form-slot"
+          id="reply-form-${escapeHTML(review.id)}"></div>
 
         ${renderReplies(review.id)}
       </article>
@@ -419,7 +442,9 @@
     } else if (sort === "lowest") {
       reviews.sort((a, b) => Number(a.rating) - Number(b.rating));
     } else {
-      reviews.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      reviews.sort(
+        (a, b) => new Date(b.created_at) - new Date(a.created_at)
+      );
     }
 
     if (!reviews.length) {
@@ -439,7 +464,7 @@
   async function submitReview(event) {
     event.preventDefault();
 
-    if (!state.user) return;
+    if (!state.user || state.loading) return;
 
     const rating = Number(elements.rating.value);
     const comment = elements.comment.value.trim();
@@ -477,11 +502,12 @@
     if (error) {
       console.error("Erreur de publication :", error);
 
-      if (error.code === "23505") {
-        setMessage("Un avis existe déjà pour cette prestation ou cette catégorie.", true);
-      } else {
-        setMessage("La publication a échoué. Vérifiez votre connexion et réessayez.", true);
-      }
+      setMessage(
+        error.code === "23505"
+          ? "Un avis existe déjà pour cette prestation ou cette catégorie."
+          : "La publication a échoué. Vérifiez votre connexion et réessayez.",
+        true
+      );
       return;
     }
 
@@ -496,19 +522,26 @@
     if (!slot || !state.user) return;
 
     slot.innerHTML = `
-      <form class="inline-reply-form" data-review="${escapeHTML(reviewId)}"
+      <form class="inline-reply-form"
+        data-review="${escapeHTML(reviewId)}"
         data-parent="${escapeHTML(parentReplyId || "")}">
+
         <label for="reply-${escapeHTML(reviewId)}">Votre réponse</label>
+
         <textarea id="reply-${escapeHTML(reviewId)}" rows="3"
           maxlength="1000" minlength="1" required
           placeholder="Écrire une réponse..."></textarea>
+
         <div class="inline-reply-actions">
           <button class="button button-primary button-small" type="submit">
             Envoyer
           </button>
           <button class="button button-secondary button-small"
-            type="button" data-action="cancel-reply">Annuler</button>
+            type="button" data-action="cancel-reply">
+            Annuler
+          </button>
         </div>
+
         <p class="review-form-message" role="status"></p>
       </form>
     `;
@@ -526,17 +559,15 @@
 
     button.disabled = true;
 
-    const payload = {
-      review_id: reviewId,
-      user_id: state.user.id,
-      parent_reply_id: parentReplyId,
-      comment,
-      status: "published"
-    };
-
     const { error } = await supabase
       .from("review_replies")
-      .insert(payload);
+      .insert({
+        review_id: reviewId,
+        user_id: state.user.id,
+        parent_reply_id: parentReplyId,
+        comment,
+        status: "published"
+      });
 
     if (error) {
       console.error("Erreur de réponse :", error);
@@ -605,7 +636,7 @@
   }
 
   async function moderate(targetId, targetType, status) {
-    if (!state.user || getProfile(state.user.id).role !== "admin") return;
+    if (!isAdmin()) return;
 
     const table = targetType === "review"
       ? "reviews"
@@ -626,16 +657,28 @@
   }
 
   async function refresh() {
-    await loadSession();
-    await loadRequests();
-    await loadReviews();
+    if (state.loading) return;
+
+    state.loading = true;
+
+    try {
+      await loadSession();
+      await loadProfiles();
+      await loadRequests();
+      await loadReviews();
+    } finally {
+      state.loading = false;
+    }
   }
 
   function switchTab(type) {
+    if (type !== "service" && type !== "website") return;
+
     state.type = type;
 
     elements.tabs.forEach(tab => {
       const active = tab.dataset.reviewType === type;
+
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", String(active));
     });
@@ -676,9 +719,7 @@
     if (action === "report-review") await report(id, "review");
     if (action === "report-reply") await report(id, "reply");
 
-    if (action === "reply") {
-      showReplyForm(id);
-    }
+    if (action === "reply") showReplyForm(id);
 
     if (action === "reply-to-reply") {
       showReplyForm(button.dataset.review, id);
@@ -706,14 +747,11 @@
   });
 
   supabase.auth.onAuthStateChange(() => {
-    setTimeout(refresh, 0);
+    refresh();
   });
 
   async function init() {
-    await loadSession();
-    await loadRequests();
-    await loadProfiles();
-    await loadReviews();
+    await refresh();
   }
 
   init();
