@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -6,138 +6,147 @@
   <meta name="theme-color" content="#080d17">
   <title>Mon espace client — Pont'o'Informatique</title>
   <meta name="description" content="Retrouvez vos demandes d'intervention informatique.">
+
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    .dashboard {
-      width: min(1100px, calc(100% - 40px));
-      margin: 70px auto;
-    }
-
-    .dashboard-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 35px;
-    }
-
-    .profile-info {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .profile-avatar {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #17243b;
-    }
-
-    .request-card {
-      padding: 24px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 16px;
-      background: rgba(15,25,43,.85);
-    }
-
-    .request-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .request-status {
-      padding: 6px 12px;
-      border-radius: 20px;
-      background: rgba(60,150,255,.15);
-      color: #7dc2ff;
-      font-size: 13px;
-    }
-
-    .request-details {
-      opacity: .8;
-      line-height: 1.8;
-      margin-top: 15px;
-    }
-
-    .dashboard-message {
-      padding: 22px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.05);
-      line-height: 1.7;
-    }
-
-    .dashboard-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    @media(max-width:600px) {
-      .dashboard {
-        margin: 40px auto;
-      }
-
-      .request-card {
-        padding: 18px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="espace-client.css">
 </head>
 
 <body data-page="client-dashboard">
 
   <main class="dashboard">
 
-    <header class="dashboard-header">
-      <div>
-        <p class="eyebrow">PONT'O'INFORMATIQUE</p>
-        <h1>Mon espace client</h1>
+    <nav class="dashboard-topbar" aria-label="Navigation de l'espace client">
+      <a class="dashboard-brand" href="index.html">
+        <span class="dashboard-brand-mark">P</span>
+        <span>
+          <strong>PONT'O'INFORMATIQUE</strong>
+          <small>ESPACE CLIENT</small>
+        </span>
+      </a>
+
+      <a class="dashboard-back-link" href="index.html">
+        <span aria-hidden="true">←</span> Retour au site
+      </a>
+    </nav>
+
+    <section class="dashboard-hero">
+      <div class="dashboard-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> VOTRE ESPACE PERSONNEL</p>
+        <h1>Bonjour <span class="gradient-text" id="greetingName">!</span></h1>
+        <p class="dashboard-intro">
+          Bienvenue dans votre espace client. Retrouvez vos demandes,
+          suivez leur avancement et gardez toutes vos informations au même endroit.
+        </p>
       </div>
 
-      <div class="dashboard-actions">
-        <a class="btn btn-primary" href="reservation.html">
-          Nouvelle demande
-        </a>
-        <button class="btn btn-secondary" id="logoutButton" type="button">
-          Déconnexion
+      <a class="button button-primary dashboard-new-request" href="reservation.html">
+        <span aria-hidden="true">＋</span>
+        Nouvelle demande
+      </a>
+    </section>
+
+    <section class="profile-panel" aria-label="Mon profil">
+      <div class="profile-main">
+        <div class="profile-avatar-wrap">
+          <img
+            id="profileAvatar"
+            class="profile-avatar"
+            alt="Photo de profil"
+            src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp"
+          >
+          <span class="profile-online-indicator" aria-label="Connecté"></span>
+        </div>
+
+        <div class="profile-copy">
+          <span class="profile-label">MON COMPTE</span>
+          <h2 id="profileName">Chargement...</h2>
+          <p id="profileEmail"></p>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <span class="account-secure">
+          <span aria-hidden="true">✦</span> Espace sécurisé
+        </span>
+        <button class="button button-secondary button-small" id="logoutButton" type="button">
+          Déconnexion <span aria-hidden="true">↗</span>
         </button>
       </div>
-    </header>
+    </section>
 
-    <section class="profile-info">
-      <img
-        id="profileAvatar"
-        class="profile-avatar"
-        alt=""
-        src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp"
-      >
+    <section class="dashboard-stats" aria-label="Résumé de mes demandes">
+      <div class="stat-card stat-total">
+        <div class="stat-top">
+          <span class="stat-icon" aria-hidden="true">▤</span>
+          <span class="stat-caption">VOTRE ACTIVITÉ</span>
+        </div>
+        <strong class="stat-number" id="statTotal">—</strong>
+        <span class="stat-description">Demandes au total</span>
+      </div>
+
+      <div class="stat-card stat-pending">
+        <div class="stat-top">
+          <span class="stat-icon" aria-hidden="true">◷</span>
+          <span class="stat-caption">À TRAITER</span>
+        </div>
+        <strong class="stat-number" id="statPending">—</strong>
+        <span class="stat-description">En attente</span>
+      </div>
+
+      <div class="stat-card stat-progress">
+        <div class="stat-top">
+          <span class="stat-icon" aria-hidden="true">↗</span>
+          <span class="stat-caption">SUIVI</span>
+        </div>
+        <strong class="stat-number" id="statProgress">—</strong>
+        <span class="stat-description">En cours de traitement</span>
+      </div>
+
+      <div class="stat-card stat-completed">
+        <div class="stat-top">
+          <span class="stat-icon" aria-hidden="true">✓</span>
+          <span class="stat-caption">FINALISÉES</span>
+        </div>
+        <strong class="stat-number" id="statCompleted">—</strong>
+        <span class="stat-description">Demandes terminées</span>
+      </div>
+    </section>
+
+    <section class="requests-section">
+      <div class="requests-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> VOTRE SUIVI</p>
+          <h2>Mes demandes</h2>
+          <p class="requests-subtitle">
+            Consultez l'historique et l'état de vos interventions.
+          </p>
+        </div>
+
+        <span class="requests-counter" id="requestsCounter">Chargement...</span>
+      </div>
+
+      <div id="requestsList" class="requests-list" aria-live="polite" aria-busy="true">
+        <div class="dashboard-message">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          Chargement de vos demandes...
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-help">
+      <div class="help-icon" aria-hidden="true">?</div>
       <div>
-        <h2 id="profileName">Chargement...</h2>
-        <p id="profileEmail"></p>
+        <h3>Besoin d'aide ?</h3>
+        <p>Une question concernant votre demande ? Notre équipe reste à votre disposition.</p>
       </div>
+      <a href="contact.html" class="help-link">Nous contacter <span aria-hidden="true">→</span></a>
     </section>
 
-    <section style="margin-top:45px">
-      <h2>Mes demandes d'intervention</h2>
-      <p style="opacity:.75;margin:10px 0 25px">
-        Retrouvez ici l'historique et l'avancement de vos demandes.
-      </p>
-
-      <div id="requestsList" aria-live="polite">
-        <p class="dashboard-message">Chargement de vos demandes...</p>
-      </div>
-    </section>
-
-    <p style="margin-top:35px">
-      <a href="index.html">← Retour au site</a>
-    </p>
+    <footer class="dashboard-footer">
+      <a href="index.html">Pont'o'Informatique</a>
+      <span>Votre informatique, notre priorité.</span>
+      <span>© <span id="dashboardYear"></span></span>
+    </footer>
 
   </main>
 
