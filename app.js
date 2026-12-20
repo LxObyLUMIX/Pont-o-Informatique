@@ -256,7 +256,7 @@
       if (event.target.matches("[aria-invalid=true]")) event.target.removeAttribute("aria-invalid");
       if (event.target.type === "checkbox" && current === steps.length - 1) clearError();
     });
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (current !== steps.length - 1) {
         if (validateStep(current)) showStep(current + 1, true);
@@ -266,7 +266,7 @@
       const consent = $("#contact_authorization", form);
       if (!consent || !consent.checked) {
         error.hidden = false;
-        error.textContent = "Merci de cocher la case de confirmation avant de terminer.";
+        error.textContent = "Merci de confirmer les informations avant d’envoyer votre demande.";
         if (consent) consent.focus();
         return;
       }
@@ -280,10 +280,41 @@
           return;
         }
       }
-      message.hidden = false;
-      message.classList.remove("is-error");
-      message.textContent = "Le récapitulatif est complet et valide dans cette démonstration. Aucune demande n’a été envoyée, enregistrée ou confirmée. Vous pouvez fermer cette page : les informations ne sont pas conservées.";
-      message.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+
+      const honeypot = form.elements.namedItem("_gotcha");
+      if (honeypot && honeypot.value) return;
+
+      finish.disabled = true;
+      const originalButtonText = finish.textContent;
+      finish.textContent = "Envoi en cours…";
+      message.hidden = true;
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+        if (!response.ok) {
+          let details = "";
+          try {
+            const result = await response.json();
+            if (result && Array.isArray(result.errors)) details = result.errors.map((item) => item.message).join(" ");
+          } catch (_) {}
+          throw new Error(details || "Le service n’a pas accepté l’envoi. Vérifiez la configuration Formspree et réessayez.");
+        }
+        message.hidden = false;
+        message.classList.remove("is-error");
+        message.textContent = "Votre demande a bien été transmise. Merci ! Elle doit maintenant être étudiée ; votre rendez-vous n’est pas encore confirmé. Vous pouvez être recontacté à l’adresse e-mail indiquée.";
+        finish.textContent = "Demande transmise ✓";
+        form.querySelectorAll(".form-step, .step-actions, .form-footnote").forEach((element) => { element.hidden = true; });
+        message.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+      } catch (submissionError) {
+        message.hidden = false;
+        message.classList.add("is-error");
+        message.textContent = submissionError.message || "Une erreur est survenue pendant l’envoi. Vos réponses sont conservées : réessayez dans quelques instants.";
+        finish.disabled = false;
+        finish.textContent = originalButtonText;
+      }
     });
     showStep(0);
   }
