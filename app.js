@@ -5,8 +5,85 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
+  /* =========================================================
+     CHARGEMENT SUPABASE
+     ========================================================= */
+
+  let supabaseClientPromise = null;
+
+  function appendScriptOnce(src, attribute, isReady) {
+    if (isReady()) return Promise.resolve();
+
+    const existing = document.querySelector(`script[${attribute}]`);
+
+    if (existing) {
+      return new Promise((resolve, reject) => {
+        if (isReady()) {
+          resolve();
+          return;
+        }
+
+        existing.addEventListener("load", resolve, { once: true });
+        existing.addEventListener("error", () => {
+          reject(new Error("Impossible de charger un composant Supabase."));
+        }, { once: true });
+      });
+    }
+
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+
+      script.src = src;
+      script.async = true;
+      script.setAttribute(attribute, "");
+
+      script.onload = resolve;
+
+      script.onerror = () => {
+        reject(new Error("Impossible de charger un composant Supabase."));
+      };
+
+      document.head.appendChild(script);
+    });
+  }
+
+  function getSupabaseClient() {
+    if (window.pontoSupabase) {
+      return Promise.resolve(window.pontoSupabase);
+    }
+
+    if (!supabaseClientPromise) {
+      supabaseClientPromise = (async () => {
+        await appendScriptOnce(
+          "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+          "data-ponto-supabase-cdn",
+          () => Boolean(window.supabase)
+        );
+
+        await appendScriptOnce(
+          new URL("supabase-config.js", document.baseURI).href,
+          "data-ponto-supabase-config",
+          () => Boolean(window.pontoSupabase)
+        );
+
+        if (!window.pontoSupabase) {
+          throw new Error("La configuration Supabase est introuvable.");
+        }
+
+        return window.pontoSupabase;
+      })();
+    }
+
+    return supabaseClientPromise;
+  }
+
+  /* =========================================================
+     NAVIGATION ET AFFICHAGE
+     ========================================================= */
+
   function setFooterYear() {
     const year = String(new Date().getFullYear());
+
     $$("#year").forEach((node) => {
       node.textContent = year;
     });
@@ -36,6 +113,7 @@
       nav.inert = false;
 
       const firstLink = $("a", nav);
+
       if (firstLink) firstLink.focus();
     };
 
@@ -251,6 +329,70 @@
   };
 
   /* =========================================================
+     ENREGISTREMENT D'UNE DEMANDE DANS SUPABASE
+     ========================================================= */
+
+  async function saveRequestForConnectedClient(form, getValue) {
+    const supabase = await getSupabaseClient();
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+      throw error;
+    }
+
+    const user = data.session?.user;
+
+    // Un visiteur sans compte conserve le fonctionnement Formspree.
+    if (!user) {
+      return false;
+    }
+
+    const equipmentParts = [
+      getValue("device"),
+      getValue("system"),
+      getValue("brand"),
+      getValue("model")
+    ].filter(Boolean);
+
+    const city = getValue("city");
+    const method = getValue("method");
+    const description = getValue("details");
+
+    const additionalDetails = [
+      city ? `Ville : ${city}` : "",
+      method ? `Mode souhaité : ${method}` : "",
+      description ? `Description : ${description}` : ""
+    ].filter(Boolean).join("\n\n");
+
+    const request = {
+      user_id: user.id,
+      contact_name: getValue("fullname"),
+      contact_email: getValue("email"),
+      contact_phone: getValue("phone") || null,
+      equipment: equipmentParts.length
+        ? equipmentParts.join(" — ")
+        : null,
+      service: SERVICE_LABELS[getValue("service")] ||
+        getValue("service") ||
+        "Autre demande",
+      preferred_date: getValue("date") || null,
+      preferred_time: getValue("time") || null,
+      details: additionalDetails || null
+    };
+
+    const { error: insertError } = await supabase
+      .from("requests")
+      .insert(request);
+
+    if (insertError) {
+      throw insertError;
+    }
+
+    return true;
+  }
+
+  /* =========================================================
      FORMULAIRE DE RÉSERVATION — ASSISTANT 5 ÉTAPES
      ========================================================= */
 
@@ -264,7 +406,6 @@
     const next = $("#nextStep", form);
     const finish = $("#finishBooking", form);
 
-    /* Ces éléments sont à l'extérieur du formulaire */
     const counter = $("#stepCounter");
     const title = $("#stepTitle");
     const percent = $("#progressPercent");
@@ -562,7 +703,10 @@
       }
     });
 
-    /* ENVOI DE LA DEMANDE DE RÉSERVATION */
+    /* =====================================================
+       ENVOI DE LA DEMANDE
+       FORMSPREE + SUPABASE POUR LES CLIENTS CONNECTÉS
+       ===================================================== */
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -619,8 +763,11 @@
 
       finish.textContent = "Envoi en cours…";
       message.hidden = true;
+      message.classList.remove("is-error");
 
       try {
+        /* 1. Envoi de l'e-mail via Formspree */
+
         const response = await fetch(form.action, {
           method: "POST",
           body: new FormData(form),
@@ -648,11 +795,41 @@
           );
         }
 
-        message.hidden = false;
-        message.classList.remove("is-error");
+        /* 2. Enregistrement dans Supabase si connecté */
 
-        message.textContent =
-          "Votre demande a bien été transmise. Merci ! Elle doit maintenant être étudiée ; votre rendez-vous n’est pas encore confirmé. Vous pouvez être recontacté à l’adresse e-mail indiquée.";
+        let savedInClientAccount = false;
+        let accountSyncFailed = false;
+
+        try {
+          savedInClientAccount = await saveRequestForConnectedClient(
+            form,
+            getValue
+          );
+        } catch (syncError) {
+          accountSyncFailed = true;
+
+          console.error(
+            "La demande a été envoyée par Formspree, mais son enregistrement Supabase a échoué :",
+            syncError
+          );
+        }
+
+        /* 3. Message adapté au résultat réel */
+
+        message.hidden = false;
+
+        if (savedInClientAccount) {
+          message.textContent =
+            "Votre demande a bien été transmise et enregistrée dans votre espace client. Merci ! Elle doit maintenant être étudiée ; votre rendez-vous n’est pas encore confirmé.";
+
+        } else if (accountSyncFailed) {
+          message.textContent =
+            "Votre demande a bien été transmise par e-mail. Cependant, la synchronisation avec l’espace client n’a pas pu être vérifiée. Si vous étiez connecté, votre demande pourrait ne pas apparaître dans votre tableau de bord. Évitez de renvoyer le formulaire et contactez-nous si nécessaire.";
+
+        } else {
+          message.textContent =
+            "Votre demande a bien été transmise. Merci ! Elle doit maintenant être étudiée ; votre rendez-vous n’est pas encore confirmé. Vous pouvez être recontacté à l’adresse e-mail indiquée.";
+        }
 
         finish.textContent = "Demande transmise ✓";
 
