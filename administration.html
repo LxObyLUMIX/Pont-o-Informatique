@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,113 +7,9 @@
   <meta name="theme-color" content="#080d17">
 
   <title>Administration — Pont'o'Informatique</title>
-  <meta name="description" content="Tableau de bord administratif de Pont'o'Informatique.">
+  <meta name="description" content="Console de gestion administrative de Pont'o'Informatique.">
 
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    .admin-dashboard {
-      width: min(1200px, calc(100% - 40px));
-      margin: 65px auto;
-    }
-
-    .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 35px;
-    }
-
-    .admin-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 18px;
-      margin: 30px 0;
-    }
-
-    .admin-stat {
-      padding: 23px;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 16px;
-      background: rgba(15,25,43,.85);
-    }
-
-    .admin-stat strong {
-      display: block;
-      font-size: 30px;
-      margin-top: 10px;
-    }
-
-    .admin-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin: 35px 0 20px;
-    }
-
-    .admin-table-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 16px;
-      background: rgba(15,25,43,.85);
-    }
-
-    .admin-table {
-      width: 100%;
-      min-width: 760px;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    .admin-table th,
-    .admin-table td {
-      padding: 17px;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-      vertical-align: top;
-    }
-
-    .admin-table th {
-      color: #8bc8ff;
-      font-size: 13px;
-    }
-
-    .admin-table td {
-      font-size: 14px;
-    }
-
-    .admin-table select {
-      max-width: 160px;
-      padding: 9px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 8px;
-      background: #101b2d;
-      color: white;
-    }
-
-    .admin-message {
-      padding: 22px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.05);
-      line-height: 1.7;
-    }
-
-    .admin-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    @media(max-width:600px) {
-      .admin-dashboard {
-        margin: 40px auto;
-      }
-    }
-  </style>
 </head>
 
 <body data-page="admin-dashboard">
@@ -120,54 +17,110 @@
   <main class="admin-dashboard">
 
     <header class="admin-header">
-      <div>
-        <p class="eyebrow">PONT'O'INFORMATIQUE</p>
-        <h1>Administration</h1>
-        <p style="opacity:.75;margin-top:8px">
-          Gestion des demandes d'intervention.
-        </p>
+      <div class="admin-heading">
+        <p class="eyebrow">PONT'O'INFORMATIQUE <span class="admin-live-dot"></span></p>
+        <h1>Centre de contrôle<span class="admin-title-dot">.</span></h1>
+        <p class="admin-subtitle">Gérez votre activité et suivez les demandes clients.</p>
       </div>
 
-      <div class="admin-actions">
-        <button class="btn btn-secondary" id="refreshButton" type="button">
-          Actualiser
+      <div class="admin-header-actions">
+        <span class="admin-access-label">
+          <span class="admin-access-dot"></span>
+          Accès administrateur
+        </span>
+
+        <button class="button button-secondary" id="refreshButton" type="button">
+          <span aria-hidden="true">↻</span> Actualiser
         </button>
 
-        <button class="btn btn-secondary" id="logoutButton" type="button">
+        <button class="button button-outline" id="logoutButton" type="button">
           Déconnexion
         </button>
       </div>
     </header>
 
-    <section class="admin-stats">
-      <article class="admin-stat">
-        <span>Total des demandes</span>
-        <strong id="totalRequests">—</strong>
-      </article>
-
-      <article class="admin-stat">
-        <span>En attente</span>
-        <strong id="pendingRequests">—</strong>
-      </article>
-
-      <article class="admin-stat">
-        <span>En cours d'étude</span>
-        <strong id="reviewingRequests">—</strong>
-      </article>
-
-      <article class="admin-stat">
-        <span>Terminées</span>
-        <strong id="completedRequests">—</strong>
-      </article>
+    <section class="admin-welcome">
+      <div>
+        <p class="admin-welcome-label">TABLEAU DE BORD</p>
+        <h2>Vue d'ensemble</h2>
+        <p>Voici l'activité de vos demandes d'intervention.</p>
+      </div>
+      <div class="admin-welcome-icon" aria-hidden="true">⌘</div>
     </section>
 
-    <section>
-      <div class="admin-toolbar">
+    <section class="admin-stats" aria-label="Statistiques des demandes">
+
+      <article class="admin-stat admin-stat-total">
+        <div class="admin-stat-top">
+          <span class="admin-stat-label">Total des demandes</span>
+          <span class="admin-stat-icon">▤</span>
+        </div>
+        <strong id="totalRequests">—</strong>
+        <span class="admin-stat-caption">Toutes les demandes reçues</span>
+      </article>
+
+      <article class="admin-stat admin-stat-pending">
+        <div class="admin-stat-top">
+          <span class="admin-stat-label">En attente</span>
+          <span class="admin-stat-icon">◷</span>
+        </div>
+        <strong id="pendingRequests">—</strong>
+        <span class="admin-stat-caption">À examiner</span>
+      </article>
+
+      <article class="admin-stat admin-stat-progress">
+        <div class="admin-stat-top">
+          <span class="admin-stat-label">En traitement</span>
+          <span class="admin-stat-icon">↗</span>
+        </div>
+        <strong id="reviewingRequests">—</strong>
+        <span class="admin-stat-caption">Étude et interventions acceptées</span>
+      </article>
+
+      <article class="admin-stat admin-stat-completed">
+        <div class="admin-stat-top">
+          <span class="admin-stat-label">Terminées</span>
+          <span class="admin-stat-icon">✓</span>
+        </div>
+        <strong id="completedRequests">—</strong>
+        <span class="admin-stat-caption">Demandes clôturées</span>
+      </article>
+
+    </section>
+
+    <section class="admin-management">
+
+      <div class="admin-section-heading">
         <div>
-          <h2>Demandes reçues</h2>
-          <p style="opacity:.75;margin-top:6px">
-            Consulte et mets à jour les demandes des clients.
-          </p>
+          <p class="admin-section-eyebrow">GESTION CLIENTS</p>
+          <h2>Demandes d'intervention</h2>
+          <p>Consultez les demandes et mettez à jour leur avancement.</p>
+        </div>
+
+        <span class="admin-request-count" id="visibleRequestCount">— demande(s)</span>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="admin-search">
+          <span aria-hidden="true">⌕</span>
+          <input
+            id="adminSearch"
+            type="search"
+            placeholder="Rechercher un client, un service..."
+            aria-label="Rechercher une demande"
+          >
+        </div>
+
+        <div class="admin-filter">
+          <label for="statusFilter">Statut</label>
+          <select id="statusFilter">
+            <option value="all">Tous les statuts</option>
+            <option value="pending">En attente</option>
+            <option value="reviewing">En cours d'étude</option>
+            <option value="accepted">Acceptée</option>
+            <option value="completed">Terminée</option>
+            <option value="cancelled">Annulée</option>
+          </select>
         </div>
       </div>
 
@@ -179,23 +132,32 @@
         <table class="admin-table">
           <thead>
             <tr>
-              <th>Client</th>
-              <th>Service</th>
-              <th>Équipement</th>
-              <th>Date souhaitée</th>
-              <th>Réception</th>
-              <th>Statut</th>
+              <th>CLIENT</th>
+              <th>SERVICE</th>
+              <th>ÉQUIPEMENT</th>
+              <th>DATE SOUHAITÉE</th>
+              <th>REÇUE LE</th>
+              <th>STATUT</th>
             </tr>
           </thead>
-
           <tbody id="adminRequestsBody"></tbody>
         </table>
       </div>
+
+      <div id="adminEmptyFilter" class="admin-empty-filter" hidden>
+        <span aria-hidden="true">⌕</span>
+        <strong>Aucun résultat</strong>
+        <p>Aucune demande ne correspond à cette recherche.</p>
+      </div>
+
+      <p class="admin-last-update" id="adminLastUpdate"></p>
+
     </section>
 
-    <p style="margin-top:35px">
+    <footer class="admin-footer">
       <a href="index.html">← Retour au site</a>
-    </p>
+      <span>Pont'o'Informatique · Console d'administration</span>
+    </footer>
 
   </main>
 
