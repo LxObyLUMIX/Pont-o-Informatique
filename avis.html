@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -15,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
   <script src="app.js" defer></script>
 </head>
 
@@ -22,8 +24,11 @@
 
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
+<!-- HEADER -->
+
 <header class="site-header">
   <div class="container header-inner">
+
     <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 44 44">
@@ -31,6 +36,7 @@
           <path d="M23 27h10"/>
         </svg>
       </span>
+
       <span class="brand-copy">
         <strong>Pont'o'Informatique</strong>
         <small>Assistance & services numériques</small>
@@ -47,6 +53,7 @@
       <a href="services.html">Services</a>
       <a href="avis.html" aria-current="page">Avis</a>
       <a href="contact.html">Contact</a>
+
       <a class="mobile-nav-cta" href="reservation.html">
         Demander une intervention <span aria-hidden="true">↗</span>
       </a>
@@ -55,97 +62,268 @@
     <a class="button button-primary header-cta" href="reservation.html">
       Demander une intervention <span aria-hidden="true">↗</span>
     </a>
+
   </div>
 </header>
 
+<!-- MAIN -->
+
 <main id="contenu" class="reviews-page">
+
+  <!-- HERO -->
 
   <section class="reviews-hero">
     <div class="container">
-      <p class="eyebrow"><span class="eyebrow-line"></span> Votre expérience compte</p>
-      <h1>Les avis de la communauté.<br>
-        <span class="gradient-text">En toute transparence.</span>
-      </h1>
-      <p class="reviews-intro">
-        Retrouvez les retours des utilisateurs sur nos prestations
-        et sur l'expérience proposée par notre site.
-      </p>
+
+      <div class="reviews-hero-content">
+
+        <div class="reviews-hero-copy">
+
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            LA COMMUNAUTÉ PONT'O
+          </p>
+
+          <h1>
+            Votre expérience.<br>
+            <span class="gradient-text">Notre meilleure référence.</span>
+          </h1>
+
+          <p class="reviews-intro">
+            Chaque retour compte. Découvrez les expériences de notre communauté,
+            partagez la vôtre et contribuez à faire évoluer Pont'o-Informatique.
+          </p>
+
+          <div class="reviews-hero-actions">
+            <a href="#avis" class="button button-primary">
+              Découvrir les avis <span aria-hidden="true">↓</span>
+            </a>
+
+            <a href="reservation.html" class="button button-secondary">
+              Nos prestations <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="reviews-trust-line">
+            <span class="reviews-trust-icon">✦</span>
+            Des retours authentiques, positifs comme négatifs.
+          </div>
+
+        </div>
+
+        <div class="reviews-hero-visual" aria-hidden="true">
+
+          <div class="reviews-orbit reviews-orbit-one"></div>
+          <div class="reviews-orbit reviews-orbit-two"></div>
+
+          <div class="reviews-visual-glow"></div>
+
+          <div class="reviews-floating-card reviews-floating-card-top">
+            <span class="reviews-floating-icon">✦</span>
+            <span>
+              <strong>Votre avis compte</strong>
+              <small>Chaque expérience est utile.</small>
+            </span>
+          </div>
+
+          <div class="reviews-visual-center">
+            <span class="reviews-visual-symbol">P</span>
+            <span class="reviews-visual-stars">★★★★★</span>
+            <strong>La confiance se construit.</strong>
+            <small>Un retour après l'autre.</small>
+          </div>
+
+          <div class="reviews-floating-card reviews-floating-card-bottom">
+            <span class="reviews-floating-check">✓</span>
+            <span>
+              <strong>Communauté</strong>
+              <small>Transparence & confiance</small>
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="reviews-hero-bottom">
+        <span>01 — PRESTATIONS</span>
+        <span class="reviews-hero-bottom-line"></span>
+        <span>02 — EXPÉRIENCE DU SITE</span>
+      </div>
+
     </div>
   </section>
 
-  <section class="section reviews-section">
+  <!-- REVIEWS -->
+
+  <section class="section reviews-section" id="avis">
     <div class="container">
 
-      <div class="reviews-tabs" role="tablist" aria-label="Catégorie d'avis">
-        <button class="reviews-tab is-active" id="tab-services"
-          type="button" role="tab" aria-selected="true"
-          aria-controls="panel-reviews" data-review-type="service">
-          <span class="reviews-tab-icon">⌘</span>
-          Prestations
-        </button>
+      <div class="reviews-section-heading">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            LES RETOURS DE LA COMMUNAUTÉ
+          </p>
 
-        <button class="reviews-tab" id="tab-website"
-          type="button" role="tab" aria-selected="false"
-          aria-controls="panel-reviews" data-review-type="website">
-          <span class="reviews-tab-icon">⌘</span>
-          Site web
-        </button>
+          <h2>Les avis en détail.</h2>
+
+          <p class="reviews-section-description">
+            Deux espaces distincts pour mieux comprendre vos expériences.
+          </p>
+        </div>
+
+        <div class="reviews-live-indicator">
+          <span class="reviews-live-dot"></span>
+          Avis de la communauté
+        </div>
       </div>
 
-      <div class="reviews-summary" aria-live="polite">
-        <div class="reviews-average">
-          <strong id="averageRating">—</strong>
-          <div>
-            <div class="review-stars" id="averageStars" aria-label="Note moyenne">☆☆☆☆☆</div>
-            <span id="reviewCount">Chargement des avis...</span>
+      <!-- TABS -->
+
+      <div class="reviews-tabs-wrap">
+
+        <div class="reviews-tabs" role="tablist" aria-label="Catégorie d'avis">
+
+          <button class="reviews-tab is-active" id="tab-services"
+            type="button" role="tab" aria-selected="true"
+            aria-controls="panel-reviews" data-review-type="service">
+
+            <span class="reviews-tab-icon">⌘</span>
+
+            <span>
+              <strong>Prestations</strong>
+              <small>Expériences clients</small>
+            </span>
+
+            <span class="reviews-tab-arrow">↗</span>
+          </button>
+
+          <button class="reviews-tab" id="tab-website"
+            type="button" role="tab" aria-selected="false"
+            aria-controls="panel-reviews" data-review-type="website">
+
+            <span class="reviews-tab-icon">◎</span>
+
+            <span>
+              <strong>Site web</strong>
+              <small>Navigation & expérience</small>
+            </span>
+
+            <span class="reviews-tab-arrow">↗</span>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- SUMMARY -->
+
+      <div class="reviews-summary">
+
+        <div class="reviews-summary-main">
+
+          <div class="reviews-average">
+            <strong id="averageRating">—</strong>
+
+            <div class="reviews-average-details">
+              <div class="review-stars" id="averageStars"
+                aria-label="Note moyenne">☆☆☆☆☆</div>
+
+              <span id="reviewCount">Chargement des avis...</span>
+            </div>
           </div>
+
+          <div class="reviews-summary-divider"></div>
+
+          <div class="reviews-summary-caption">
+            <span class="reviews-summary-dot"></span>
+            <div>
+              <strong>Votre opinion nous intéresse.</strong>
+              <small>Chaque commentaire contribue à notre amélioration.</small>
+            </div>
+          </div>
+
         </div>
 
-        <div class="reviews-summary-note">
-          <span class="reviews-summary-dot"></span>
-          Avis publiés par les membres
+        <div class="reviews-summary-decoration" aria-hidden="true">
+          <span>✦</span>
+          <span>✧</span>
+          <span>✦</span>
         </div>
+
       </div>
 
-      <div class="reviews-layout" id="panel-reviews" role="tabpanel"
-        aria-labelledby="tab-services">
+      <!-- CONTENT -->
+
+      <div class="reviews-layout" id="panel-reviews"
+        role="tabpanel" aria-labelledby="tab-services">
+
+        <!-- LIST -->
 
         <div class="reviews-main">
+
           <div class="reviews-list-heading">
+
             <div>
-              <p class="eyebrow">Retours d'expérience</p>
+              <p class="eyebrow">ESPACE COMMUNAUTAIRE</p>
               <h2 id="reviewsHeading">Avis sur les prestations</h2>
             </div>
 
-            <label class="reviews-sort-label" for="reviewsSort">Trier par</label>
-            <select id="reviewsSort" class="reviews-sort">
-              <option value="recent">Plus récents</option>
-              <option value="highest">Meilleures notes</option>
-              <option value="lowest">Notes les plus basses</option>
-            </select>
+            <div class="reviews-sort-wrapper">
+              <label class="reviews-sort-label" for="reviewsSort">
+                Trier par
+              </label>
+
+              <select id="reviewsSort" class="reviews-sort">
+                <option value="recent">Plus récents</option>
+                <option value="highest">Meilleures notes</option>
+                <option value="lowest">Notes les plus basses</option>
+              </select>
+            </div>
+
           </div>
 
           <div id="reviewsList" class="reviews-list" aria-live="polite">
             <p class="reviews-loading">Chargement des avis...</p>
           </div>
+
         </div>
 
+        <!-- FORM -->
+
         <aside class="review-form-card">
-          <p class="eyebrow">Votre expérience</p>
-          <h2 id="formHeading">Donnez votre avis</h2>
+
+          <div class="review-form-card-top">
+            <span class="review-form-icon">✎</span>
+
+            <span class="review-form-kicker">
+              PARTICIPER À LA COMMUNAUTÉ
+            </span>
+          </div>
+
+          <p class="eyebrow">VOTRE CONTRIBUTION</p>
+
+          <h2 id="formHeading">Donnez votre avis.</h2>
+
           <p id="formDescription">
             Vous avez bénéficié d'une prestation terminée ?
             Partagez votre expérience avec la communauté.
           </p>
 
+          <div class="review-form-separator"></div>
+
           <div id="reviewAuthNotice" class="review-notice">
-            Connectez-vous pour publier un avis.
-            <a href="connexion.html">Se connecter ↗</a>
+            <strong>Connectez-vous pour participer.</strong>
+            <span>Votre compte permet de garantir des avis authentiques.</span>
+            <a href="connexion.html">Se connecter <span>↗</span></a>
           </div>
 
           <form id="reviewForm" class="review-form" hidden>
+
             <div class="review-field" id="requestField">
               <label for="reviewRequest">Prestation concernée</label>
+
               <select id="reviewRequest" required>
                 <option value="">Sélectionnez une prestation</option>
               </select>
@@ -153,6 +331,7 @@
 
             <div class="review-field">
               <label for="reviewRating">Votre note</label>
+
               <select id="reviewRating" required>
                 <option value="">Choisir une note</option>
                 <option value="5">★★★★★ — Excellent</option>
@@ -165,61 +344,134 @@
 
             <div class="review-field">
               <label for="reviewComment">Votre commentaire</label>
-              <textarea id="reviewComment" rows="5" minlength="3"
-                maxlength="2000" required
+
+              <textarea id="reviewComment" rows="5"
+                minlength="3" maxlength="2000" required
                 placeholder="Racontez votre expérience..."></textarea>
+
               <small>3 à 2 000 caractères.</small>
             </div>
 
             <button class="button button-primary review-submit" type="submit">
               Publier mon avis <span aria-hidden="true">↗</span>
             </button>
+
             <p id="reviewFormMessage" class="review-form-message"
               role="status" aria-live="polite"></p>
+
           </form>
 
           <div id="reviewAlreadyPosted" class="review-notice" hidden>
             Vous avez déjà publié votre avis dans cette catégorie.
           </div>
 
-          <p class="review-form-footnote">
-            Merci de rester respectueux et de ne pas publier
-            d'informations personnelles.
-          </p>
+          <div class="review-form-footnote">
+            <span>◈</span>
+            Merci de rester respectueux et de ne pas publier d'informations personnelles.
+          </div>
+
         </aside>
 
       </div>
+
     </div>
   </section>
 
+  <!-- GUIDELINES -->
+
   <section class="section section-muted reviews-guidelines">
+
     <div class="container">
-      <div class="reviews-guideline-grid">
-        <article>
-          <span>01</span>
-          <h3>Des avis authentiques</h3>
-          <p>Les avis sur les prestations sont réservés aux clients ayant une demande terminée.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Une parole libre</h3>
-          <p>Les avis positifs comme négatifs sont les bienvenus lorsqu'ils respectent les règles de publication.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Une communauté respectueuse</h3>
-          <p>Les contenus signalés peuvent être examinés et modérés en cas de non-respect des règles.</p>
-        </article>
+
+      <div class="reviews-guidelines-heading">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          NOS ENGAGEMENTS
+        </p>
+
+        <h2>La transparence avant tout.</h2>
+
+        <p>
+          La confiance ne se décrète pas. Elle se construit grâce à des échanges honnêtes.
+        </p>
       </div>
+
+      <div class="reviews-guideline-grid">
+
+        <article>
+          <span class="reviews-guideline-number">01</span>
+          <div class="reviews-guideline-icon">✦</div>
+          <h3>Des avis authentiques</h3>
+          <p>
+            Les avis sur les prestations sont réservés aux clients ayant une demande terminée.
+          </p>
+        </article>
+
+        <article>
+          <span class="reviews-guideline-number">02</span>
+          <div class="reviews-guideline-icon">◈</div>
+          <h3>Une parole libre</h3>
+          <p>
+            Les avis positifs comme négatifs sont les bienvenus lorsqu'ils respectent les règles de publication.
+          </p>
+        </article>
+
+        <article>
+          <span class="reviews-guideline-number">03</span>
+          <div class="reviews-guideline-icon">✓</div>
+          <h3>Une communauté respectueuse</h3>
+          <p>
+            Les contenus signalés peuvent être examinés et modérés en cas de non-respect des règles.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FINAL CTA -->
+
+  <section class="reviews-final-cta">
+    <div class="container">
+
+      <div class="reviews-final-cta-inner">
+
+        <div>
+          <p class="eyebrow">ET MAINTENANT ?</p>
+
+          <h2>
+            Une question ?<br>
+            <span class="gradient-text">Parlons-en.</span>
+          </h2>
+
+          <p>
+            Notre équipe reste disponible pour étudier votre demande
+            et vous accompagner dans vos projets informatiques.
+          </p>
+        </div>
+
+        <a href="contact.html" class="button button-primary">
+          Nous contacter <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
     </div>
   </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="site-footer">
   <div class="container">
+
     <div class="footer-main">
+
       <div class="footer-identity">
+
         <a class="brand" href="index.html">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 44 44">
@@ -227,12 +479,18 @@
               <path d="M23 27h10"/>
             </svg>
           </span>
+
           <span class="brand-copy">
             <strong>Pont'o'Informatique</strong>
             <small>Assistance & services numériques</small>
           </span>
         </a>
-        <p>Des solutions informatiques étudiées avec méthode, clarté et attention.</p>
+
+        <p>
+          Des solutions informatiques étudiées avec méthode,
+          clarté et attention.
+        </p>
+
       </div>
 
       <div class="footer-column">
@@ -249,12 +507,14 @@
         <p>Pontault-Combault et communes voisines.</p>
         <a href="contact.html">Nous contacter ↗</a>
       </div>
+
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> Pont'o'Informatique.</span>
+      <span>© <span id="year"></span> Pont'o-Informatique.</span>
       <span>Les demandes sont étudiées selon leur faisabilité.</span>
     </div>
+
   </div>
 </footer>
 
