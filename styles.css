@@ -4142,6 +4142,174 @@ p{color:var(--text-soft)}
 }
 :root[data-theme="light"] :focus-visible { outline-color: #287fe0; }
 
+
+/* ==========================================================
+   PONT'O-INFORMATIQUE — LIGHT THEME POLISH
+   Surfaces, cards, forms and readable typography
+   Dark theme remains completely unchanged.
+   ========================================================== */
+
+:root[data-theme="light"] {
+  --text: #172b45;
+  --text-soft: #526780;
+  --muted: #718198;
+  --border: rgba(32, 63, 105, .12);
+  --border-strong: rgba(32, 63, 105, .20);
+}
+
+/* Main cards: remove dark gradients */
+:root[data-theme="light"] .method-card,
+:root[data-theme="light"] .mode-item,
+:root[data-theme="light"] .offer-card,
+:root[data-theme="light"] .testimonial-card,
+:root[data-theme="light"] .faq-item,
+:root[data-theme="light"] .contact-card,
+:root[data-theme="light"] .form-panel,
+:root[data-theme="light"] .form-card,
+:root[data-theme="light"] .booking-shell,
+:root[data-theme="light"] .booking-section,
+:root[data-theme="light"] .review-card,
+:root[data-theme="light"] .review-form,
+:root[data-theme="light"] .review-form-card,
+:root[data-theme="light"] .review-summary,
+:root[data-theme="light"] .reviews-guidelines,
+:root[data-theme="light"] .helper-panel,
+:root[data-theme="light"] .location-panel {
+  background: linear-gradient(145deg, #ffffff 0%, #f7faff 100%);
+  color: #172b45;
+  border-color: rgba(32, 63, 105, .13);
+  box-shadow: 0 12px 30px rgba(26, 54, 91, .065);
+}
+
+/* Featured cards */
+:root[data-theme="light"] .method-featured,
+:root[data-theme="light"] .service-card-featured {
+  background: linear-gradient(145deg, #edf5ff 0%, #ffffff 85%);
+  border-color: rgba(23, 104, 216, .22);
+}
+
+/* Card headings and text */
+:root[data-theme="light"] .method-card h3,
+:root[data-theme="light"] .mode-item h3,
+:root[data-theme="light"] .offer-card h3,
+:root[data-theme="light"] .testimonial-card h3,
+:root[data-theme="light"] .faq-item h3,
+:root[data-theme="light"] .location-panel h3,
+:root[data-theme="light"] .form-heading h2 {
+  color: #172f4d;
+}
+
+:root[data-theme="light"] .method-card p,
+:root[data-theme="light"] .mode-item p,
+:root[data-theme="light"] .offer-card p,
+:root[data-theme="light"] .testimonial-card p,
+:root[data-theme="light"] .faq-item p,
+:root[data-theme="light"] .location-panel p,
+:root[data-theme="light"] .form-heading p {
+  color: #586d86;
+}
+
+/* Contact and information panels */
+:root[data-theme="light"] .contact-note,
+:root[data-theme="light"] .prototype-banner {
+  background: linear-gradient(135deg, #eef7ff, #f3fbff);
+  border-color: rgba(23, 104, 216, .15);
+  color: #405873;
+}
+
+:root[data-theme="light"] .contact-note strong,
+:root[data-theme="light"] .prototype-banner strong {
+  color: #174f91;
+}
+
+:root[data-theme="light"] .town-list span {
+  color: #36516f;
+  background: #f0f5fc;
+  border-color: rgba(32, 63, 105, .13);
+}
+
+/* FAQ */
+:root[data-theme="light"] .faq-list {
+  border-top-color: rgba(32, 63, 105, .13);
+}
+
+:root[data-theme="light"] .faq-list details {
+  border-bottom-color: rgba(32, 63, 105, .13);
+}
+
+:root[data-theme="light"] .faq-list summary {
+  color: #203b5b;
+}
+
+:root[data-theme="light"] .faq-list summary::after {
+  color: #1768d8;
+}
+
+:root[data-theme="light"] .faq-list details p {
+  color: #586d86;
+}
+
+/* Form panels and labels */
+:root[data-theme="light"] .form-field label,
+:root[data-theme="light"] .form-field label strong,
+:root[data-theme="light"] .consent-row {
+  color: #344b67;
+}
+
+:root[data-theme="light"] .form-field label small,
+:root[data-theme="light"] .form-field > small {
+  color: #718198;
+}
+
+:root[data-theme="light"] .form-field input,
+:root[data-theme="light"] .form-field select,
+:root[data-theme="light"] .form-field textarea {
+  color: #172b45;
+  background: #ffffff;
+  border: 1px solid rgba(47, 76, 115, .20);
+  border-radius: 11px;
+}
+
+:root[data-theme="light"] .form-field input:hover,
+:root[data-theme="light"] .form-field select:hover,
+:root[data-theme="light"] .form-field textarea:hover {
+  border-color: rgba(23, 104, 216, .38);
+}
+
+:root[data-theme="light"] .form-field input:focus,
+:root[data-theme="light"] .form-field select:focus,
+:root[data-theme="light"] .form-field textarea:focus {
+  border-color: #287fe0;
+  box-shadow: 0 0 0 4px rgba(40, 127, 224, .12);
+}
+
+:root[data-theme="light"] .form-field input::placeholder,
+:root[data-theme="light"] .form-field textarea::placeholder {
+  color: #91a0b3;
+}
+
+/* Secondary buttons and links inside cards */
+:root[data-theme="light"] .card-link {
+  color: #1768d8;
+  border-top-color: rgba(32, 63, 105, .12);
+}
+
+:root[data-theme="light"] .button-secondary,
+:root[data-theme="light"] .button-outline {
+  color: #24415f;
+  background: #ffffff;
+  border-color: rgba(37, 69, 111, .20);
+}
+
+/* Gentle hover effects */
+:root[data-theme="light"] .method-card:hover,
+:root[data-theme="light"] .mode-item:hover,
+:root[data-theme="light"] .offer-card:hover,
+:root[data-theme="light"] .faq-list details:hover {
+  border-color: rgba(23, 104, 216, .25);
+  box-shadow: 0 16px 36px rgba(23, 104, 216, .09);
+}
+
 /* Responsive refinements for the floating theme switch */
 @media (max-width: 600px) {
   :root[data-theme="light"] .theme-toggle {
