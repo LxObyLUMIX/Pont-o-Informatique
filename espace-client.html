@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <title>Mon espace client — Pont'o'Informatique</title>
+  <meta name="description" content="Retrouvez vos demandes d'intervention informatique.">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .dashboard {
+      width: min(1100px, calc(100% - 40px));
+      margin: 70px auto;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #17243b;
+    }
+
+    .request-card {
+      padding: 24px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+      background: rgba(15,25,43,.85);
+    }
+
+    .request-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .request-status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: rgba(60,150,255,.15);
+      color: #7dc2ff;
+      font-size: 13px;
+    }
+
+    .request-details {
+      opacity: .8;
+      line-height: 1.8;
+      margin-top: 15px;
+    }
+
+    .dashboard-message {
+      padding: 22px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      line-height: 1.7;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media(max-width:600px) {
+      .dashboard {
+        margin: 40px auto;
+      }
+
+      .request-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="client-dashboard">
+
+  <main class="dashboard">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">PONT'O'INFORMATIQUE</p>
+        <h1>Mon espace client</h1>
+      </div>
+
+      <div class="dashboard-actions">
+        <a class="btn btn-primary" href="reservation.html">
+          Nouvelle demande
+        </a>
+        <button class="btn btn-secondary" id="logoutButton" type="button">
+          Déconnexion
+        </button>
+      </div>
+    </header>
+
+    <section class="profile-info">
+      <img
+        id="profileAvatar"
+        class="profile-avatar"
+        alt=""
+        src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp"
+      >
+      <div>
+        <h2 id="profileName">Chargement...</h2>
+        <p id="profileEmail"></p>
+      </div>
+    </section>
+
+    <section style="margin-top:45px">
+      <h2>Mes demandes d'intervention</h2>
+      <p style="opacity:.75;margin:10px 0 25px">
+        Retrouvez ici l'historique et l'avancement de vos demandes.
+      </p>
+
+      <div id="requestsList" aria-live="polite">
+        <p class="dashboard-message">Chargement de vos demandes...</p>
+      </div>
+    </section>
+
+    <p style="margin-top:35px">
+      <a href="index.html">← Retour au site</a>
+    </p>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="espace-client.js"></script>
+
+</body>
+</html>
