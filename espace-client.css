@@ -986,3 +986,23 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Light theme compatibility for the client dashboard stylesheet */
+:root[data-theme="light"] .profile-panel,
+:root[data-theme="light"] .stat-card,
+:root[data-theme="light"] .dashboard-panel,
+:root[data-theme="light"] .dashboard-card,
+:root[data-theme="light"] .request-card,
+:root[data-theme="light"] .activity-card {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+:root[data-theme="light"] .profile-copy p,
+:root[data-theme="light"] .stat-description,
+:root[data-theme="light"] .dashboard-muted {
+  color: var(--text-soft);
+}

@@ -3551,3 +3551,168 @@ p{color:var(--text-soft)}
 .review-fieldset[hidden] {
   display: none !important;
 }
+
+
+/* ==========================================================
+   THEME CLAIR / SOMBRE — préférence mémorisée sur l'appareil
+   ========================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #080d17;
+  --bg-deep: #060a12;
+  --bg-soft: #0c1422;
+  --surface: #101b2c;
+  --surface-raised: #142238;
+  --text: #f2f6ff;
+  --text-soft: #b6c3d8;
+  --muted: #8190a8;
+  --border: rgba(160,188,228,.12);
+  --border-strong: rgba(160,188,228,.22);
+  --shadow: 0 24px 70px rgba(0,0,0,.20);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6fb;
+  --bg-deep: #e9eef6;
+  --bg-soft: #edf2f9;
+  --surface: #ffffff;
+  --surface-raised: #f8faff;
+  --text: #17243a;
+  --text-soft: #43536b;
+  --muted: #65758d;
+  --border: rgba(38,61,92,.13);
+  --border-strong: rgba(38,61,92,.22);
+  --border-blue: rgba(39,112,220,.28);
+  --shadow: 0 18px 48px rgba(28,48,77,.10);
+  --glow: 0 12px 34px rgba(38,118,255,.10);
+}
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(37,103,190,.07), transparent 34%),
+    radial-gradient(ellipse at 96% 32%, rgba(30,151,179,.045), transparent 28%),
+    var(--bg);
+  color: var(--text);
+}
+
+:root[data-theme="light"] body::before {
+  opacity: .10;
+  background-image:
+    linear-gradient(rgba(30,55,90,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,55,90,.08) 1px, transparent 1px);
+}
+
+:root[data-theme="light"] .site-header {
+  background: rgba(248,251,255,.88);
+}
+
+:root[data-theme="light"] .site-footer {
+  background: rgba(231,237,246,.88);
+}
+
+:root[data-theme="light"] .site-nav a,
+:root[data-theme="light"] .brand-copy strong,
+:root[data-theme="light"] .footer-column h2,
+:root[data-theme="light"] .footer-identity strong {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .site-nav a:hover,
+:root[data-theme="light"] .footer-column a:hover {
+  color: #1768cf;
+}
+
+:root[data-theme="light"] .service-card,
+:root[data-theme="light"] .feature-card,
+:root[data-theme="light"] .step-card,
+:root[data-theme="light"] .form-card,
+:root[data-theme="light"] .contact-card,
+:root[data-theme="light"] .review-card,
+:root[data-theme="light"] .review-form,
+:root[data-theme="light"] .review-summary,
+:root[data-theme="light"] .auth-card,
+:root[data-theme="light"] .profile-panel,
+:root[data-theme="light"] .stat-card,
+:root[data-theme="light"] .admin-stat,
+:root[data-theme="light"] .admin-panel,
+:root[data-theme="light"] .request-card,
+:root[data-theme="light"] .dashboard-panel,
+:root[data-theme="light"] .dashboard-card,
+:root[data-theme="light"] .reservation-card,
+:root[data-theme="light"] .faq-item,
+:root[data-theme="light"] .testimonial-card {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea {
+  color-scheme: light;
+  background-color: #fff;
+  color: #17243a;
+  border-color: rgba(38,61,92,.22);
+}
+
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder {
+  color: #7a879a;
+}
+
+:root[data-theme="light"] .profile-copy p,
+:root[data-theme="light"] .dashboard-intro,
+:root[data-theme="light"] .stat-description,
+:root[data-theme="light"] .admin-stat-caption {
+  color: var(--text-soft);
+}
+
+.theme-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 8px 28px rgba(0,0,0,.18);
+  font: 700 .78rem var(--font-body);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-bright);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .theme-toggle {
+    right: 12px;
+    bottom: 12px;
+    min-height: 42px;
+    padding: 9px 12px;
+  }
+}
+
+
+:root[data-theme="light"] .auth-card {
+  background: #ffffff !important;
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
