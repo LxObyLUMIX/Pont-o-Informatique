@@ -1,9 +1,7 @@
-
 "use strict";
 
 (() => {
   const MOBILE_QUERY = "(max-width: 860px)";
-
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -138,26 +136,94 @@
     }
   }
 
+  /* =========================================================
+     FORMULAIRE DE CONTACT — FORMSPREE
+     ========================================================= */
+
   function setupContactForm() {
     const form = $("#contactForm");
     const message = $("#contactFormMessage");
 
     if (!form || !message) return;
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       if (!form.reportValidity()) return;
 
-      message.hidden = false;
+      const honeypot = form.elements.namedItem("_gotcha");
+
+      if (honeypot && honeypot.value) return;
+
+      const submit = form.querySelector('button[type="submit"]');
+
+      if (!submit) return;
+
+      const originalText = submit.textContent;
+
+      submit.disabled = true;
+      submit.textContent = "Envoi en cours…";
+
+      message.hidden = true;
       message.classList.remove("is-error");
 
-      message.textContent =
-        "Le formulaire est correctement rempli. Il s’agit toutefois d’une démonstration : aucun message n’a été envoyé, transmis ou enregistré.";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            Accept: "application/json"
+          }
+        });
 
-      message.focus?.();
+        if (!response.ok) {
+          let details = "";
+
+          try {
+            const result = await response.json();
+
+            if (result && Array.isArray(result.errors)) {
+              details = result.errors
+                .map((item) => item.message)
+                .join(" ");
+            }
+          } catch (_) {}
+
+          throw new Error(
+            details ||
+            "Le message n’a pas pu être envoyé. Vérifiez la configuration du formulaire et réessayez."
+          );
+        }
+
+        form.reset();
+
+        message.hidden = false;
+        message.textContent =
+          "Votre message a bien été envoyé. Merci ! Vous pourrez recevoir une réponse à l’adresse e-mail indiquée.";
+
+        submit.textContent = "Message envoyé ✓";
+
+        message.focus();
+
+      } catch (submissionError) {
+        message.hidden = false;
+        message.classList.add("is-error");
+
+        message.textContent =
+          submissionError.message ||
+          "Une erreur est survenue pendant l’envoi. Vos informations sont conservées : réessayez dans quelques instants.";
+
+        submit.disabled = false;
+        submit.textContent = originalText;
+
+        message.focus();
+      }
     });
   }
+
+  /* =========================================================
+     LIBELLÉS DES PRESTATIONS
+     ========================================================= */
 
   const SERVICE_LABELS = {
     "depannage": "Dépannage informatique",
@@ -184,62 +250,30 @@
     "autre": "Autre demande"
   };
 
+  /* =========================================================
+     FORMULAIRE DE RÉSERVATION — ASSISTANT 5 ÉTAPES
+     ========================================================= */
+
   function setupBookingWizard() {
     const form = $("#bookingForm");
 
     if (!form) return;
 
     const steps = $$(".form-step", form);
-
     const previous = $("#prevStep", form);
     const next = $("#nextStep", form);
     const finish = $("#finishBooking", form);
 
-    // IMPORTANT :
-    // Ces cinq éléments sont situés EN DEHORS du formulaire.
-    // Il ne faut donc PAS limiter leur recherche à "form".
-
+    /* Ces éléments sont à l'extérieur du formulaire */
     const counter = $("#stepCounter");
     const title = $("#stepTitle");
     const percent = $("#progressPercent");
     const bar = $("#progressBar");
     const fill = $("#progressFill");
 
-    // Ces éléments sont bien situés dans le formulaire.
-
     const error = $("#bookingError", form);
     const message = $("#formMessage", form);
     const summary = $("#bookingSummary", form);
-
-    const requiredElements = {
-      previous,
-      next,
-      finish,
-      counter,
-      title,
-      percent,
-      bar,
-      fill,
-      error,
-      message,
-      summary
-    };
-
-    const missingElements = Object.entries(requiredElements)
-      .filter(([, element]) => !element)
-      .map(([name]) => name);
-
-    if (steps.length !== 5 || missingElements.length > 0) {
-      console.error(
-        "Pont'o'Informatique : initialisation du formulaire impossible.",
-        {
-          nombreEtapes: steps.length,
-          elementsManquants: missingElements
-        }
-      );
-
-      return;
-    }
 
     const stepNames = [
       "Vos coordonnées",
@@ -278,7 +312,8 @@
       }
 
       if (field && field.tagName === "SELECT") {
-        const option = field.selectedOptions?.[0];
+        const option =
+          field.selectedOptions && field.selectedOptions[0];
 
         return option ? option.textContent.trim() : value;
       }
@@ -295,6 +330,8 @@
     };
 
     const clearError = () => {
+      if (!error) return;
+
       error.hidden = true;
       error.textContent = "";
 
@@ -306,8 +343,12 @@
     const validateStep = (index) => {
       clearError();
 
-      const fields = $$("input,select,textarea", steps[index])
-        .filter((field) => !field.disabled && field.willValidate);
+      const fields = $$(
+        "input,select,textarea",
+        steps[index]
+      ).filter((field) => {
+        return !field.disabled && field.willValidate;
+      });
 
       for (const field of fields) {
         if (!field.checkValidity()) {
@@ -333,7 +374,8 @@
     const addSummaryCard = (heading, pairs, wide = false) => {
       const card = document.createElement("section");
 
-      card.className = `summary-card${wide ? " summary-card-wide" : ""}`;
+      card.className =
+        `summary-card${wide ? " summary-card-wide" : ""}`;
 
       const h = document.createElement("h4");
       h.textContent = heading;
@@ -358,6 +400,8 @@
     };
 
     const buildSummary = () => {
+      if (!summary) return;
+
       summary.replaceChildren();
 
       summary.append(
@@ -410,7 +454,10 @@
     };
 
     const showStep = (index, focusHeading = false) => {
-      current = Math.max(0, Math.min(index, steps.length - 1));
+      current = Math.max(
+        0,
+        Math.min(index, steps.length - 1)
+      );
 
       steps.forEach((step, i) => {
         const active = i === current;
@@ -423,12 +470,17 @@
         ((current + 1) / steps.length) * 100
       );
 
-      counter.textContent = `ÉTAPE ${current + 1} SUR ${steps.length}`;
+      counter.textContent =
+        `ÉTAPE ${current + 1} SUR ${steps.length}`;
+
       title.textContent = stepNames[current];
       percent.textContent = `${value} %`;
       fill.style.width = `${value}%`;
 
-      bar.setAttribute("aria-valuenow", String(current + 1));
+      bar.setAttribute(
+        "aria-valuenow",
+        String(current + 1)
+      );
 
       previous.disabled = current === 0;
       next.hidden = current === steps.length - 1;
@@ -450,8 +502,6 @@
       }
     };
 
-    // Préselection d'une prestation depuis l'URL.
-
     const params = new URLSearchParams(window.location.search);
     const requestedService = params.get("service");
     const serviceSelect = $("#service", form);
@@ -464,15 +514,16 @@
         requestedService
       )
     ) {
-      const allowedOption = Array.from(serviceSelect.options)
-        .find((option) => option.value === requestedService);
+      const allowedOption = Array.from(
+        serviceSelect.options
+      ).find((option) => {
+        return option.value === requestedService;
+      });
 
       if (allowedOption) {
         serviceSelect.value = requestedService;
       }
     }
-
-    // Navigation entre les étapes.
 
     next.addEventListener("click", () => {
       if (!validateStep(current)) return;
@@ -511,7 +562,7 @@
       }
     });
 
-    // Envoi vers Formspree.
+    /* ENVOI DE LA DEMANDE DE RÉSERVATION */
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -539,41 +590,35 @@
         return;
       }
 
-      // Vérification de toutes les étapes avant l'envoi.
-
       const requiredGroups = [0, 1, 2, 3];
 
       for (const index of requiredGroups) {
-        const fields = $$("input,select,textarea", steps[index])
-          .filter((field) => field.willValidate);
+        const fields = $$(
+          "input,select,textarea",
+          steps[index]
+        ).filter((field) => field.willValidate);
 
-        const invalid = fields.find((field) => !field.checkValidity());
+        const invalid = fields.find((field) => {
+          return !field.checkValidity();
+        });
 
         if (invalid) {
           showStep(index, true);
           validateStep(index);
-
           return;
         }
       }
 
-      // Protection anti-spam.
-
       const honeypot = form.elements.namedItem("_gotcha");
 
-      if (honeypot && honeypot.value) {
-        return;
-      }
+      if (honeypot && honeypot.value) return;
 
       finish.disabled = true;
 
       const originalButtonText = finish.textContent;
 
       finish.textContent = "Envoi en cours…";
-
-      message.hidden = false;
-      message.classList.remove("is-error");
-      message.textContent = "Transmission de votre demande en cours…";
+      message.hidden = true;
 
       try {
         const response = await fetch(form.action, {
@@ -595,9 +640,7 @@
                 .map((item) => item.message)
                 .join(" ");
             }
-          } catch (_) {
-            // La réponse n'est pas au format JSON.
-          }
+          } catch (_) {}
 
           throw new Error(
             details ||
@@ -627,11 +670,6 @@
         });
 
       } catch (submissionError) {
-        console.error(
-          "Erreur lors de l'envoi Formspree :",
-          submissionError
-        );
-
         message.hidden = false;
         message.classList.add("is-error");
 
@@ -644,12 +682,12 @@
       }
     });
 
-    // Initialisation du formulaire.
-
     showStep(0);
   }
 
-  // Initialisation générale du site.
+  /* =========================================================
+     INITIALISATION
+     ========================================================= */
 
   document.addEventListener("DOMContentLoaded", () => {
     setFooterYear();
