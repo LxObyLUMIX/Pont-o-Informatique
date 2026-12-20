@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d17">
+  <meta name="robots" content="index, follow">
 
   <title>Demande d'intervention informatique à Pontault-Combault | Pont'o'Informatique</title>
 
@@ -13,6 +13,7 @@
   <link rel="canonical" href="https://lxobylumix.github.io/Pont-o-Informatique/reservation.html">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pont'o'Informatique">
   <meta property="og:title" content="Demande d'intervention | Pont'o'Informatique">
   <meta property="og:description" content="Décrivez votre besoin informatique et transmettez votre demande d'intervention en cinq étapes.">
   <meta property="og:url" content="https://lxobylumix.github.io/Pont-o-Informatique/reservation.html">
@@ -24,64 +25,691 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
-
   <script src="app.js" defer></script>
 </head>
+
 <body data-page="reservation">
+
 <a class="skip-link" href="#contenu">Aller au contenu</a>
+
 <header class="site-header">
   <div class="container header-inner">
+
     <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M11 33V11h12a8 8 0 0 1 0 16H11"/><path d="M23 27h10"/></svg></span>
-      <span class="brand-copy"><strong>Pont'o'Informatique</strong><small>Assistance & services numériques</small></span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <path d="M11 33V11h12a8 8 0 0 1 0 16H11"/>
+          <path d="M23 27h10"/>
+        </svg>
+      </span>
+
+      <span class="brand-copy">
+        <strong>Pont'o'Informatique</strong>
+        <small>Assistance & services numériques</small>
+      </span>
     </a>
-    <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Ouvrir le menu">
+
+    <button
+      class="menu-toggle"
+      id="menuBtn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="navlinks"
+      aria-label="Ouvrir le menu"
+    >
       <span></span><span></span><span></span>
     </button>
+
     <nav class="site-nav" id="navlinks" aria-label="Navigation principale" inert>
       <a href="index.html" data-page="index">Accueil</a>
       <a href="services.html" data-page="services">Services</a>
       <a href="contact.html" data-page="contact">Contact</a>
-      <a class="mobile-nav-cta" href="reservation.html">Demander une intervention <span aria-hidden="true">↗</span></a>
+      <a href="reservation.html" data-page="reservation" aria-current="page">Demande d'intervention</a>
+      <a class="mobile-nav-cta" href="reservation.html">
+        Demander une intervention <span aria-hidden="true">↗</span>
+      </a>
     </nav>
-    <a class="button button-primary header-cta" href="reservation.html">Demander une intervention <span aria-hidden="true">↗</span></a>
+
+    <a class="button button-primary header-cta" href="reservation.html">
+      Demander une intervention <span aria-hidden="true">↗</span>
+    </a>
+
   </div>
 </header>
+
+
 <main id="contenu">
 
-<section class="page-hero page-hero-compact"><div class="container page-hero-inner"><p class="eyebrow">Préparer une demande</p><h1>Votre besoin,<br><span class="gradient-text">étape par étape.</span></h1><p class="page-lead">Quelques informations pour comprendre votre situation. La date et le mode choisis restent des préférences, pas une réservation confirmée.</p><div class="prototype-banner"><span class="banner-icon">i</span><p><strong>À savoir :</strong> votre demande sera transmise pour étude. La date et le mode choisis sont des préférences : aucun rendez-vous n’est confirmé automatiquement. N’indiquez aucun mot de passe ni code d’accès.</p></div></div></section>
-<section class="section booking-section" id="formulaire"><div class="container booking-container"><div class="booking-intro"><p class="eyebrow">Demande d’intervention</p><h2>Construisons le contexte<br><span class="gradient-text">de votre demande.</span></h2><p>Le parcours comporte cinq étapes. Vous pouvez revenir en arrière pour modifier vos réponses.</p></div>
-<div class="booking-shell"><div class="progress-header"><div class="progress-copy"><span id="stepCounter">ÉTAPE 1 SUR 5</span><strong id="stepTitle">Vos coordonnées</strong></div><span class="progress-percent" id="progressPercent">20 %</span></div><div class="progress-track" role="progressbar" aria-label="Progression du formulaire" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progressBar"><span id="progressFill"></span></div>
-<form id="bookingForm" action="https://formspree.io/f/xvkrwzbd" method="POST" novalidate>
-<input type="hidden" name="_subject" value="Nouvelle demande d’intervention — Pont'o'Informatique">
-<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="bookingWebsite">Ne pas remplir</label><input id="bookingWebsite" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-<section class="form-step is-active" data-step="0" aria-labelledby="step-heading-1"><div class="step-heading"><span>01</span><div><h3 id="step-heading-1">Vos coordonnées</h3><p>Comment pouvons-nous vous identifier et situer votre demande ?</p></div></div><div class="form-grid"><div class="form-field"><label for="fullname">Nom et prénom <span>*</span></label><input id="fullname" name="fullname" type="text" autocomplete="name" placeholder="Votre nom" required></div><div class="form-field"><label for="email">Adresse e-mail <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></div><div class="form-field"><label for="phone">Téléphone <small>(facultatif)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Votre numéro"></div><div class="form-field"><label for="city">Ville <span>*</span></label><input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Votre commune" required></div></div></section>
-<section class="form-step" data-step="1" aria-labelledby="step-heading-2" hidden><div class="step-heading"><span>02</span><div><h3 id="step-heading-2">Votre équipement</h3><p>Précisez l’appareil concerné et son environnement.</p></div></div><div class="form-grid"><div class="form-field"><label for="device">Type d’équipement <span>*</span></label><select id="device" name="device" required><option value="">Sélectionnez un équipement</option><option>Ordinateur fixe</option><option>Ordinateur portable</option><option>PC gaming</option><option>Mac</option><option>Imprimante</option><option>Routeur / Box Internet</option><option>Autre équipement</option></select></div><div class="form-field"><label for="system">Système d’exploitation <small>(facultatif)</small></label><select id="system" name="system"><option value="">Je ne sais pas / Non applicable</option><option>Windows 11</option><option>Windows 10</option><option>Windows 8 / 8.1</option><option>Linux</option><option>macOS</option><option>Autre</option></select></div><div class="form-field"><label for="brand">Marque <small>(facultatif)</small></label><input id="brand" name="brand" type="text" placeholder="Ex. : Lenovo, HP, Asus…"></div><div class="form-field"><label for="model">Modèle <small>(facultatif)</small></label><input id="model" name="model" type="text" placeholder="Référence si connue"></div></div></section>
-<section class="form-step" data-step="2" aria-labelledby="step-heading-3" hidden><div class="step-heading"><span>03</span><div><h3 id="step-heading-3">Votre intervention</h3><p>Indiquez la prestation et vos préférences de prise en charge.</p></div></div><div class="form-grid"><div class="form-field field-full"><label for="service">Prestation souhaitée <span>*</span></label><select id="service" name="service" required><option value="">Choisissez une prestation</option><option value="depannage">Dépannage informatique</option><option value="domicile">Dépannage à domicile</option><option value="distance">Dépannage à distance</option><option value="diagnostic">Diagnostic informatique</option><option value="windows">Installation Windows</option><option value="reinstallation-windows">Réinstallation Windows</option><option value="linux">Installation Linux</option><option value="logiciels">Installation de logiciels</option><option value="nettoyage">Nettoyage logiciel</option><option value="securite">Analyse de sécurité / logiciels malveillants</option><option value="pilotes">Pilotes & logiciels</option><option value="optimisation">Optimisation PC</option><option value="sauvegarde">Sauvegarde de données</option><option value="recuperation">Étude de récupération de données</option><option value="reseau">Configuration réseau</option><option value="wifi">Configuration Wi-Fi</option><option value="imprimante">Configuration imprimante</option><option value="site-web">Création de site web</option><option value="amelioration-site">Amélioration de site web</option><option value="conseil-numerique">Conseil numérique</option><option value="recuperation-compte">Accompagnement à la récupération d’un compte Windows</option><option value="autre">Autre demande</option></select></div><div class="form-field"><label for="method">Mode d’intervention <span>*</span></label><select id="method" name="method" required><option value="">Choisissez une préférence</option><option>Dépôt de l’équipement</option><option>Intervention à domicile</option><option>Assistance à distance</option><option>Je ne sais pas encore</option></select><small>Le mode choisi sera étudié selon la faisabilité.</small></div><div class="form-field"><label for="date">Date souhaitée <span>*</span></label><input id="date" name="date" type="date" required><small>Il s’agit d’une préférence, pas d’une disponibilité confirmée.</small></div><div class="form-field field-full"><label for="time">Horaire préféré <small>(facultatif)</small></label><select id="time" name="time"><option value="">Sans préférence</option><option>Matin (9h – 12h)</option><option>Début d’après-midi (13h – 15h)</option><option>Fin d’après-midi (15h – 18h)</option></select></div></div></section>
-<section class="form-step" data-step="3" aria-labelledby="step-heading-4" hidden><div class="step-heading"><span>04</span><div><h3 id="step-heading-4">Description</h3><p>Plus le contexte est clair, plus la demande sera facile à étudier.</p></div></div><div class="form-field"><label for="details">Description du problème ou du projet <span>*</span></label><textarea id="details" name="details" rows="8" placeholder="Expliquez ce qui se passe, depuis quand, les messages d’erreur éventuels et le résultat que vous souhaitez obtenir…" required></textarea><div class="helper-panel"><strong>Quelques pistes pour vous aider</strong><ul><li>Quel est le problème ou le projet ?</li><li>Depuis quand est-il présent ?</li><li>Un message d’erreur apparaît-il ?</li><li>Quel résultat souhaitez-vous obtenir ?</li></ul></div><p class="field-warning">Ne transmettez jamais de mot de passe, code de vérification, code PIN ou donnée bancaire.</p></div></section>
-<section class="form-step" data-step="4" aria-labelledby="step-heading-5" hidden><div class="step-heading"><span>05</span><div><h3 id="step-heading-5">Récapitulatif</h3><p>Relisez les informations avant de transmettre votre demande.</p></div></div><div class="summary-grid" id="bookingSummary" aria-live="polite"></div><label class="consent-row summary-consent"><input type="checkbox" name="contact_authorization" id="contact_authorization" required><span>Je confirme que les informations sont exactes et accepte qu’elles soient utilisées pour traiter ma demande. Je comprends que ma date souhaitée ne constitue pas un rendez-vous confirmé. <b>*</b></span></label><div class="prototype-note"><strong>Votre demande ne vaut pas confirmation de rendez-vous.</strong><p>Après réception et étude de votre demande, les modalités d’intervention devront être convenues séparément.</p></div></section>
-<div class="form-error" id="bookingError" role="alert" aria-live="assertive" hidden></div>
-<div class="step-actions"><button class="button button-secondary" id="prevStep" type="button" disabled>← Précédent</button><button class="button button-primary" id="nextStep" type="button">Continuer <span>→</span></button><button class="button button-primary" id="finishBooking" type="submit" hidden>Envoyer ma demande <span>↗</span></button></div>
-<p class="form-footnote">* Champs obligatoires · Les informations sont transmises de manière sécurisée via Formspree.</p><p class="form-message" id="formMessage" role="status" aria-live="polite" hidden></p>
-</form></div></div></section>
+  <!-- INTRODUCTION -->
+
+  <section class="page-hero page-hero-compact">
+    <div class="container page-hero-inner">
+
+      <p class="eyebrow">Préparer une demande</p>
+
+      <h1>
+        Votre besoin,<br>
+        <span class="gradient-text">étape par étape.</span>
+      </h1>
+
+      <p class="page-lead">
+        Quelques informations pour comprendre votre situation.
+        La date et le mode choisis restent des préférences,
+        pas une réservation confirmée.
+      </p>
+
+      <div class="prototype-banner">
+        <span class="banner-icon" aria-hidden="true">i</span>
+
+        <p>
+          <strong>À savoir :</strong>
+          votre demande sera transmise pour étude. La date et le mode
+          choisis sont des préférences : aucun rendez-vous n’est confirmé
+          automatiquement. N’indiquez aucun mot de passe ni code d’accès.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FORMULAIRE EN CINQ ÉTAPES -->
+
+  <section class="section booking-section" id="formulaire">
+    <div class="container booking-container">
+
+      <div class="booking-intro">
+        <p class="eyebrow">Demande d’intervention</p>
+
+        <h2>
+          Construisons le contexte<br>
+          <span class="gradient-text">de votre demande.</span>
+        </h2>
+
+        <p>
+          Le parcours comporte cinq étapes. Vous pouvez revenir en arrière
+          pour modifier vos réponses.
+        </p>
+      </div>
+
+
+      <div class="booking-shell">
+
+        <!-- PROGRESSION -->
+
+        <div class="progress-header">
+          <div class="progress-copy">
+            <span id="stepCounter">ÉTAPE 1 SUR 5</span>
+            <strong id="stepTitle">Vos coordonnées</strong>
+          </div>
+
+          <span class="progress-percent" id="progressPercent">20 %</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Progression du formulaire"
+          aria-valuemin="1"
+          aria-valuemax="5"
+          aria-valuenow="1"
+          id="progressBar"
+        >
+          <span id="progressFill"></span>
+        </div>
+
+
+        <form
+          id="bookingForm"
+          action="https://formspree.io/f/xvkrwzbd"
+          method="POST"
+          novalidate
+        >
+
+          <input
+            type="hidden"
+            name="_subject"
+            value="Nouvelle demande d’intervention — Pont'o'Informatique"
+          >
+
+          <!-- ANTI-SPAM -->
+
+          <div
+            aria-hidden="true"
+            style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"
+          >
+            <label for="bookingWebsite">Ne pas remplir</label>
+            <input
+              id="bookingWebsite"
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+            >
+          </div>
+
+
+          <!-- ÉTAPE 1 : COORDONNÉES -->
+
+          <section
+            class="form-step is-active"
+            data-step="0"
+            aria-labelledby="step-heading-1"
+          >
+
+            <div class="step-heading">
+              <span>01</span>
+
+              <div>
+                <h3 id="step-heading-1">Vos coordonnées</h3>
+                <p>Comment pouvons-nous vous identifier et situer votre demande ?</p>
+              </div>
+            </div>
+
+
+            <div class="form-grid">
+
+              <div class="form-field">
+                <label for="fullname">Nom et prénom <span>*</span></label>
+
+                <input
+                  id="fullname"
+                  name="fullname"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Votre nom"
+                  maxlength="100"
+                  required
+                >
+              </div>
+
+
+              <div class="form-field">
+                <label for="email">Adresse e-mail <span>*</span></label>
+
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="vous@exemple.fr"
+                  maxlength="254"
+                  required
+                >
+              </div>
+
+
+              <div class="form-field">
+                <label for="phone">Téléphone <small>(facultatif)</small></label>
+
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="Votre numéro"
+                  maxlength="30"
+                >
+              </div>
+
+
+              <div class="form-field">
+                <label for="city">Ville <span>*</span></label>
+
+                <input
+                  id="city"
+                  name="city"
+                  type="text"
+                  autocomplete="address-level2"
+                  placeholder="Votre commune"
+                  maxlength="100"
+                  required
+                >
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- ÉTAPE 2 : ÉQUIPEMENT -->
+
+          <section
+            class="form-step"
+            data-step="1"
+            aria-labelledby="step-heading-2"
+            hidden
+          >
+
+            <div class="step-heading">
+              <span>02</span>
+
+              <div>
+                <h3 id="step-heading-2">Votre équipement</h3>
+                <p>Précisez l’appareil concerné et son environnement.</p>
+              </div>
+            </div>
+
+
+            <div class="form-grid">
+
+              <div class="form-field">
+                <label for="device">Type d’équipement <span>*</span></label>
+
+                <select id="device" name="device" required>
+                  <option value="">Sélectionnez un équipement</option>
+                  <option>Ordinateur fixe</option>
+                  <option>Ordinateur portable</option>
+                  <option>PC gaming</option>
+                  <option>Mac</option>
+                  <option>Imprimante</option>
+                  <option>Routeur / Box Internet</option>
+                  <option>Autre équipement</option>
+                </select>
+              </div>
+
+
+              <div class="form-field">
+                <label for="system">Système d’exploitation <small>(facultatif)</small></label>
+
+                <select id="system" name="system">
+                  <option value="">Je ne sais pas / Non applicable</option>
+                  <option>Windows 11</option>
+                  <option>Windows 10</option>
+                  <option>Windows 8 / 8.1</option>
+                  <option>Linux</option>
+                  <option>macOS</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+
+
+              <div class="form-field">
+                <label for="brand">Marque <small>(facultatif)</small></label>
+
+                <input
+                  id="brand"
+                  name="brand"
+                  type="text"
+                  placeholder="Ex. : Lenovo, HP, Asus…"
+                  maxlength="100"
+                >
+              </div>
+
+
+              <div class="form-field">
+                <label for="model">Modèle <small>(facultatif)</small></label>
+
+                <input
+                  id="model"
+                  name="model"
+                  type="text"
+                  placeholder="Référence si connue"
+                  maxlength="150"
+                >
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- ÉTAPE 3 : INTERVENTION -->
+
+          <section
+            class="form-step"
+            data-step="2"
+            aria-labelledby="step-heading-3"
+            hidden
+          >
+
+            <div class="step-heading">
+              <span>03</span>
+
+              <div>
+                <h3 id="step-heading-3">Votre intervention</h3>
+                <p>Indiquez la prestation et vos préférences de prise en charge.</p>
+              </div>
+            </div>
+
+
+            <div class="form-grid">
+
+              <div class="form-field field-full">
+                <label for="service">Prestation souhaitée <span>*</span></label>
+
+                <select id="service" name="service" required>
+                  <option value="">Choisissez une prestation</option>
+                  <option value="depannage">Dépannage informatique</option>
+                  <option value="domicile">Dépannage à domicile</option>
+                  <option value="distance">Dépannage à distance</option>
+                  <option value="diagnostic">Diagnostic informatique</option>
+                  <option value="windows">Installation Windows</option>
+                  <option value="reinstallation-windows">Réinstallation Windows</option>
+                  <option value="linux">Installation Linux</option>
+                  <option value="logiciels">Installation de logiciels</option>
+                  <option value="nettoyage">Nettoyage logiciel</option>
+                  <option value="securite">Analyse de sécurité / logiciels malveillants</option>
+                  <option value="pilotes">Pilotes & logiciels</option>
+                  <option value="optimisation">Optimisation PC</option>
+                  <option value="sauvegarde">Sauvegarde de données</option>
+                  <option value="recuperation">Étude de récupération de données</option>
+                  <option value="reseau">Configuration réseau</option>
+                  <option value="wifi">Configuration Wi-Fi</option>
+                  <option value="imprimante">Configuration imprimante</option>
+                  <option value="site-web">Création de site web</option>
+                  <option value="amelioration-site">Amélioration de site web</option>
+                  <option value="conseil-numerique">Conseil numérique</option>
+                  <option value="recuperation-compte">Accompagnement à la récupération d’un compte Windows</option>
+                  <option value="autre">Autre demande</option>
+                </select>
+              </div>
+
+
+              <div class="form-field">
+                <label for="method">Mode d’intervention <span>*</span></label>
+
+                <select id="method" name="method" required>
+                  <option value="">Choisissez une préférence</option>
+                  <option>Dépôt de l’équipement</option>
+                  <option>Intervention à domicile</option>
+                  <option>Assistance à distance</option>
+                  <option>Je ne sais pas encore</option>
+                </select>
+
+                <small>Le mode choisi sera étudié selon la faisabilité.</small>
+              </div>
+
+
+              <div class="form-field">
+                <label for="date">Date souhaitée <span>*</span></label>
+
+                <input
+                  id="date"
+                  name="date"
+                  type="date"
+                  required
+                >
+
+                <small>Il s’agit d’une préférence, pas d’une disponibilité confirmée.</small>
+              </div>
+
+
+              <div class="form-field field-full">
+                <label for="time">Horaire préféré <small>(facultatif)</small></label>
+
+                <select id="time" name="time">
+                  <option value="">Sans préférence</option>
+                  <option>Matin (9h – 12h)</option>
+                  <option>Début d’après-midi (13h – 15h)</option>
+                  <option>Fin d’après-midi (15h – 18h)</option>
+                </select>
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- ÉTAPE 4 : DESCRIPTION -->
+
+          <section
+            class="form-step"
+            data-step="3"
+            aria-labelledby="step-heading-4"
+            hidden
+          >
+
+            <div class="step-heading">
+              <span>04</span>
+
+              <div>
+                <h3 id="step-heading-4">Description</h3>
+                <p>Plus le contexte est clair, plus la demande sera facile à étudier.</p>
+              </div>
+            </div>
+
+
+            <div class="form-field">
+
+              <label for="details">
+                Description du problème ou du projet <span>*</span>
+              </label>
+
+              <textarea
+                id="details"
+                name="details"
+                rows="8"
+                maxlength="5000"
+                placeholder="Expliquez ce qui se passe, depuis quand, les messages d’erreur éventuels et le résultat que vous souhaitez obtenir…"
+                required
+              ></textarea>
+
+
+              <div class="helper-panel">
+                <strong>Quelques pistes pour vous aider</strong>
+
+                <ul>
+                  <li>Quel est le problème ou le projet ?</li>
+                  <li>Depuis quand est-il présent ?</li>
+                  <li>Un message d’erreur apparaît-il ?</li>
+                  <li>Quel résultat souhaitez-vous obtenir ?</li>
+                </ul>
+              </div>
+
+
+              <p class="field-warning">
+                Ne transmettez jamais de mot de passe, code de vérification,
+                code PIN ou donnée bancaire.
+              </p>
+
+            </div>
+
+          </section>
+
+
+          <!-- ÉTAPE 5 : RÉCAPITULATIF -->
+
+          <section
+            class="form-step"
+            data-step="4"
+            aria-labelledby="step-heading-5"
+            hidden
+          >
+
+            <div class="step-heading">
+              <span>05</span>
+
+              <div>
+                <h3 id="step-heading-5">Récapitulatif</h3>
+                <p>Relisez les informations avant de transmettre votre demande.</p>
+              </div>
+            </div>
+
+
+            <div
+              class="summary-grid"
+              id="bookingSummary"
+              aria-live="polite"
+            ></div>
+
+
+            <label class="consent-row summary-consent">
+
+              <input
+                type="checkbox"
+                name="contact_authorization"
+                id="contact_authorization"
+                required
+              >
+
+              <span>
+                Je confirme que les informations sont exactes et accepte
+                qu’elles soient utilisées pour traiter ma demande.
+                Je comprends que ma date souhaitée ne constitue pas
+                un rendez-vous confirmé. <b>*</b>
+              </span>
+
+            </label>
+
+
+            <div class="prototype-note">
+              <strong>Votre demande ne vaut pas confirmation de rendez-vous.</strong>
+
+              <p>
+                Après réception et étude de votre demande,
+                les modalités d’intervention devront être convenues séparément.
+              </p>
+            </div>
+
+          </section>
+
+
+          <!-- ERREURS -->
+
+          <div
+            class="form-error"
+            id="bookingError"
+            role="alert"
+            aria-live="assertive"
+            hidden
+          ></div>
+
+
+          <!-- BOUTONS DE NAVIGATION -->
+
+          <div class="step-actions">
+
+            <button
+              class="button button-secondary"
+              id="prevStep"
+              type="button"
+              disabled
+            >
+              ← Précédent
+            </button>
+
+
+            <button
+              class="button button-primary"
+              id="nextStep"
+              type="button"
+            >
+              Continuer <span aria-hidden="true">→</span>
+            </button>
+
+
+            <button
+              class="button button-primary"
+              id="finishBooking"
+              type="submit"
+              hidden
+            >
+              Envoyer ma demande <span aria-hidden="true">↗</span>
+            </button>
+
+          </div>
+
+
+          <p class="form-footnote">
+            * Champs obligatoires · Les informations sont transmises
+            via notre formulaire en ligne.
+          </p>
+
+
+          <p
+            class="form-message"
+            id="formMessage"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+        </form>
+
+      </div>
+
+    </div>
+  </section>
 
 </main>
+
+
+<!-- PIED DE PAGE -->
+
 <footer class="site-footer">
   <div class="container">
+
     <div class="footer-main">
+
       <div class="footer-identity">
+
         <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M11 33V11h12a8 8 0 0 1 0 16H11"/><path d="M23 27h10"/></svg></span>
-          <span class="brand-copy"><strong>Pont'o'Informatique</strong><small>Assistance & services numériques</small></span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44">
+              <path d="M11 33V11h12a8 8 0 0 1 0 16H11"/>
+              <path d="M23 27h10"/>
+            </svg>
+          </span>
+
+          <span class="brand-copy">
+            <strong>Pont'o'Informatique</strong>
+            <small>Assistance & services numériques</small>
+          </span>
         </a>
-        <p>Des solutions informatiques étudiées avec méthode, clarté et attention.</p>
+
+        <p>
+          Des solutions informatiques étudiées avec méthode,
+          clarté et attention.
+        </p>
+
       </div>
-      <div class="footer-column"><h2>Navigation</h2><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="reservation.html">Réservation</a></div>
-      <div class="footer-column"><h2>Prestations</h2><a href="services.html#assistance">Dépannage</a><a href="services.html#systemes">Systèmes</a><a href="services.html#optimisation">Optimisation</a><a href="services.html#reseaux">Réseaux & périphériques</a><a href="services.html#web">Création web</a></div>
-      <div class="footer-column footer-info"><h2>Informations</h2><p>Pontault-Combault et communes voisines.</p><p>Zone envisagée selon la demande et les modalités convenues.</p><a class="footer-text-link" href="contact.html">Consulter les informations pratiques <span aria-hidden="true">↗</span></a></div>
+
+
+      <div class="footer-column">
+        <h2>Navigation</h2>
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="reservation.html">Réservation</a>
+      </div>
+
+
+      <div class="footer-column">
+        <h2>Prestations</h2>
+        <a href="services.html#assistance">Dépannage</a>
+        <a href="services.html#systemes">Systèmes</a>
+        <a href="services.html#optimisation">Optimisation</a>
+        <a href="services.html#reseaux">Réseaux & périphériques</a>
+        <a href="services.html#web">Création web</a>
+      </div>
+
+
+      <div class="footer-column footer-info">
+        <h2>Informations</h2>
+
+        <p>Pontault-Combault et communes voisines.</p>
+
+        <p>
+          Zone envisagée selon la demande et les modalités convenues.
+        </p>
+
+        <a class="footer-text-link" href="contact.html">
+          Consulter les informations pratiques
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> Pont'o'Informatique.</span><span>Prototype de présentation — formulaires non connectés.</span></div>
+
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Pont'o'Informatique.</span>
+      <span>Formulaires de contact et de demande d’intervention en ligne.</span>
+    </div>
+
   </div>
 </footer>
+
 </body>
 </html>
