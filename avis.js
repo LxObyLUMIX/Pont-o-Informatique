@@ -260,6 +260,8 @@
       : "Votre avis nous aide à améliorer la navigation et les fonctionnalités du site.";
 
     elements.requestField.hidden = !isService;
+    elements.request.required = isService;
+    elements.request.disabled = !isService;
 
     if (!state.user) {
       elements.form.hidden = true;
