@@ -1331,3 +1331,11 @@ html {
       padding: 9px 12px;
 }
 }
+
+/* Main navigation: accommodate additional destinations on wide screens. */
+@media (min-width: 861px) {
+  .header-inner { gap: 12px; }
+  .site-nav { flex: 1; justify-content: center; flex-wrap: wrap; gap: 12px 16px; }
+  .site-nav > a:not(.mobile-nav-cta) { font-size: .82rem; }
+  .site-nav > a[aria-current=page]::after { bottom: -5px; }
+}
