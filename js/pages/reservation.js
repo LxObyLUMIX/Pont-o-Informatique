@@ -83,7 +83,7 @@ function setupDateMinimum() {
     const date = $("#date");
 
     if (date) {
-      date.min = localDateString();
+      if (date.tagName === "INPUT") date.min = localDateString();
     }
   }
 
@@ -268,7 +268,7 @@ function setupBookingWizard() {
 
       if (index === 2) {
         const slot = form.elements.namedItem("available_slot");
-        if (!slot || slot.disabled || !slot.value) {
+        if (!slot || slot.disabled || !slot.value || !form.elements.namedItem("date").value) {
           error.hidden = false;
           error.textContent = "Sélectionnez un créneau disponible pour continuer.";
           if (slot && !slot.disabled) slot.focus();
@@ -667,33 +667,54 @@ function setupBookingWizard() {
     const slot = document.getElementById("availableSlot");
     const help = document.getElementById("slotHelp");
     if (!dateField || !slot || !help) return;
-    let slots = [];
+
     const option = (value, label) => {
-      const o = document.createElement("option"); o.value = value; o.textContent = label; return o;
+      const o = document.createElement("option");
+      o.value = value;
+      o.textContent = label;
+      return o;
     };
     const localDay = d => {
       const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
       return y+"-"+m+"-"+day;
     };
-    const render = () => {
+    const dateLabel = d => new Intl.DateTimeFormat("fr-FR", {
+      weekday:"long", day:"numeric", month:"long", year:"numeric"
+    }).format(d);
+    const timeLabel = d => new Intl.DateTimeFormat("fr-FR", {
+      hour:"2-digit", minute:"2-digit"
+    }).format(d);
+    let slots = [];
+    const renderHours = () => {
       const matches = slots.filter(s => localDay(new Date(s.starts_at)) === dateField.value);
-      slot.replaceChildren(option("", "Sélectionner le créneau"));
-      matches.forEach(s => slot.append(option(new Date(s.starts_at).toISOString(),
-        new Intl.DateTimeFormat("fr-FR", {hour:"2-digit", minute:"2-digit"}).format(new Date(s.starts_at)))));
+      slot.replaceChildren(option("", "Sélectionner une heure"));
+      matches.forEach(s => slot.append(option(new Date(s.starts_at).toISOString(), timeLabel(new Date(s.starts_at)))));
       slot.disabled = !dateField.value || !matches.length;
-      help.textContent = !dateField.value ? "Choisissez une date pour afficher les horaires proposés." :
-        matches.length ? "Horaires proposés dans votre fuseau horaire. La demande reste à confirmer." :
-        "Aucun créneau disponible à cette date. Choisissez une autre date.";
+      help.textContent = dateField.value ? "Choisissez une heure disponible pour cette date. Votre demande reste à confirmer." : "Sélectionnez d’abord une date disponible.";
     };
-    dateField.addEventListener("change", render);
+    dateField.addEventListener("change", renderHours);
     try {
       const db = await getSupabaseClient();
       const {data, error} = await db.rpc("ponto_available_slots");
       if (error) throw error;
-      slots = data || [];
-      render();
+      slots = (data || []).filter(s => new Date(s.starts_at).getTime() > Date.now())
+        .sort((a,b) => new Date(a.starts_at) - new Date(b.starts_at));
+      dateField.replaceChildren(option("", slots.length ? "Sélectionner une date" : "Aucune date disponible"));
+      const days = new Set();
+      slots.forEach(s => {
+        const d = new Date(s.starts_at), day = localDay(d);
+        if (!days.has(day)) {
+          days.add(day);
+          dateField.append(option(day, dateLabel(d)));
+        }
+      });
+      dateField.disabled = !slots.length;
+      renderHours();
+      if (!slots.length) help.textContent = "Aucun créneau disponible pour le moment.";
     } catch (_) {
-      slot.replaceChildren(option("", "Disponibilités indisponibles"));
+      dateField.replaceChildren(option("", "Dates indisponibles"));
+      dateField.disabled = true;
+      slot.replaceChildren(option("", "Heures indisponibles"));
       slot.disabled = true;
       help.textContent = "Impossible de charger les disponibilités. Actualisez la page pour réessayer.";
     }

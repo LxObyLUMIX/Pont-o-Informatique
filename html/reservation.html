@@ -428,19 +428,16 @@
               <div class="form-field">
                 <label for="date">Date souhaitée <span>*</span></label>
 
-                <input
-                  id="date"
-                  name="date"
-                  type="date"
-                  required
-                >
+                <select id="date" name="date" required disabled>
+                  <option value="">Chargement des dates disponibles…</option>
+                </select>
 
-                <small>Choisissez une date pour consulter les créneaux proposés ci-dessous. Votre demande reste à confirmer.</small>
+                <small>Seules les dates avec des créneaux disponibles sont proposées.</small>
               </div>
 
 
               <div class="form-field field-full">
-                <label for="availableSlot">Sélectionner le créneau <span>*</span></label>
+                <label for="availableSlot">Créneau horaire <span>*</span></label>
                 <select id="availableSlot" name="available_slot" required disabled>
                   <option value="">Chargement des disponibilités…</option>
                 </select>
