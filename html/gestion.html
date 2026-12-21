@@ -1,17 +1,30 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../js/shared/theme.js" defer></script><link rel="stylesheet" href="../css/global/styles.css"><link rel="stylesheet" href="../css/pages/gestion.css"><link rel="stylesheet" href="../css/global/light-theme.css"><title>Gestion des rendez-vous et prestations</title></head><body data-management="admin">
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../js/shared/theme.js" defer></script>
+<link rel="stylesheet" href="../css/global/styles.css">
+<link rel="stylesheet" href="../css/pages/gestion.css">
+<link rel="stylesheet" href="../css/global/light-theme.css">
+<title>Gestion des rendez-vous et prestations</title></head>
+<body data-management="admin">
 <main class="admin-dashboard gestion-page">
-<a href="administration.html">← Tableau de bord</a>
-<p class="eyebrow">ADMINISTRATION</p><h1>Rendez-vous et prestations</h1>
+<a class="gestion-back" href="administration.html">← Tableau de bord</a>
+<header class="gestion-header"><p class="eyebrow">ADMINISTRATION</p><h1>Gestion des rendez-vous et prestations</h1><p>Organisez vos créneaux, suivez les demandes et mettez à jour votre catalogue.</p></header>
 <p id="gestionMessage" role="status" aria-live="polite">Vérification du compte…</p>
 <div id="gestionContent" hidden>
-<section class="gestion-panel"><h2>Disponibilités</h2><p>Ajoutez des créneaux futurs dans votre fuseau horaire. Un créneau correspond à une seule réservation.</p>
+<section class="gestion-panel"><div class="gestion-heading"><span class="gestion-number">01</span><div><h2>Disponibilités</h2><p>Ajoutez des créneaux futurs dans votre fuseau horaire. Un créneau correspond à une seule réservation.</p></div></div>
 <form id="slotForm"><label for="slotDate">Date et heure</label><input id="slotDate" type="datetime-local" required><button class="button button-primary">Ajouter un créneau</button></form>
 <div id="slotList"></div></section>
-<section class="gestion-panel"><h2>Demandes de rendez-vous</h2><p>Les demandes restent en attente jusqu’à votre validation.</p><div id="bookingList"></div></section>
-<section class="gestion-panel"><h2>Catalogue des prestations</h2><form id="serviceForm">
-<input type="hidden" id="serviceId"><label for="serviceTitle">Nom</label><input id="serviceTitle" maxlength="120" required>
-<label for="serviceDescription">Description</label><textarea id="serviceDescription" maxlength="2000" required></textarea>
+<section class="gestion-panel"><div class="gestion-heading"><span class="gestion-number">02</span><div><h2>Demandes de rendez-vous</h2><p>Les demandes restent en attente jusqu’à votre validation.</p></div></div><div id="bookingList"></div></section>
+<section class="gestion-panel"><div class="gestion-heading"><span class="gestion-number">03</span><div><h2>Catalogue des prestations</h2><p>Créez ou modifiez les prestations proposées sur le site.</p></div></div>
+<form id="serviceForm">
+<input type="hidden" id="serviceId">
+<label for="serviceTitle">Nom</label><input id="serviceTitle" maxlength="120" required>
+<label for="serviceDescription">Description</label><textarea id="serviceDescription" maxlength="2000" rows="4" required></textarea>
 <label for="servicePrice">Tarif indicatif (facultatif)</label><input id="servicePrice" maxlength="100">
-<label><input id="serviceActive" type="checkbox" checked> Visible sur le site</label>
-<button class="button button-primary">Enregistrer</button><button type="button" class="button button-secondary" id="resetService">Nouvelle prestation</button></form><div id="serviceList"></div></section>
-</div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/shared/supabase-config.js"></script><script src="../js/pages/gestion.js"></script></body></html>
+<label class="gestion-check"><input id="serviceActive" type="checkbox" checked> Visible sur le site</label>
+<div class="gestion-actions"><button class="button button-primary">Enregistrer</button><button type="button" class="button button-secondary" id="resetService">Nouvelle prestation</button></div></form>
+<div id="serviceList"></div></section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/shared/supabase-config.js"></script><script src="../js/pages/gestion.js"></script>
+</body></html>

@@ -1,16 +1,35 @@
-/* Shared layout for appointment and service management */
-.gestion-page { padding-top: 3rem; padding-bottom: 4rem; }
-.gestion-page h1 { font-family: var(--font-display); margin: .5rem 0 1rem; }
-.gestion-panel { border: 1px solid var(--border, #465773); border-radius: 18px; padding: 1.5rem; margin: 1.5rem 0; background: #141e30; color: #f4f7ff; }
-.gestion-panel h2 { margin: 0 0 .75rem; }
-.gestion-panel form { display: grid; gap: .7rem; margin: 1rem 0; }
-.gestion-panel label { font-weight: 600; }
-.gestion-panel input:not([type=checkbox]):not([type=hidden]), .gestion-panel select, .gestion-panel textarea { width: 100%; padding: .8rem; border: 1px solid #71829a; border-radius: 10px; background: #101a2b; color: #f4f7ff; font: inherit; }
-.gestion-panel button { justify-self: start; }
-.gestion-row { border-top: 1px solid #71829a; padding: .8rem 0; display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
-.gestion-row span { flex: 1 1 200px; overflow-wrap: anywhere; }
-html[data-theme=light] .gestion-panel { background: #fff; color: #17243b; border-color: #b7c9e0; }
-html[data-theme=light] .gestion-panel input:not([type=checkbox]):not([type=hidden]), html[data-theme=light] .gestion-panel select, html[data-theme=light] .gestion-panel textarea { background: #f5f8ff; color: #17243b; border-color: #8297b6; }
-.gestion-page :focus-visible { outline: 3px solid #508bff; outline-offset: 3px; }
-.gestion-page [hidden] { display: none !important; }
-@media(max-width:600px) { .gestion-page { padding-top: 2rem; } .gestion-panel { padding: 1rem; } }
+/* Gestion : interface dédiée, compatible avec les deux thèmes */
+.gestion-page{--gp-bg:#101a2b;--gp-card:#17243a;--gp-ink:#f2f6ff;--gp-muted:#b4c3db;--gp-line:#354761;--gp-accent:#83b5ff;--gp-field:#101b2d;max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem 5rem;color:var(--gp-ink)}
+html[data-theme=light] .gestion-page{--gp-bg:#edf4ff;--gp-card:#fff;--gp-ink:#182b47;--gp-muted:#465b76;--gp-line:#cbd9eb;--gp-accent:#235db3;--gp-field:#f5f8fd}
+.gestion-back{display:inline-flex;align-items:center;color:var(--gp-accent);font-weight:600;text-decoration:none;margin-bottom:1.5rem}
+.gestion-back:hover{text-decoration:underline}
+.gestion-header{padding:clamp(1.5rem,4vw,3rem);border:1px solid var(--gp-line);border-radius:24px;background:linear-gradient(125deg,var(--gp-bg),var(--gp-card));box-shadow:0 12px 32px #07162a12;margin-bottom:1rem}
+.gestion-header .eyebrow{color:var(--gp-accent);font-size:.75rem;letter-spacing:.15em;font-weight:800;margin:0 0 .65rem}
+.gestion-header h1{font-family:var(--font-display,inherit);font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 .8rem;color:var(--gp-ink)}
+.gestion-header>p:last-child,.gestion-heading p{color:var(--gp-muted);line-height:1.55;margin:0}
+#gestionMessage{padding:.75rem 1rem;border:1px solid var(--gp-line);border-radius:12px;background:var(--gp-bg);color:var(--gp-ink);margin:1rem 0}
+#gestionContent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start}
+.gestion-panel{min-width:0;background:var(--gp-card);border:1px solid var(--gp-line);border-radius:20px;padding:clamp(1.1rem,2.5vw,1.8rem);box-shadow:0 8px 24px #07162a0d;color:var(--gp-ink)}
+.gestion-panel:last-child{grid-column:1/-1}
+.gestion-heading{display:flex;align-items:flex-start;gap:.85rem;margin-bottom:1.35rem}
+.gestion-number{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:12px;background:var(--gp-bg);border:1px solid var(--gp-line);color:var(--gp-accent);font-weight:800;font-size:.85rem}
+.gestion-heading h2{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.2;margin:0 0 .35rem;color:var(--gp-ink)}
+.gestion-panel form{display:grid;gap:.6rem;margin:0 0 1.2rem}
+.gestion-panel label{font-weight:650;font-size:.94rem;color:var(--gp-ink)}
+.gestion-panel input:not([type=checkbox]):not([type=hidden]),.gestion-panel textarea,.gestion-panel select{box-sizing:border-box;width:100%;min-width:0;padding:.8rem .9rem;border:1px solid var(--gp-line);border-radius:10px;background:var(--gp-field);color:var(--gp-ink);font:inherit}
+.gestion-panel textarea{resize:vertical;min-height:6rem}
+.gestion-panel button{cursor:pointer;justify-self:start;max-width:100%;white-space:normal}
+.gestion-panel button:disabled{opacity:.55;cursor:wait}
+.gestion-panel form>.button{margin-top:.35rem}
+.gestion-panel .gestion-check{display:flex;align-items:center;gap:.5rem;margin:.25rem 0}
+.gestion-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+#slotList,#bookingList,#serviceList{display:grid;gap:.65rem}
+#slotList>p,#bookingList>p,#serviceList>p{margin:0;color:var(--gp-muted);padding:.8rem;border:1px dashed var(--gp-line);border-radius:10px}
+.gestion-row{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;padding:.85rem;border:1px solid var(--gp-line);border-radius:12px;background:var(--gp-field);color:var(--gp-ink);overflow-wrap:anywhere}
+.gestion-row span{flex:1 1 180px;min-width:0;line-height:1.5}
+.gestion-row .button,.gestion-row select{font-size:.85rem;padding:.5rem .7rem}
+.gestion-row select{width:auto;max-width:100%}
+.gestion-page :focus-visible{outline:3px solid var(--gp-accent);outline-offset:3px}
+.gestion-page [hidden]{display:none!important}
+@media(min-width:850px){#serviceForm{grid-template-columns:1fr 1fr;column-gap:1rem}#serviceForm label[for=serviceDescription],#serviceDescription,#serviceForm .gestion-check,#serviceForm .gestion-actions{grid-column:1/-1}#serviceForm label[for=servicePrice]{grid-column:1/-1}}
+@media(max-width:760px){#gestionContent{grid-template-columns:1fr}.gestion-page{padding:1.5rem .85rem 3rem}.gestion-header{border-radius:18px}.gestion-panel{border-radius:16px}}
