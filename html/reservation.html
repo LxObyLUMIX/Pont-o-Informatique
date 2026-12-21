@@ -440,22 +440,11 @@
 
 
               <div class="form-field field-full">
-                <label for="availableSlot">Créneau proposé <small>(facultatif)</small></label>
-                <select id="availableSlot" name="available_slot" disabled>
+                <label for="availableSlot">Sélectionner le créneau <span>*</span></label>
+                <select id="availableSlot" name="available_slot" required disabled>
                   <option value="">Chargement des disponibilités…</option>
                 </select>
                 <small id="slotHelp" role="status" aria-live="polite">Choisissez une date pour afficher les horaires proposés.</small>
-              </div>
-
-              <div class="form-field field-full">
-                <label for="time">Horaire préféré <small>(facultatif)</small></label>
-
-                <select id="time" name="time">
-                  <option value="">Sans préférence</option>
-                  <option>Matin (9h – 12h)</option>
-                  <option>Début d’après-midi (13h – 15h)</option>
-                  <option>Fin d’après-midi (15h – 18h)</option>
-                </select>
               </div>
 
             </div>

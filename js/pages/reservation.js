@@ -158,7 +158,7 @@ async function saveRequestForConnectedClient(form, getValue) {
         getValue("service") ||
         "Autre demande",
       preferred_date: getValue("date") || null,
-      preferred_time: getValue("time") || null,
+      preferred_time: getValue("available_slot") ? new Date(getValue("available_slot")).toTimeString().slice(0, 8) : null,
       details: additionalDetails || null
     };
 
@@ -225,6 +225,11 @@ function setupBookingWizard() {
 
       if (!value) return "Non renseigné";
 
+      if (name === "available_slot") {
+        const d = new Date(value);
+        return Number.isNaN(d.getTime()) ? value : d.toLocaleString("fr-FR");
+      }
+
       if (name === "service") {
         return SERVICE_LABELS[value] || "Autre demande";
       }
@@ -261,7 +266,17 @@ function setupBookingWizard() {
     const validateStep = (index) => {
       clearError();
 
-      const fields = $$(
+      if (index === 2) {
+        const slot = form.elements.namedItem("available_slot");
+        if (!slot || slot.disabled || !slot.value) {
+          error.hidden = false;
+          error.textContent = "Sélectionnez un créneau disponible pour continuer.";
+          if (slot && !slot.disabled) slot.focus();
+          return false;
+        }
+      }
+
+      const fields = $$( 
         "input,select,textarea",
         steps[index]
       ).filter((field) => {
@@ -341,8 +356,7 @@ function setupBookingWizard() {
           ["Prestation", displayValue("service")],
           ["Mode", displayValue("method")],
           ["Date souhaitée", displayValue("date")],
-          ["Créneau proposé", displayValue("available_slot")],
-          ["Horaire", displayValue("time")]
+          ["Créneau sélectionné", displayValue("available_slot")]
         ]),
 
         addSummaryCard("Votre description", [
@@ -512,6 +526,14 @@ function setupBookingWizard() {
         return;
       }
 
+      const selectedSlot = form.elements.namedItem("available_slot");
+      if (!selectedSlot || selectedSlot.disabled || !selectedSlot.value) {
+        showStep(2, true);
+        error.hidden = false;
+        error.textContent = "Sélectionnez un créneau disponible avant d’envoyer votre demande.";
+        return;
+      }
+
       const requiredGroups = [0, 1, 2, 3];
 
       for (const index of requiredGroups) {
@@ -655,13 +677,13 @@ function setupBookingWizard() {
     };
     const render = () => {
       const matches = slots.filter(s => localDay(new Date(s.starts_at)) === dateField.value);
-      slot.replaceChildren(option("", "Sans préférence de créneau"));
+      slot.replaceChildren(option("", "Sélectionner le créneau"));
       matches.forEach(s => slot.append(option(new Date(s.starts_at).toISOString(),
         new Intl.DateTimeFormat("fr-FR", {hour:"2-digit", minute:"2-digit"}).format(new Date(s.starts_at)))));
       slot.disabled = !dateField.value || !matches.length;
       help.textContent = !dateField.value ? "Choisissez une date pour afficher les horaires proposés." :
         matches.length ? "Horaires proposés dans votre fuseau horaire. La demande reste à confirmer." :
-        "Aucun créneau proposé à cette date. Vous pouvez conserver une date souhaitée.";
+        "Aucun créneau disponible à cette date. Choisissez une autre date.";
     };
     dateField.addEventListener("change", render);
     try {
@@ -673,7 +695,7 @@ function setupBookingWizard() {
     } catch (_) {
       slot.replaceChildren(option("", "Disponibilités indisponibles"));
       slot.disabled = true;
-      help.textContent = "Les disponibilités ne peuvent pas être chargées. Vous pouvez quand même envoyer votre demande.";
+      help.textContent = "Impossible de charger les disponibilités. Actualisez la page pour réessayer.";
     }
   }
 
