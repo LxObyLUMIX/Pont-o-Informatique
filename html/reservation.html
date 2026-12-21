@@ -30,9 +30,19 @@
   <link rel="stylesheet" href="../css/global/styles.css">
 <link rel="stylesheet" href="../css/pages/reservation.css">
   <link rel="stylesheet" href="../css/global/light-theme.css">
+<link rel="stylesheet" href="../css/global/quick-links.css">
 </head>
 
 <body data-page="reservation">
+<nav class="quick-links" aria-label="Accès rapides">
+  <div class="quick-links-inner">
+    <a href="rendez-vous.html">Rendez-vous & prestations</a>
+    <a href="faq.html">FAQ</a>
+    <a href="recherche.html">Recherche</a>
+    <a href="espace-client.html">Espace client</a>
+    <a href="gestion.html">Gestion</a>
+  </div>
+</nav>
 
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
@@ -433,9 +443,17 @@
                 >
 
                 <small>Il s’agit d’une préférence, pas d’une disponibilité confirmée.</small>
-                <small><a href="rendez-vous.html">Voir les créneaux disponibles</a> (demande séparée, sur compte).</small>
+                <small>Les disponibilités sont proposées ci-dessous.</small>
               </div>
 
+
+              <div class="form-field field-full">
+                <label for="availableSlot">Créneau disponible <small>(facultatif)</small></label>
+                <select id="availableSlot" name="available_slot" disabled>
+                  <option value="">Chargement des disponibilités…</option>
+                </select>
+                <small id="slotHelp" role="status" aria-live="polite">Choisissez une date pour afficher les horaires proposés.</small>
+              </div>
 
               <div class="form-field field-full">
                 <label for="time">Horaire préféré <small>(facultatif)</small></label>
@@ -674,7 +692,6 @@
         <a href="services.html">Services</a>
         <a href="contact.html">Contact</a>
         <a href="faq.html">Questions fréquentes</a>
-        <a href="recherche.html">Recherche</a>
         <a href="reservation.html">Réservation</a>
       </div>
 

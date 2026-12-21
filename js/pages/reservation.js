@@ -140,6 +140,7 @@ async function saveRequestForConnectedClient(form, getValue) {
     const description = getValue("details");
 
     const additionalDetails = [
+      getValue("available_slot") ? `Créneau proposé souhaité (UTC) : ${getValue("available_slot")}` : "",
       city ? `Ville : ${city}` : "",
       method ? `Mode souhaité : ${method}` : "",
       description ? `Description : ${description}` : ""
@@ -340,6 +341,7 @@ function setupBookingWizard() {
           ["Prestation", displayValue("service")],
           ["Mode", displayValue("method")],
           ["Date souhaitée", displayValue("date")],
+          ["Créneau proposé", displayValue("available_slot")],
           ["Horaire", displayValue("time")]
         ]),
 
@@ -638,8 +640,46 @@ function setupBookingWizard() {
     showStep(0);
   }
 
+  async function setupAvailableSlots() {
+    const dateField = document.getElementById("date");
+    const slot = document.getElementById("availableSlot");
+    const help = document.getElementById("slotHelp");
+    if (!dateField || !slot || !help) return;
+    let slots = [];
+    const option = (value, label) => {
+      const o = document.createElement("option"); o.value = value; o.textContent = label; return o;
+    };
+    const localDay = d => {
+      const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0");
+      return y+"-"+m+"-"+day;
+    };
+    const render = () => {
+      const matches = slots.filter(s => localDay(new Date(s.starts_at)) === dateField.value);
+      slot.replaceChildren(option("", "Sans préférence de créneau"));
+      matches.forEach(s => slot.append(option(new Date(s.starts_at).toISOString(),
+        new Intl.DateTimeFormat("fr-FR", {hour:"2-digit", minute:"2-digit"}).format(new Date(s.starts_at)))));
+      slot.disabled = !dateField.value || !matches.length;
+      help.textContent = !dateField.value ? "Choisissez une date pour afficher les horaires proposés." :
+        matches.length ? "Horaires proposés dans votre fuseau horaire. La demande reste à confirmer." :
+        "Aucun créneau proposé à cette date. Vous pouvez conserver une date souhaitée.";
+    };
+    dateField.addEventListener("change", render);
+    try {
+      const db = await getSupabaseClient();
+      const {data, error} = await db.rpc("ponto_available_slots");
+      if (error) throw error;
+      slots = data || [];
+      render();
+    } catch (_) {
+      slot.replaceChildren(option("", "Disponibilités indisponibles"));
+      slot.disabled = true;
+      help.textContent = "Les disponibilités ne peuvent pas être chargées. Vous pouvez quand même envoyer votre demande.";
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     setupDateMinimum();
     setupBookingWizard();
+    setupAvailableSlots();
   });
 })();

@@ -3,8 +3,18 @@
 <title>Recherche | Pont'o'Informatique</title>
 <meta name="description" content="Retrouvez les réponses aux questions fréquentes sur les interventions et services informatiques.">
 <script src="../js/shared/theme.js" defer></script><script src="../js/shared/site.js" defer></script>
-<link rel="stylesheet" href="../css/global/styles.css"><link rel="stylesheet" href="../css/pages/faq.css"><link rel="stylesheet" href="../css/global/light-theme.css">
-<script src="../js/pages/recherche.js" defer></script></head><body data-page="recherche">
+<link rel="stylesheet" href="../css/global/styles.css"><link rel="stylesheet" href="../css/pages/recherche.css"><link rel="stylesheet" href="../css/global/light-theme.css">
+<script src="../js/pages/recherche.js" defer></script><link rel="stylesheet" href="../css/global/quick-links.css">
+</head><body data-page="recherche">
+<nav class="quick-links" aria-label="Accès rapides">
+  <div class="quick-links-inner">
+    <a href="rendez-vous.html">Rendez-vous & prestations</a>
+    <a href="faq.html">FAQ</a>
+    <a href="recherche.html">Recherche</a>
+    <a href="espace-client.html">Espace client</a>
+    <a href="gestion.html">Gestion</a>
+  </div>
+</nav>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -45,13 +55,22 @@
 
 
 
-<main id="contenu" class="container faq-page">
-<p class="eyebrow">NAVIGATION</p><h1>Rechercher sur le site</h1>
-<p>Recherchez une page ou une prestation.</p>
-<label for="siteSearch">Votre recherche</label>
-<input id="siteSearch" type="search" placeholder="Ex. dépannage, réservation…" autocomplete="off">
-<p id="siteSearchCount" role="status" aria-live="polite"></p>
-<ul id="siteSearchResults"></ul>
+<main id="contenu" class="container search-page">
+  <section class="search-hero">
+    <p class="eyebrow">NAVIGATION</p>
+    <h1>Rechercher sur le site</h1>
+    <p>Retrouvez rapidement une prestation, une page ou une démarche.</p>
+    <label for="siteSearch">Votre recherche</label>
+    <div class="search-input-wrap">
+      <input id="siteSearch" type="search" placeholder="Ex. : dépannage, rendez-vous…" autocomplete="off">
+      <button id="clearSearch" type="button" class="button button-secondary">Effacer</button>
+    </div>
+  </section>
+  <section class="search-results-panel" aria-labelledby="resultsTitle">
+    <h2 id="resultsTitle">Résultats</h2>
+    <p id="siteSearchCount" role="status" aria-live="polite"></p>
+    <ul id="siteSearchResults" class="search-results"></ul>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -86,8 +105,7 @@
         <a href="index.html">Accueil</a>
         <a href="services.html">Services</a>
         <a href="contact.html">Contact</a>
-        <a href="rendez-vous.html">Rendez-vous et prestations</a>
-        <a href="reservation.html">Demander une intervention</a>
+          <a href="reservation.html">Demander une intervention</a>
       </div>
 
       <div class="footer-column">

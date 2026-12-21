@@ -11,7 +11,10 @@
     ["Contact", "contact.html", "question message email"],
     ["Demander une intervention", "reservation.html", "réservation rendez-vous formulaire"],
     ["Questions fréquentes", "faq.html", "faq aide suivi rendez-vous"],
-    ["Espace client", "espace-client.html", "compte suivi demandes connexion"]
+    ["Espace client", "espace-client.html", "compte suivi demandes connexion"],
+    ["Rendez-vous et prestations", "rendez-vous.html", "créneaux disponibilité réservation horaires"],
+    ["Connexion", "connexion.html", "compte client authentification"],
+    ["Gestion des rendez-vous", "gestion.html", "administration gestion créneaux prestations"]
   ];
   const input = document.getElementById("siteSearch");
   const results = document.getElementById("siteSearchResults");
@@ -24,15 +27,22 @@
     results.replaceChildren();
     matches.forEach(([title, href]) => {
       const item = document.createElement("li");
-      item.className = "faq-item";
+      item.className = "search-result";
       const link = document.createElement("a");
       link.href = href;
-      link.textContent = title;
-      item.appendChild(link);
+      link.textContent = title + " →";
+      const description = document.createElement("p");
+      description.textContent = keywords;
+      item.append(link, description);
       results.appendChild(item);
     });
     count.textContent = matches.length ? matches.length + " résultat(s)" : "Aucun résultat. Essayez un autre mot.";
   }
+  document.getElementById("clearSearch").addEventListener("click", () => {
+    input.value = "";
+    render();
+    input.focus();
+  });
   input.addEventListener("input", render);
   render();
 })();
