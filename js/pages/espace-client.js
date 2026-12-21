@@ -165,9 +165,54 @@
 
     footer.append(footerText, footerStatus);
 
-    card.append(top, divider, details, footer);
+    card.append(top, divider, details, createTracking(request.status), footer);
 
     return card;
+  }
+
+  function createTracking(currentStatus) {
+    const section = document.createElement("section");
+    section.className = "intervention-tracking";
+    section.setAttribute("aria-label", "Avancement de la demande");
+    const title = document.createElement("h4");
+    title.textContent = "Suivi de l’intervention";
+    section.appendChild(title);
+    if (currentStatus === "cancelled") {
+      const message = document.createElement("p");
+      message.textContent = "Cette demande a été annulée.";
+      section.appendChild(message);
+      return section;
+    }
+    const steps = [
+      ["pending", "Demande reçue"],
+      ["reviewing", "Étude de la demande"],
+      ["accepted", "Demande acceptée"],
+      ["completed", "Intervention terminée"]
+    ];
+    const current = steps.findIndex(([key]) => key === currentStatus);
+    if (current < 0) {
+      const message = document.createElement("p");
+      message.textContent = "Avancement indisponible.";
+      section.appendChild(message);
+      return section;
+    }
+    const list = document.createElement("ol");
+    list.className = "tracking-steps";
+    steps.forEach(([, label], index) => {
+      const item = document.createElement("li");
+      item.className = index < current ? "is-done" : index === current ? "is-current" : "is-pending";
+      if (index === current) item.setAttribute("aria-current", "step");
+      const marker = document.createElement("span");
+      marker.className = "tracking-marker";
+      marker.setAttribute("aria-hidden", "true");
+      marker.textContent = index < current ? "✓" : String(index + 1);
+      const text = document.createElement("span");
+      text.textContent = label + (index === current ? " — étape actuelle" : "");
+      item.append(marker, text);
+      list.appendChild(item);
+    });
+    section.appendChild(list);
+    return section;
   }
 
   function updateStats(requests) {

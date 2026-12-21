@@ -1,0 +1,9 @@
+.intervention-tracking { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--border-color, #64748b66); border-radius: 14px; }
+.intervention-tracking h4 { margin: 0 0 .85rem; font-size: 1rem; }
+.tracking-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
+.tracking-steps li { display: flex; align-items: center; gap: .65rem; color: inherit; }
+.tracking-marker { display: inline-flex; align-items: center; justify-content: center; width: 1.8rem; height: 1.8rem; flex: 0 0 1.8rem; border: 1px solid currentColor; border-radius: 50%; font-size: .8rem; }
+.tracking-steps .is-done .tracking-marker { background: #16794a; color: white; border-color: #16794a; }
+.tracking-steps .is-current .tracking-marker { background: #2463cf; color: white; border-color: #2463cf; }
+.tracking-steps .is-current { font-weight: 700; }
+.tracking-steps .is-pending { opacity: .7; }
