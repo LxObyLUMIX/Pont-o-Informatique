@@ -55,7 +55,7 @@ function getSupabaseClient() {
         );
 
         await appendScriptOnce(
-          new URL("js/shared/supabase-config.js", document.baseURI).href,
+          new URL("../js/shared/supabase-config.js", document.baseURI).href,
           "data-ponto-supabase-config",
           () => Boolean(window.pontoSupabase)
         );
