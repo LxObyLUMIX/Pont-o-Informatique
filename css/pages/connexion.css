@@ -1,0 +1,79 @@
+/* PONT'O'INFORMATIQUE — PAGE CONNEXION */
+
+.auth-page {
+  min-height: 75vh;
+        display: grid;
+        place-items: center;
+        padding: 60px 20px;
+}
+
+.auth-card {
+  width: min(100%, 460px);
+        padding: 38px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 22px;
+        background: rgba(15, 25, 43, .92);
+        box-shadow: 0 25px 80px rgba(0,0,0,.25);
+        text-align: center;
+}
+
+.auth-card h1 {
+  margin-bottom: 12px;
+}
+
+.auth-card p {
+  line-height: 1.7;
+        opacity: .8;
+}
+
+.google-button {
+  width: 100%;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
+        padding: 12px 18px;
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 12px;
+        background: #fff;
+        color: #172033;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform .2s, box-shadow .2s;
+}
+
+.google-button:hover {
+  transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+.google-button:disabled {
+  opacity: .6;
+        cursor: wait;
+        transform: none;
+}
+
+.google-icon {
+  width: 21px;
+        height: 21px;
+}
+
+.auth-message {
+  min-height: 24px;
+        margin-top: 18px;
+        font-size: 14px;
+}
+
+.auth-back {
+  display: inline-block;
+        margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+.auth-card {
+  padding: 28px 20px;
+}
+}

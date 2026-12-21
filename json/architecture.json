@@ -1,0 +1,15 @@
+{
+  "project": "Pont’o-Informatique",
+  "layout": "organized-by-file-type",
+  "html": "html/",
+  "global_css": "css/global/",
+  "page_css": "css/pages/",
+  "shared_js": "js/shared/",
+  "page_js": "js/pages/",
+  "json": "json/",
+  "xml": "xml/",
+  "docs": "docs/",
+  "root_entry": "index.html",
+  "root_entry_purpose": "GitHub Pages redirect to html/index.html",
+  "public_base_url": "https://lxobylumix.github.io/Pont-o-Informatique/html/"
+}

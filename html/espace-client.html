@@ -1,0 +1,161 @@
+ <!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <title>Mon espace client — Pont'o'Informatique</title>
+  <meta name="description" content="Retrouvez vos demandes d'intervention informatique.">
+  <script src="../js/shared/theme.js" defer></script>
+
+  <link rel="stylesheet" href="../css/global/styles.css">
+  <link rel="stylesheet" href="../css/global/light-theme.css">
+  <link rel="stylesheet" href="../css/pages/espace-client.css">
+</head>
+
+<body data-page="client-dashboard">
+
+  <main class="dashboard">
+
+    <nav class="dashboard-topbar" aria-label="Navigation de l'espace client">
+      <a class="dashboard-brand" href="index.html">
+        <span class="dashboard-brand-mark">P</span>
+        <span>
+          <strong>PONT'O'INFORMATIQUE</strong>
+          <small>ESPACE CLIENT</small>
+        </span>
+      </a>
+
+      <a class="dashboard-back-link" href="index.html">
+        <span aria-hidden="true">←</span> Retour au site
+      </a>
+    </nav>
+
+    <section class="dashboard-hero">
+      <div class="dashboard-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> VOTRE ESPACE PERSONNEL</p>
+        <h1>Bonjour <span class="gradient-text" id="greetingName">!</span></h1>
+        <p class="dashboard-intro">
+          Bienvenue dans votre espace client. Retrouvez vos demandes,
+          suivez leur avancement et gardez toutes vos informations au même endroit.
+        </p>
+      </div>
+
+      <a class="button button-primary dashboard-new-request" href="reservation.html">
+        <span aria-hidden="true">＋</span>
+        Nouvelle demande
+      </a>
+    </section>
+
+    <section class="profile-panel" aria-label="Mon profil">
+      <div class="profile-main">
+        <div class="profile-avatar-wrap">
+          <img
+            id="profileAvatar"
+            class="profile-avatar"
+            alt="Photo de profil"
+            src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp"
+          >
+          <span class="profile-online-indicator" aria-label="Connecté"></span>
+        </div>
+
+        <div class="profile-copy">
+          <span class="profile-label">MON COMPTE</span>
+          <h2 id="profileName">Chargement...</h2>
+          <p id="profileEmail"></p>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <span class="account-secure">
+          <span aria-hidden="true">✦</span> Espace sécurisé
+        </span>
+        <button class="button button-secondary button-small" id="logoutButton" type="button">
+          Déconnexion <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="dashboard-stats" aria-label="Résumé de mes demandes">
+      <div class="stat-card stat-total">
+        <div class="stat-top">
+          <span class="stat-icon" aria-hidden="true">▤</span>
+          <span class="stat-caption">VOTRE ACTIVITÉ</span>
+        </div>
+        <strong class="stat-number" id="statTotal">—</strong>
+        <span class="stat-description">Demandes au total</span>
+      </div>
+
+      <div class="stat-card stat-pending">
+        <div class="stat-top">
+          <span class="stat-icon" aria-hidden="true">◷</span>
+          <span class="stat-caption">À TRAITER</span>
+        </div>
+        <strong class="stat-number" id="statPending">—</strong>
+        <span class="stat-description">En attente</span>
+      </div>
+
+      <div class="stat-card stat-progress">
+        <div class="stat-top">
+          <span class="stat-icon" aria-hidden="true">↗</span>
+          <span class="stat-caption">SUIVI</span>
+        </div>
+        <strong class="stat-number" id="statProgress">—</strong>
+        <span class="stat-description">En cours de traitement</span>
+      </div>
+
+      <div class="stat-card stat-completed">
+        <div class="stat-top">
+          <span class="stat-icon" aria-hidden="true">✓</span>
+          <span class="stat-caption">FINALISÉES</span>
+        </div>
+        <strong class="stat-number" id="statCompleted">—</strong>
+        <span class="stat-description">Demandes terminées</span>
+      </div>
+    </section>
+
+    <section class="requests-section">
+      <div class="requests-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> VOTRE SUIVI</p>
+          <h2>Mes demandes</h2>
+          <p class="requests-subtitle">
+            Consultez l'historique et l'état de vos interventions.
+          </p>
+        </div>
+
+        <span class="requests-counter" id="requestsCounter">Chargement...</span>
+      </div>
+
+      <div id="requestsList" class="requests-list" aria-live="polite" aria-busy="true">
+        <div class="dashboard-message">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          Chargement de vos demandes...
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-help">
+      <div class="help-icon" aria-hidden="true">?</div>
+      <div>
+        <h3>Besoin d'aide ?</h3>
+        <p>Une question concernant votre demande ? Notre équipe reste à votre disposition.</p>
+      </div>
+      <a href="contact.html" class="help-link">Nous contacter <span aria-hidden="true">→</span></a>
+    </section>
+
+    <footer class="dashboard-footer">
+      <a href="index.html">Pont'o'Informatique</a>
+      <span>Votre informatique, notre priorité.</span>
+      <span>© <span id="dashboardYear"></span></span>
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/shared/supabase-config.js"></script>
+  <script src="../js/shared/auth.js"></script>
+  <script src="../js/pages/espace-client.js"></script>
+
+</body>
+</html>

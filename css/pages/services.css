@@ -1,0 +1,113 @@
+/* PONT'O'INFORMATIQUE — PAGE SERVICES */
+
+.category-jump {
+  display:flex;flex-wrap:wrap;gap:9px;margin-top:34px
+}
+
+.category-jump a {
+  padding:8px 12px;border:1px solid var(--border);border-radius:30px;color:#aabbd2;background:rgba(255,255,255,.025);font-size:.72rem;transition:background .2s ease,border-color .2s ease
+}
+
+.category-jump a:hover {
+  background:rgba(57,136,255,.1);border-color:var(--border-blue)
+}
+
+.service-category {
+  padding-block:76px
+}
+
+.service-category:nth-of-type(even) {
+  background:rgba(255,255,255,.012);border-block:1px solid rgba(160,188,228,.05)
+}
+
+.category-heading {
+  display:grid;grid-template-columns:1fr .72fr;align-items:end;gap:35px;margin-bottom:32px
+}
+
+.category-heading h2 {
+  margin:0;font-size:clamp(1.9rem,3.5vw,2.8rem)
+}
+
+.category-heading>p {
+  max-width:440px;margin:0 0 5px auto;font-size:.9rem
+}
+
+.offer-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px
+}
+
+.offer-card {
+  display:flex;flex-direction:column;align-items:flex-start;min-height:245px;padding:23px;border:1px solid var(--border);border-radius:var(--r-lg);background:linear-gradient(145deg,rgba(17,31,50,.85),rgba(10,18,30,.94));transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+
+.offer-card:hover {
+  transform:translateY(-3px);border-color:rgba(75,150,245,.3);box-shadow:0 14px 34px rgba(0,0,0,.2)
+}
+
+.offer-top {
+  display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:20px
+}
+
+.offer-icon {
+  width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(57,136,255,.2);border-radius:12px;background:rgba(57,136,255,.09);color:#91bdff
+}
+
+.offer-code {
+  color:#657995;font-size:.64rem;letter-spacing:.1em
+}
+
+.offer-card h3 {
+  margin:0 0 8px;font-size:1.06rem
+}
+
+.offer-card p {
+  margin:0 0 20px;font-size:.82rem;line-height:1.7
+}
+
+.offer-card .button {
+  margin-top:auto
+}
+
+@media (max-width:860px) {
+.category-heading {
+  grid-template-columns:1fr;gap:14px
+}
+
+.category-heading>p {
+  margin:0
+}
+
+.offer-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+}
+}
+
+@media (max-width:600px) {
+.offer-grid {
+  grid-template-columns:1fr
+}
+
+.category-jump {
+  gap:7px
+}
+
+.category-jump a {
+  font-size:.65rem;padding:7px 10px
+}
+
+.service-category {
+  padding-block:55px
+}
+
+.category-heading {
+  margin-bottom:24px
+}
+
+.category-heading h2 {
+  font-size:2rem
+}
+
+.offer-card {
+  min-height:0;padding:20px
+}
+}

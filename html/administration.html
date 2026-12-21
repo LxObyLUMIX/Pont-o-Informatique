@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+
+  <title>Administration — Pont'o'Informatique</title>
+  <meta name="description" content="Console de gestion administrative de Pont'o'Informatique.">
+  <script src="../js/shared/theme.js" defer></script>
+
+  <link rel="stylesheet" href="../css/global/styles.css">
+  <link rel="stylesheet" href="../css/global/light-theme.css">
+  <link rel="stylesheet" href="../css/pages/administration.css">
+</head>
+
+<body data-page="admin-dashboard">
+
+  <main class="admin-dashboard">
+
+    <header class="admin-header">
+      <div class="admin-heading">
+        <p class="eyebrow">PONT'O'INFORMATIQUE <span class="admin-live-dot"></span></p>
+        <h1>Centre de contrôle<span class="admin-title-dot">.</span></h1>
+        <p class="admin-subtitle">Gérez votre activité et suivez les demandes clients.</p>
+      </div>
+
+      <div class="admin-header-actions">
+        <span class="admin-access-label">
+          <span class="admin-access-dot"></span>
+          Accès administrateur
+        </span>
+
+        <button class="button button-secondary" id="refreshButton" type="button">
+          <span aria-hidden="true">↻</span> Actualiser
+        </button>
+
+        <button class="button button-outline" id="logoutButton" type="button">
+          Déconnexion
+        </button>
+      </div>
+    </header>
+
+    <section class="admin-welcome">
+      <div>
+        <p class="admin-welcome-label">TABLEAU DE BORD</p>
+        <h2>Vue d'ensemble</h2>
+        <p>Voici l'activité de vos demandes d'intervention.</p>
+      </div>
+      <div class="admin-welcome-icon" aria-hidden="true">⌘</div>
+    </section>
+
+    <section class="admin-stats" aria-label="Statistiques des demandes">
+
+      <article class="admin-stat admin-stat-total">
+        <div class="admin-stat-top">
+          <span class="admin-stat-label">Total des demandes</span>
+          <span class="admin-stat-icon">▤</span>
+        </div>
+        <strong id="totalRequests">—</strong>
+        <span class="admin-stat-caption">Toutes les demandes reçues</span>
+      </article>
+
+      <article class="admin-stat admin-stat-pending">
+        <div class="admin-stat-top">
+          <span class="admin-stat-label">En attente</span>
+          <span class="admin-stat-icon">◷</span>
+        </div>
+        <strong id="pendingRequests">—</strong>
+        <span class="admin-stat-caption">À examiner</span>
+      </article>
+
+      <article class="admin-stat admin-stat-progress">
+        <div class="admin-stat-top">
+          <span class="admin-stat-label">En traitement</span>
+          <span class="admin-stat-icon">↗</span>
+        </div>
+        <strong id="reviewingRequests">—</strong>
+        <span class="admin-stat-caption">Étude et interventions acceptées</span>
+      </article>
+
+      <article class="admin-stat admin-stat-completed">
+        <div class="admin-stat-top">
+          <span class="admin-stat-label">Terminées</span>
+          <span class="admin-stat-icon">✓</span>
+        </div>
+        <strong id="completedRequests">—</strong>
+        <span class="admin-stat-caption">Demandes clôturées</span>
+      </article>
+
+    </section>
+
+    <section class="admin-management">
+
+      <div class="admin-section-heading">
+        <div>
+          <p class="admin-section-eyebrow">GESTION CLIENTS</p>
+          <h2>Demandes d'intervention</h2>
+          <p>Consultez les demandes et mettez à jour leur avancement.</p>
+        </div>
+
+        <span class="admin-request-count" id="visibleRequestCount">— demande(s)</span>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="admin-search">
+          <span aria-hidden="true">⌕</span>
+          <input
+            id="adminSearch"
+            type="search"
+            placeholder="Rechercher un client, un service..."
+            aria-label="Rechercher une demande"
+          >
+        </div>
+
+        <div class="admin-filter">
+          <label for="statusFilter">Statut</label>
+          <select id="statusFilter">
+            <option value="all">Tous les statuts</option>
+            <option value="pending">En attente</option>
+            <option value="reviewing">En cours d'étude</option>
+            <option value="accepted">Acceptée</option>
+            <option value="completed">Terminée</option>
+            <option value="cancelled">Annulée</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="adminMessage" class="admin-message" role="status" aria-live="polite">
+        Chargement des demandes...
+      </div>
+
+      <div class="admin-table-wrapper" id="adminTableWrapper" hidden>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>CLIENT</th>
+              <th>SERVICE</th>
+              <th>ÉQUIPEMENT</th>
+              <th>DATE SOUHAITÉE</th>
+              <th>REÇUE LE</th>
+              <th>STATUT</th>
+            </tr>
+          </thead>
+          <tbody id="adminRequestsBody"></tbody>
+        </table>
+      </div>
+
+      <div id="adminEmptyFilter" class="admin-empty-filter" hidden>
+        <span aria-hidden="true">⌕</span>
+        <strong>Aucun résultat</strong>
+        <p>Aucune demande ne correspond à cette recherche.</p>
+      </div>
+
+      <p class="admin-last-update" id="adminLastUpdate"></p>
+
+    </section>
+
+    <footer class="admin-footer">
+      <a href="index.html">← Retour au site</a>
+      <span>Pont'o'Informatique · Console d'administration</span>
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/shared/supabase-config.js"></script>
+  <script src="../js/shared/auth.js"></script>
+  <script src="../js/pages/administration.js"></script>
+
+</body>
+</html>
