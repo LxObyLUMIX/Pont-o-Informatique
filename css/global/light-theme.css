@@ -1845,3 +1845,37 @@
   background: transparent;
   pointer-events: none;
 }
+
+/* Avis : onglets de catégorie en thème clair */
+:root[data-theme="light"] .reviews-tabs {
+  background: transparent;
+  border: 0;
+}
+:root[data-theme="light"] .reviews-tab {
+  background: #ffffff;
+  color: #43536b;
+  border: 1px solid #cbdcf1;
+  box-shadow: 0 3px 12px rgba(26,54,91,.05);
+}
+:root[data-theme="light"] .reviews-tab strong { color: #172b45; }
+:root[data-theme="light"] .reviews-tab small { color: #526780; }
+:root[data-theme="light"] .reviews-tab:hover {
+  background: #f0f7ff;
+  border-color: #82ade8;
+}
+:root[data-theme="light"] .reviews-tab.is-active,
+:root[data-theme="light"] .reviews-tab[aria-selected="true"] {
+  background: #e8f2ff;
+  border-color: #1768d8;
+  box-shadow: 0 4px 16px rgba(23,104,216,.12);
+}
+:root[data-theme="light"] .reviews-tab.is-active strong,
+:root[data-theme="light"] .reviews-tab[aria-selected="true"] strong,
+:root[data-theme="light"] .reviews-tab.is-active .reviews-tab-arrow,
+:root[data-theme="light"] .reviews-tab[aria-selected="true"] .reviews-tab-arrow {
+  color: #155fc4;
+}
+:root[data-theme="light"] .reviews-tab:focus-visible {
+  outline: 2px solid #1768d8;
+  outline-offset: 3px;
+}
