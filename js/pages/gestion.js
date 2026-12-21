@@ -69,6 +69,39 @@
       const profile=await query(db.from("profiles").select("role").eq("id",user.id).single());
       if(profile?.role!=="admin") { msg("Accès réservé à l’administration."); return; }
       $("gestionContent").hidden=false;
+      const localDay = d => { const x=new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+      const today=localDay(new Date());
+      $("bulkStart").value=today; $("bulkEnd").value=today;
+      $("blockStart").value=today; $("blockEnd").value=today;
+      $("allDays").onclick=()=>document.querySelectorAll("#bulkDays input").forEach(x=>x.checked=true);
+      $("sixMonths").onclick=()=>{ const d=new Date($("bulkStart").value+"T12:00:00"); if(!Number.isFinite(d.getTime()))return; d.setMonth(d.getMonth()+6); $("bulkEnd").value=localDay(d); };
+      const range=(a,b)=>{ const start=new Date(a+"T00:00:00"), end=new Date(b+"T00:00:00"); if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<start||end-start>367*86400000)throw Error("Choisissez une période valide de 12 mois maximum."); return [start,end]; };
+      const busy=async (button, action)=>{button.disabled=true;try{await action();}catch(e){msg(e.message||"Une erreur est survenue.");}finally{button.disabled=false;}};
+      $("bulkSlots").addEventListener("submit",e=>{e.preventDefault();busy(e.submitter,async()=>{
+        const [start,end]=range($("bulkStart").value,$("bulkEnd").value);
+        const days=new Set([...document.querySelectorAll("#bulkDays input:checked")].map(x=>Number(x.value)));
+        const minutes=t=>{const [h,m]=t.split(":").map(Number);return h*60+m;};
+        const from=minutes($("bulkFrom").value), to=minutes($("bulkTo").value), step=Number($("bulkStep").value);
+        if(!days.size||!Number.isFinite(from)||!Number.isFinite(to)||to<=from)throw Error("Choisissez des jours et des horaires valides.");
+        const entries=[]; const now=new Date();
+        for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+          if(!days.has(d.getDay()))continue;
+          for(let m=from;m+step<=to;m+=step){const t=new Date(d);t.setHours(Math.floor(m/60),m%60,0,0);if(t>now)entries.push({starts_at:t.toISOString()});}
+        }
+        if(!entries.length)throw Error("Aucun créneau futur pour cette sélection.");
+        if(!confirm("Créer jusqu’à "+entries.length+" créneaux ? Les créneaux existants seront conservés."))return;
+        for(let i=0;i<entries.length;i+=200)await query(db.from("ponto_slots").upsert(entries.slice(i,i+200),{onConflict:"starts_at",ignoreDuplicates:true}));
+        msg("Créneaux générés ; les doublons existants sont conservés.");await slots();
+      });});
+      const block=async enabled=>{
+        const [start,end]=range($("blockStart").value,$("blockEnd").value);
+        end.setDate(end.getDate()+1);
+        if(!confirm((enabled?"Réouvrir":"Bloquer")+" les créneaux de cette période ?"))return;
+        await query(db.from("ponto_slots").update({enabled}).gte("starts_at",start.toISOString()).lt("starts_at",end.toISOString()).gt("starts_at",new Date().toISOString()));
+        msg(enabled?"Période réouverte.":"Période bloquée.");await slots();
+      };
+      $("blockSlots").addEventListener("submit",e=>{e.preventDefault();busy(e.submitter,()=>block(false));});
+      $("unblockSlots").onclick=e=>{if($("blockSlots").reportValidity())busy(e.currentTarget,()=>block(true));};
       $("slotForm").addEventListener("submit",async e=>{
         e.preventDefault(); const b=e.submitter; if(b)b.disabled=true;
         try { const d=new Date($("slotDate").value); if(!Number.isFinite(d.getTime())||d<=new Date()) throw Error();

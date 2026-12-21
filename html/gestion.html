@@ -12,6 +12,22 @@
 <p id="gestionMessage" role="status" aria-live="polite">Vérification du compte…</p>
 <div id="gestionContent" hidden>
 <section class="gestion-panel"><div class="gestion-heading"><span class="gestion-number">01</span><div><h2>Disponibilités</h2><p>Ajoutez des créneaux futurs dans votre fuseau horaire. Un créneau correspond à une seule réservation.</p></div></div>
+<div class="gestion-availability">
+<h3>Gestion rapide</h3>
+<p>Créez plusieurs créneaux d’un coup ou bloquez une période sans supprimer les rendez-vous existants.</p>
+<form id="bulkSlots"><label for="bulkStart">À partir du</label><input id="bulkStart" type="date" required>
+<label for="bulkEnd">Jusqu’au (inclus)</label><input id="bulkEnd" type="date" required>
+<label for="bulkFrom">Heure de début</label><input id="bulkFrom" type="time" value="09:00" required>
+<label for="bulkTo">Heure de fin</label><input id="bulkTo" type="time" value="18:00" required>
+<label for="bulkStep">Durée entre deux créneaux</label><select id="bulkStep"><option value="30">30 minutes</option><option value="60" selected>1 heure</option><option value="90">1 h 30</option><option value="120">2 heures</option></select>
+<fieldset id="bulkDays"><legend>Jours disponibles</legend>
+<label><input type="checkbox" value="1" checked> Lun.</label><label><input type="checkbox" value="2" checked> Mar.</label><label><input type="checkbox" value="3" checked> Mer.</label><label><input type="checkbox" value="4" checked> Jeu.</label><label><input type="checkbox" value="5" checked> Ven.</label><label><input type="checkbox" value="6"> Sam.</label><label><input type="checkbox" value="0"> Dim.</label></fieldset>
+<div class="gestion-actions"><button class="button button-primary">Créer les créneaux</button><button type="button" class="button button-secondary" id="allDays">Tous les jours</button><button type="button" class="button button-secondary" id="sixMonths">Sur 6 mois</button></div>
+</form>
+<form id="blockSlots"><h3>Indisponibilité</h3><p>Bloque les créneaux existants sur la période choisie, sans annuler les réservations.</p>
+<label for="blockStart">Du</label><input id="blockStart" type="date" required><label for="blockEnd">Au (inclus)</label><input id="blockEnd" type="date" required>
+<div class="gestion-actions"><button class="button button-primary">Bloquer la période</button><button type="button" class="button button-secondary" id="unblockSlots">Réouvrir la période</button></div></form></div>
+<h3>Ajouter un seul créneau</h3>
 <form id="slotForm"><label for="slotDate">Date et heure</label><input id="slotDate" type="datetime-local" required><button class="button button-primary">Ajouter un créneau</button></form>
 <div id="slotList"></div></section>
 <section class="gestion-panel"><div class="gestion-heading"><span class="gestion-number">02</span><div><h2>Demandes de rendez-vous</h2><p>Les demandes restent en attente jusqu’à votre validation.</p></div></div><div id="bookingList"></div></section>
