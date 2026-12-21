@@ -8,7 +8,8 @@
   if (!form && !selector) return;
   let user, records = [], editing = null;
   const status = msg => { if ($("deviceStatus")) $("deviceStatus").textContent = msg; };
-  const label = r => [r.device, r.brand, r.model, r.system].filter(Boolean).join(" · ");
+  const details = r => [r.device, r.brand, r.model, r.system].filter(Boolean).join(" · ");
+  const label = r => r.nickname ? r.nickname + " — " + details(r) : details(r);
   async function load() {
     const {data, error} = await db.from("client_devices").select("*").eq("user_id", user.id).order("created_at", {ascending:false});
     if (error) throw error;
@@ -36,6 +37,7 @@
       edit.onclick = () => {
         editing = r.id;
         fields.forEach(k => { form.elements[k].value = r[k] || ""; });
+        form.elements.nickname.value = r.nickname || "";
         $("deviceFormTitle").textContent = "Modifier l’appareil";
         $("saveDevice").textContent = "Enregistrer les modifications";
         $("cancelEdit").hidden = false; form.scrollIntoView({block:"start"}); $("device").focus();
@@ -66,6 +68,7 @@
       e.preventDefault(); if (!user || !form.reportValidity()) return;
       $("saveDevice").disabled = true;
       const values = Object.fromEntries(fields.map(k => [k, form.elements[k].value.trim() || null]));
+      values.nickname = form.elements.nickname.value.trim() || null;
       try {
         const q = editing ? db.from("client_devices").update(values).eq("id", editing).eq("user_id", user.id) : db.from("client_devices").insert({...values, user_id:user.id});
         const {error} = await q; if (error) throw error;
