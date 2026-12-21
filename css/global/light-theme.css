@@ -1436,6 +1436,7 @@
     background: #eaf8fa;
     border-color: rgba(8, 141, 168, .20);
   
+}
   
   
   :root[data-theme="light"] .reviews-intro,
@@ -1474,7 +1475,6 @@
   :root[data-theme="light"] .review-dialog-input::placeholder { color:#91a0b3; }
   @media (max-width:520px) { .review-dialog { padding:22px; border-radius:18px; } .review-dialog-actions { flex-direction:column-reverse; } .review-dialog-actions .button { width:100%; } }
   @media (prefers-reduced-motion:reduce) { .review-dialog { animation:none; } }
-}
 
 /* ================================================================
    LIGHT THEME — FINAL PAGE OVERRIDES
@@ -1679,4 +1679,43 @@
 :root[data-theme="light"] .admin-welcome-label,
 :root[data-theme="light"] .admin-section-eyebrow {
   color: #1768d8 !important;
+}
+
+/* Light theme: form shells and interactive states */
+:root[data-theme="light"] .booking-shell,
+:root[data-theme="light"] .form-panel,
+:root[data-theme="light"] .offer-card {
+  background: linear-gradient(145deg, #fff, #f7faff);
+  color: #172b45;
+  border-color: rgba(32,63,105,.14);
+  box-shadow: 0 12px 32px rgba(26,54,91,.07);
+}
+:root[data-theme="light"] .offer-card:hover {
+  background: #f1f6ff;
+  border-color: rgba(23,104,216,.3);
+}
+:root[data-theme="light"] .offer-icon,
+:root[data-theme="light"] .location-pin {
+  color: #1768d8;
+  background: #edf4ff;
+}
+:root[data-theme="light"] .town-list span {
+  color: #405671;
+  background: #edf4ff;
+  border-color: rgba(32,63,105,.14);
+}
+:root[data-theme="light"] .form-error,
+:root[data-theme="light"] .review-form-message.is-error,
+:root[data-theme="light"] .form-message.is-error {
+  color: #a33d4b;
+  background: #fff0f1;
+  border-color: rgba(190,65,83,.24);
+}
+:root[data-theme="light"] .helper-panel ul,
+:root[data-theme="light"] .progress-percent,
+:root[data-theme="light"] .form-footnote {
+  color: #526780;
+}
+:root[data-theme="light"] .review-dialog-input::placeholder {
+  color: #63758c;
 }
