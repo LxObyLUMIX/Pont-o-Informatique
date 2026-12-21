@@ -1821,3 +1821,27 @@
   box-shadow: 0 0 0 38px rgba(23,104,216,.025),
               0 0 0 82px rgba(23,104,216,.018);
 }
+
+/* CTA pages : accueil, services, contact et réservation — thème clair */
+:root[data-theme="light"] .cta-panel {
+  background: linear-gradient(120deg, #f1f7ff 0%, #ffffff 78%);
+  border: 1px solid #cbdcf1;
+  color: #172b45;
+  isolation: isolate;
+}
+:root[data-theme="light"] .cta-panel .cta-content {
+  color: #172b45;
+}
+:root[data-theme="light"] .cta-panel .button-primary {
+  background: #1768d8;
+  color: #fff;
+  border-color: #1768d8;
+}
+:root[data-theme="light"] .cta-panel .button-primary:hover {
+  background: #1254b1;
+  border-color: #1254b1;
+}
+:root[data-theme="light"] .cta-panel .cta-orb {
+  background: transparent;
+  pointer-events: none;
+}
