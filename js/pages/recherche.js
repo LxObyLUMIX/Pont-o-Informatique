@@ -1,48 +1,79 @@
 "use strict";
+
 (() => {
+  // Index des pages publiques et des rubriques de services.
   const entries = [
-    ["Accueil", "index.html", "accueil informatique"],
-    ["Services", "services.html", "prestations dépannage installation optimisation réseaux web"],
-    ["Dépannage", "services.html#assistance", "assistance réparation ordinateur pc"],
-    ["Systèmes", "services.html#systemes", "installation windows linux"],
-    ["Optimisation", "services.html#optimisation", "performance ordinateur"],
-    ["Réseaux et périphériques", "services.html#reseaux", "wifi imprimante réseau"],
-    ["Création web", "services.html#web", "site internet"],
-    ["Contact", "contact.html", "question message email"],
-    ["Demander une intervention", "reservation.html", "réservation rendez-vous formulaire"],
-    ["Questions fréquentes", "faq.html", "faq aide suivi rendez-vous"],
-    ["Espace client", "espace-client.html", "compte suivi demandes connexion"],
-    ["Rendez-vous et prestations", "rendez-vous.html", "créneaux disponibilité réservation horaires"],
-    ["Connexion", "connexion.html", "compte client authentification"],
-    ["Gestion des rendez-vous", "gestion.html", "administration gestion créneaux prestations"]
+    ["Accueil", "index.html", "accueil informatique assistance prestations", "Découvrir Pont'o'Informatique."],
+    ["Services", "services.html", "prestations informatique dépannage installation", "Découvrir les prestations informatiques."],
+    ["Dépannage", "services.html#assistance", "assistance réparation ordinateur pc panne problème", "Assistance et dépannage informatique."],
+    ["Systèmes", "services.html#systemes", "installation windows linux système", "Installation et accompagnement des systèmes."],
+    ["Optimisation", "services.html#optimisation", "performance ordinateur lenteur accélérer", "Optimisation des performances."],
+    ["Données et sauvegardes", "services.html#donnees", "données sauvegarde récupération fichiers", "Gestion et sauvegarde des données."],
+    ["Réseaux et périphériques", "services.html#reseaux", "wifi réseau imprimante connexion périphérique", "Assistance réseau et périphériques."],
+    ["Création web", "services.html#web", "site internet création web", "Découvrir les prestations web."],
+    ["Avis", "avis.html", "témoignages clients avis", "Consulter les avis."],
+    ["Contact", "contact.html", "question message email formulaire coordonnées", "Contacter Pont'o'Informatique."],
+    ["Demander une intervention", "reservation.html", "réservation rendez-vous formulaire intervention", "Accéder au formulaire de demande."],
+    ["Questions fréquentes", "faq.html", "faq aide questions réponses", "Consulter les questions fréquentes."]
   ];
+
   const input = document.getElementById("siteSearch");
   const results = document.getElementById("siteSearchResults");
   const count = document.getElementById("siteSearchCount");
-  const normalize = s => s.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const clear = document.getElementById("clearSearch");
+  if (!input || !results || !count || !clear) return;
+
+  const normalize = value => value.toLocaleLowerCase("fr")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ").trim();
+
   function render() {
-    const words = normalize(input.value).trim().split(/\s+/).filter(Boolean);
-    const matches = entries.filter(([title, , keywords]) =>
-      words.every(word => normalize(title + " " + keywords).includes(word)));
+    const query = normalize(input.value);
+    const words = query.split(/\s+/).filter(Boolean);
+    const matches = entries.map((entry, index) => {
+      const [title, , keywords, description] = entry;
+      const name = normalize(title);
+      const searchable = normalize(title + " " + keywords + " " + description);
+      const matchesAll = words.every(word => searchable.includes(word));
+      const score = (name === query ? 100 : 0) +
+        (name.includes(query) ? 20 : 0) +
+        words.filter(word => name.includes(word)).length * 5;
+      return { entry, index, matchesAll, score };
+    }).filter(item => item.matchesAll)
+      .sort((a, b) => b.score - a.score || a.index - b.index);
+
     results.replaceChildren();
-    matches.forEach(([title, href]) => {
+    for (const { entry } of matches) {
+      const [title, href, , description] = entry;
       const item = document.createElement("li");
       item.className = "search-result";
       const link = document.createElement("a");
       link.href = href;
       link.textContent = title + " →";
-      const description = document.createElement("p");
-      description.textContent = keywords;
-      item.append(link, description);
-      results.appendChild(item);
-    });
-    count.textContent = matches.length ? matches.length + " résultat(s)" : "Aucun résultat. Essayez un autre mot.";
+      const detail = document.createElement("p");
+      detail.textContent = description;
+      item.append(link, detail);
+      results.append(item);
+    }
+    count.textContent = !query ? "Suggestions de pages et de services." :
+      matches.length ? matches.length + (matches.length === 1 ? " résultat." : " résultats.") :
+      "Aucun résultat. Essayez un autre mot-clé.";
+    clear.disabled = !input.value;
   }
-  document.getElementById("clearSearch").addEventListener("click", () => {
+
+  const initialQuery = new URLSearchParams(window.location.search).get("q");
+  if (initialQuery) input.value = initialQuery;
+  input.addEventListener("input", render);
+  clear.addEventListener("click", () => {
     input.value = "";
     render();
     input.focus();
   });
-  input.addEventListener("input", render);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      render();
+    }
+  });
   render();
 })();
