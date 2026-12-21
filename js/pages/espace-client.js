@@ -110,6 +110,9 @@
   function createRequestCard(request, index) {
     const card = document.createElement("article");
     card.className = "request-card";
+    card.dataset.status = request.status || "";
+    card.dataset.created = request.created_at || "";
+    card.dataset.search = [request.id, request.service, request.equipment].join(" ").toLowerCase();
     card.style.setProperty("--card-index", String(Math.min(index, 8)));
 
     const top = document.createElement("div");
