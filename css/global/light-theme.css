@@ -1719,3 +1719,67 @@
 :root[data-theme="light"] .review-dialog-input::placeholder {
   color: #63758c;
 }
+
+/* Shared mobile navigation dropdown: light surface and readable links */
+@media (max-width: 860px) {
+  :root[data-theme="light"] .site-nav {
+    background: #f8fbff;
+    border-bottom-color: rgba(32,63,105,.16);
+    box-shadow: 0 18px 30px rgba(26,54,91,.12);
+  }
+  :root[data-theme="light"] .site-nav > a:not(.mobile-nav-cta) {
+    border-bottom-color: rgba(32,63,105,.12);
+    color: #43536b;
+  }
+  :root[data-theme="light"] .site-nav > a:not(.mobile-nav-cta):hover,
+  :root[data-theme="light"] .site-nav > a[aria-current="page"] {
+    color: #155fc4;
+  }
+  :root[data-theme="light"] .mobile-nav-cta {
+    color: #155fc4;
+    background: #e8f1ff;
+    border-color: rgba(23,104,216,.25);
+  }
+}
+/* Admin, client and reviews: native selects, controls and status surfaces */
+:root[data-theme="light"] .admin-filter select,
+:root[data-theme="light"] .reviews-sort select {
+  color: #243b59;
+  background: #fff;
+  border-color: rgba(32,63,105,.20);
+  color-scheme: light;
+}
+:root[data-theme="light"] .admin-filter select option,
+:root[data-theme="light"] .admin-status-select option,
+:root[data-theme="light"] .reviews-sort select option {
+  color: #243b59;
+  background: #fff;
+}
+:root[data-theme="light"] .admin-empty-filter,
+:root[data-theme="light"] .admin-message {
+  color: #43536b;
+  background: #f3f7fd;
+  border-color: rgba(32,63,105,.14);
+}
+:root[data-theme="light"] .admin-table th {
+  color: #435b76;
+  background: #edf3fa;
+}
+:root[data-theme="light"] .profile-online-indicator {
+  border-color: #fff;
+}
+:root[data-theme="light"] .dashboard-help {
+  background: #f0f7ff;
+  border-color: rgba(23,104,216,.18);
+}
+:root[data-theme="light"] .reviews-tab:hover,
+:root[data-theme="light"] .reviews-tab.is-active,
+:root[data-theme="light"] .reviews-tab[aria-selected="true"] {
+  color: #155fc4;
+  background: #eaf3ff;
+  border-color: rgba(23,104,216,.25);
+}
+:root[data-theme="light"] .reviews-summary-divider,
+:root[data-theme="light"] .review-form-separator {
+  background: rgba(32,63,105,.15);
+}
