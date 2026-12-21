@@ -1905,3 +1905,89 @@
   border-color: #b8d3fa;
   color: #2164bc;
 }
+
+/* Administration : en-tête du centre de contrôle, thème clair uniquement */
+:root[data-theme="light"] .admin-header {
+  align-items: flex-end;
+  gap: 20px 28px;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  border: 1px solid #d5e2f2;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #ffffff 35%, #edf5ff 100%);
+  box-shadow: 0 8px 26px rgba(28,48,77,.07);
+}
+:root[data-theme="light"] .admin-heading {
+  min-width: 0;
+  flex: 1 1 300px;
+}
+:root[data-theme="light"] .admin-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #2164bc;
+}
+:root[data-theme="light"] .admin-heading .admin-live-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  background: #16835d;
+  box-shadow: none;
+}
+:root[data-theme="light"] .admin-heading h1 {
+  margin: 0 0 8px;
+  color: #17243a;
+  line-height: 1.15;
+}
+:root[data-theme="light"] .admin-heading .admin-title-dot {
+  display: inline;
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #1768d8;
+  -webkit-text-fill-color: #1768d8;
+}
+:root[data-theme="light"] .admin-heading .admin-title-dot::before,
+:root[data-theme="light"] .admin-heading .admin-title-dot::after {
+  content: none;
+}
+:root[data-theme="light"] .admin-heading .admin-subtitle {
+  margin: 0;
+  color: #43536b;
+  line-height: 1.5;
+}
+:root[data-theme="light"] .admin-header-actions {
+  gap: 10px;
+  align-items: center;
+}
+:root[data-theme="light"] .admin-access-label {
+  background: #e7f6ef;
+  color: #176647;
+  border-color: #b6dfcb;
+  margin: 0;
+}
+:root[data-theme="light"] .admin-access-dot {
+  flex: 0 0 7px;
+  background: #16835d;
+  box-shadow: none;
+}
+:root[data-theme="light"] .admin-header-actions .button {
+  background: #fff;
+  color: #245181;
+  border: 1px solid #b9cee8;
+}
+:root[data-theme="light"] .admin-header-actions .button:hover {
+  background: #e8f2ff;
+  border-color: #82ade8;
+}
+@media (max-width: 600px) {
+  :root[data-theme="light"] .admin-header { padding: 18px; }
+  :root[data-theme="light"] .admin-header-actions { width: 100%; }
+}
