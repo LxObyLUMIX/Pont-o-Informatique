@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche | Pont'o'Informatique</title>
+<meta name="description" content="Retrouvez les réponses aux questions fréquentes sur les interventions et services informatiques.">
+<script src="../js/shared/theme.js" defer></script><script src="../js/shared/site.js" defer></script>
+<link rel="stylesheet" href="../css/global/styles.css"><link rel="stylesheet" href="../css/pages/faq.css"><link rel="stylesheet" href="../css/global/light-theme.css">
+<script src="../js/pages/recherche.js" defer></script></head><body data-page="recherche">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <path d="M11 33V11h12a8 8 0 0 1 0 16H11"/>
+          <path d="M23 27h10"/>
+        </svg>
+      </span>
+
+      <span class="brand-copy">
+        <strong>Pont'o'Informatique</strong>
+        <small>Assistance & services numériques</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="navlinks" aria-label="Navigation principale" inert>
+      <a href="index.html" data-page="index">Accueil</a>
+      <a href="services.html" data-page="services">Services</a>
+      <a href="contact.html" data-page="contact">Contact</a>
+      <a class="mobile-nav-cta" href="reservation.html">
+        Demander une intervention <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <a class="button button-primary header-cta" href="reservation.html">
+      Demander une intervention <span aria-hidden="true">↗</span>
+    </a>
+
+  </div>
+</header>
+
+
+
+<main id="contenu" class="container faq-page">
+<p class="eyebrow">NAVIGATION</p><h1>Rechercher sur le site</h1>
+<p>Recherchez une page ou une prestation.</p>
+<label for="siteSearch">Votre recherche</label>
+<input id="siteSearch" type="search" placeholder="Ex. dépannage, réservation…" autocomplete="off">
+<p id="siteSearchCount" role="status" aria-live="polite"></p>
+<ul id="siteSearchResults"></ul>
+</main>
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="footer-main">
+
+      <div class="footer-identity">
+
+        <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44">
+              <path d="M11 33V11h12a8 8 0 0 1 0 16H11"/>
+              <path d="M23 27h10"/>
+            </svg>
+          </span>
+
+          <span class="brand-copy">
+            <strong>Pont'o'Informatique</strong>
+            <small>Assistance & services numériques</small>
+          </span>
+        </a>
+
+        <p>
+          Des solutions informatiques étudiées avec méthode,
+          clarté et attention.
+        </p>
+
+      </div>
+
+      <div class="footer-column">
+        <h2>Navigation</h2>
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="reservation.html">Demander une intervention</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Prestations</h2>
+        <a href="services.html#assistance">Dépannage</a>
+        <a href="services.html#systemes">Systèmes</a>
+        <a href="services.html#optimisation">Optimisation</a>
+        <a href="services.html#donnees">Données & sauvegardes</a>
+        <a href="services.html#reseaux">Réseaux & périphériques</a>
+        <a href="services.html#web">Création web</a>
+      </div>
+
+      <div class="footer-column footer-info">
+        <h2>Informations</h2>
+        <p>Pontault-Combault et communes voisines.</p>
+        <p>Zone d'intervention étudiée selon la demande et les modalités convenues.</p>
+        <a class="footer-text-link" href="contact.html">
+          Consulter les informations pratiques
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Pont'o'Informatique.</span>
+      <span>Les demandes sont étudiées selon leur faisabilité et les modalités convenues.</span>
+    </div>
+
+  </div>
+</footer>
+
+</body></html>

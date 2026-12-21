@@ -1,0 +1,13 @@
+/* FAQ : couleurs héritées du thème global */
+.faq-page { padding-top: 5rem; padding-bottom: 5rem; max-width: 850px; }
+.faq-page h1 { margin-bottom: 1rem; }
+.faq-page label { display: block; margin-top: 2rem; font-weight: 700; }
+.faq-page input { width: 100%; padding: .9rem 1rem; border: 1px solid #71829a; border-radius: 12px; background: #111b2d; color: #f4f7ff; font: inherit; }
+.faq-page input:focus-visible, .faq-item summary:focus-visible { outline: 3px solid #508bff; outline-offset: 3px; }
+#faqCount { margin: .75rem 0 1.5rem; }
+.faq-item { margin-bottom: .75rem; border: 1px solid #465773; border-radius: 14px; padding: 1rem 1.2rem; background: #141e30; color: #f4f7ff; }
+.faq-item summary { cursor: pointer; font-weight: 700; }
+.faq-item p { line-height: 1.6; margin-bottom: .25rem; }
+html[data-theme="light"] .faq-page input, html[data-theme="light"] .faq-item { background: #fff; color: #17243b; border-color: #b7c9e0; }
+.faq-item[hidden], #faqEmpty[hidden] { display: none; }
+@media (max-width: 600px) { .faq-page { padding-top: 2.5rem; padding-bottom: 3rem; } }
