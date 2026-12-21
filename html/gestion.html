@@ -4,7 +4,8 @@
 <link rel="stylesheet" href="../css/global/styles.css">
 <link rel="stylesheet" href="../css/pages/gestion.css">
 <link rel="stylesheet" href="../css/global/light-theme.css">
-<title>Gestion des rendez-vous et prestations</title></head>
+<title>Gestion des rendez-vous et prestations</title><style>.slot-disclosure{margin:1rem 0 0;border:1px solid var(--line);border-radius:14px;background:var(--field);padding:1rem}.slot-disclosure summary{cursor:pointer;font-weight:700;color:var(--accent);line-height:1.5}.slot-disclosure>p{color:var(--muted);font-size:.9rem}.slot-disclosure #slotList{max-height:24rem;overflow:auto;overscroll-behavior:contain}.slot-disclosure:not([open]) #slotList{display:none}</style>
+</head>
 <body data-management="admin">
 <main class="admin-dashboard gestion-page">
 <a class="gestion-back" href="administration.html">← Tableau de bord</a>
@@ -29,7 +30,7 @@
 <div class="gestion-actions"><button class="button button-primary">Bloquer la période</button><button type="button" class="button button-secondary" id="unblockSlots">Réouvrir la période</button></div></form></div>
 <h3>Ajouter un seul créneau</h3>
 <form id="slotForm"><label for="slotDate">Date et heure</label><input id="slotDate" type="datetime-local" required><button class="button button-primary">Ajouter un créneau</button></form>
-<div id="slotList"></div></section>
+<details class="slot-disclosure"><summary>Consulter et gérer les créneaux futurs</summary><p>Dépliez cette liste pour ouvrir ou fermer un créneau individuellement.</p><div id="slotList"></div></details></section>
 <section class="gestion-panel"><div class="gestion-heading"><span class="gestion-number">02</span><div><h2>Demandes de rendez-vous</h2><p>Les demandes restent en attente jusqu’à votre validation.</p></div></div><div id="bookingList"></div></section>
 <section class="gestion-panel"><div class="gestion-heading"><span class="gestion-number">03</span><div><h2>Catalogue des prestations</h2><p>Créez ou modifiez les prestations proposées sur le site.</p></div></div>
 <form id="serviceForm">
