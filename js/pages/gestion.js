@@ -6,12 +6,26 @@
   const msg = text => { $("gestionMessage").textContent = text; };
   const date = value => new Intl.DateTimeFormat("fr-FR", {dateStyle:"medium", timeStyle:"short"}).format(new Date(value));
   const labels = {pending:"En attente",accepted:"Confirmé",cancelled:"Annulé",completed:"Terminé"};
-  const fail = () => msg("Impossible de terminer cette action. Vérifiez la connexion et la configuration Supabase, puis réessayez.");
+  const fail = (error) => {
+    const code=error?.code;
+    const hints={
+      "42P01":"Une table de rendez-vous est absente dans Supabase.",
+      "42883":"Une fonction de rendez-vous est absente dans Supabase.",
+      "42501":"Accès refusé par Supabase : vérifiez les droits du compte administrateur.",
+      "23505":"Ce créneau existe déjà ou est déjà réservé.",
+      "PGRST202":"Une fonction de rendez-vous est introuvable dans Supabase.",
+      "PGRST205":"Une table de rendez-vous est introuvable dans Supabase.",
+      "PGRST204":"Une colonne attendue est absente dans Supabase."
+    };
+    msg(hints[code] ? hints[code]+(code==="23505"?"":" Vérifiez la migration docs/supabase-appointments.sql.") :
+      "Impossible de terminer cette action. "+(code?"Code : "+code+". ":"")+"Vérifiez votre connexion et la configuration Supabase.");
+    if(error) console.error("Gestion des rendez-vous :",error);
+  };
   const node = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
   const row = (parent, text) => { const el = document.createElement("div"); el.className = "gestion-row"; el.append(node("span",text)); parent.append(el); return el; };
   const button = (parent, text, action) => {
     const b = node("button",text); b.type="button"; b.className="button button-secondary";
-    b.addEventListener("click", async () => { b.disabled=true; try { await action(); } catch (_) { fail(); } finally { b.disabled=false; } });
+    b.addEventListener("click", async () => { b.disabled=true; try { await action(); } catch (error) { fail(error); } finally { b.disabled=false; } });
     parent.append(b);
   };
   async function query(promise) { const {data,error} = await promise; if(error) throw error; return data; }
@@ -76,7 +90,7 @@
       $("allDays").onclick=()=>document.querySelectorAll("#bulkDays input").forEach(x=>x.checked=true);
       $("sixMonths").onclick=()=>{ const d=new Date($("bulkStart").value+"T12:00:00"); if(!Number.isFinite(d.getTime()))return; d.setMonth(d.getMonth()+6); $("bulkEnd").value=localDay(d); };
       const range=(a,b)=>{ const start=new Date(a+"T00:00:00"), end=new Date(b+"T00:00:00"); if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<start||end-start>367*86400000)throw Error("Choisissez une période valide de 12 mois maximum."); return [start,end]; };
-      const busy=async (button, action)=>{button.disabled=true;try{await action();}catch(e){msg(e.message||"Une erreur est survenue.");}finally{button.disabled=false;}};
+      const busy=async (button, action)=>{button.disabled=true;try{await action();}catch(e){if(e.code)fail(e);else msg(e.message||"Une erreur est survenue.");}finally{button.disabled=false;}};
       $("bulkSlots").addEventListener("submit",e=>{e.preventDefault();busy(e.submitter,async()=>{
         const [start,end]=range($("bulkStart").value,$("bulkEnd").value);
         const days=new Set([...document.querySelectorAll("#bulkDays input:checked")].map(x=>Number(x.value)));
@@ -106,7 +120,7 @@
         e.preventDefault(); const b=e.submitter; if(b)b.disabled=true;
         try { const d=new Date($("slotDate").value); if(!Number.isFinite(d.getTime())||d<=new Date()) throw Error();
           await query(db.from("ponto_slots").insert({starts_at:d.toISOString()})); $("slotForm").reset();msg("Créneau ajouté.");await slots();
-        } catch(_){fail();} finally{if(b)b.disabled=false;}
+        } catch(error){fail(error);} finally{if(b)b.disabled=false;}
       });
       $("resetService").addEventListener("click",()=>{$("serviceForm").reset();$("serviceId").value="";});
       $("serviceForm").addEventListener("submit",async e=>{
@@ -115,14 +129,14 @@
           if(!value.title||!value.description) throw Error();
           await query(id?db.from("ponto_services").update(value).eq("id",id):db.from("ponto_services").insert(value));
           $("serviceForm").reset();$("serviceId").value="";msg("Prestation enregistrée.");await services();
-        }catch(_){fail();}finally{if(b)b.disabled=false;}
+        }catch(error){fail(error);}finally{if(b)b.disabled=false;}
       });
     } else {
       $("bookingForm").addEventListener("submit",async e=>{
         e.preventDefault(); if(!user){msg("Connectez-vous avant de demander un rendez-vous.");return;}
         const b=e.submitter;if(b)b.disabled=true;
         try{await query(db.rpc("ponto_book_slot",{p_slot:$("slotSelect").value}));msg("Demande envoyée, en attente de confirmation.");await slots();await bookings(user);}
-        catch(_){fail();try{await slots();}catch(_){}}
+        catch(error){fail(error);try{await slots();}catch(_){}}
         finally{if(b)b.disabled=false;}
       });
     }
