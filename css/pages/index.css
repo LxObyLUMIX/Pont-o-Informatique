@@ -697,3 +697,51 @@
       transition: none !important;
 }
 }
+
+
+/* Étapes du parcours : cartes en thème clair uniquement */
+:root[data-theme="light"] .steps-grid {
+  gap: 18px;
+  align-items: stretch;
+}
+:root[data-theme="light"] .steps-grid .step-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #d5e2f2;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #ffffff 40%, #f0f6ff 100%);
+  box-shadow: 0 6px 20px rgba(28,48,77,.06);
+  color: #17243a;
+}
+:root[data-theme="light"] .steps-grid .step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid #c4dafa;
+  border-radius: 10px;
+  background: #e7f1ff;
+  color: #155fc4;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+:root[data-theme="light"] .steps-grid .step-rule {
+  height: 2px;
+  margin: 16px 0;
+  background: linear-gradient(90deg, #82ade8, #e1ebf8);
+}
+:root[data-theme="light"] .steps-grid .step-card h3 {
+  color: #17243a;
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+:root[data-theme="light"] .steps-grid .step-card p {
+  color: #43536b;
+  line-height: 1.65;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  :root[data-theme="light"] .steps-grid .step-card { padding: 18px; }
+}
