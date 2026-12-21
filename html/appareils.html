@@ -1,0 +1,40 @@
+ <!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <title>Mes appareils — Pont'o'Informatique</title>
+  <meta name="description" content="Retrouvez vos demandes d'intervention informatique.">
+  <script src="../js/shared/theme.js" defer></script>
+
+  <link rel="stylesheet" href="../css/global/styles.css">
+<link rel="stylesheet" href="../css/pages/espace-client.css">
+  <link rel="stylesheet" href="../css/global/light-theme.css">
+<link rel="stylesheet" href="../css/pages/reservation.css">
+<link rel="stylesheet" href="../css/pages/appareils.css">
+</head>
+
+<body data-page="client-dashboard">
+<main class="dashboard">
+<nav class="dashboard-topbar"><a class="dashboard-brand" href="espace-client.html"><span class="dashboard-brand-mark">P</span><strong>PONT'O'INFORMATIQUE</strong></a><a class="dashboard-back-link" href="espace-client.html">← Espace client</a></nav>
+<section class="dashboard-hero"><div><p class="eyebrow">ESPACE CLIENT</p><h1>Mes appareils</h1><p>Ajoutez et gérez les équipements utilisés pour vos demandes.</p></div></section>
+<section class="requests-section">
+<h2 id="deviceFormTitle">Ajouter un appareil</h2>
+<form id="deviceForm">
+<div class="form-grid">
+<div class="form-field"><label for="device">Type d’équipement *</label><select id="device" name="device" required><option value="">Sélectionnez un équipement</option><option>Ordinateur fixe</option><option>Ordinateur portable</option><option>PC gaming</option><option>Mac</option><option>Imprimante</option><option>Routeur / Box Internet</option><option>Autre équipement</option></select></div>
+<div class="form-field"><label for="system">Système d’exploitation (facultatif)</label><select id="system" name="system"><option value="">Je ne sais pas / Non applicable</option><option>Windows 11</option><option>Windows 10</option><option>Windows 8 / 8.1</option><option>Linux</option><option>macOS</option><option>Autre</option></select></div>
+<div class="form-field"><label for="brand">Marque (facultatif)</label><input id="brand" name="brand" maxlength="100" placeholder="Ex. : Lenovo, HP, Asus…"></div>
+<div class="form-field"><label for="model">Modèle (facultatif)</label><input id="model" name="model" maxlength="150" placeholder="Référence si connue"></div>
+</div>
+<p><button class="button button-primary" type="submit" id="saveDevice">Enregistrer</button> <button class="button button-secondary" type="button" id="cancelEdit" hidden>Annuler</button></p>
+</form>
+<p id="deviceStatus" role="status" aria-live="polite"></p>
+<h2>Appareils enregistrés</h2><div id="deviceList" class="device-list"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/shared/supabase-config.js"></script>
+<script src="../js/pages/appareils.js"></script>
+</body></html>

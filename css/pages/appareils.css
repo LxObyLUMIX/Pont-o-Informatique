@@ -1,0 +1,6 @@
+ .device-list { display:grid; gap:1rem; margin-top:1rem; }
+.device-card { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:1rem; border:1px solid var(--border, #53677d); border-radius:1rem; }
+.device-card strong { flex:1 1 14rem; overflow-wrap:anywhere; }
+#deviceForm { margin:1rem 0 2rem; }
+#deviceStatus { min-height:1.5em; }
+#savedDeviceWrap[hidden], #cancelEdit[hidden] { display:none !important; }
