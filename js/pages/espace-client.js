@@ -120,7 +120,7 @@
 
     const reference = document.createElement("span");
     reference.className = "request-reference";
-    reference.textContent = `DEMANDE N° ${String(index + 1).padStart(2, "0")}`;
+    reference.textContent = `DEMANDE N° ${String(request.id).toUpperCase()}`;
 
     const title = document.createElement("h3");
     title.textContent = request.service || "Demande d'intervention";

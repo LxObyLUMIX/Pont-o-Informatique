@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../js/shared/theme.js" defer></script><link rel="stylesheet" href="../css/global/styles.css"><link rel="stylesheet" href="../css/pages/gestion.css"><link rel="stylesheet" href="../css/global/light-theme.css"><title>Gestion des rendez-vous et prestations</title></head><body data-management="admin"><main class="admin-dashboard gestion-page">
+<a href="administration.html">← Tableau de bord</a>
+<p class="eyebrow">ADMINISTRATION</p><h1>Rendez-vous et prestations</h1>
+<p id="gestionMessage" role="status" aria-live="polite">Vérification du compte…</p>
+<div id="gestionContent" hidden>
+<section class="gestion-panel"><h2>Disponibilités</h2><p>Ajoutez des créneaux futurs dans votre fuseau horaire. Un créneau correspond à une seule réservation.</p>
+<form id="slotForm"><label for="slotDate">Date et heure</label><input id="slotDate" type="datetime-local" required><button class="button button-primary">Ajouter un créneau</button></form>
+<div id="slotList"></div></section>
+<section class="gestion-panel"><h2>Demandes de rendez-vous</h2><p>Les demandes restent en attente jusqu’à votre validation.</p><div id="bookingList"></div></section>
+<section class="gestion-panel"><h2>Catalogue des prestations</h2><form id="serviceForm">
+<input type="hidden" id="serviceId"><label for="serviceTitle">Nom</label><input id="serviceTitle" maxlength="120" required>
+<label for="serviceDescription">Description</label><textarea id="serviceDescription" maxlength="2000" required></textarea>
+<label for="servicePrice">Tarif indicatif (facultatif)</label><input id="servicePrice" maxlength="100">
+<label><input id="serviceActive" type="checkbox" checked> Visible sur le site</label>
+<button class="button button-primary">Enregistrer</button><button type="button" class="button button-secondary" id="resetService">Nouvelle prestation</button></form><div id="serviceList"></div></section>
+</div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/shared/supabase-config.js"></script><script src="../js/pages/gestion.js"></script></body></html>

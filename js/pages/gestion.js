@@ -1,0 +1,100 @@
+"use strict";
+(() => {
+  const db = window.pontoSupabase;
+  const $ = id => document.getElementById(id);
+  const admin = document.body.dataset.management === "admin";
+  const msg = text => { $("gestionMessage").textContent = text; };
+  const date = value => new Intl.DateTimeFormat("fr-FR", {dateStyle:"medium", timeStyle:"short"}).format(new Date(value));
+  const labels = {pending:"En attente",accepted:"Confirmé",cancelled:"Annulé",completed:"Terminé"};
+  const fail = () => msg("Impossible de terminer cette action. Vérifiez la connexion et la configuration Supabase, puis réessayez.");
+  const node = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
+  const row = (parent, text) => { const el = document.createElement("div"); el.className = "gestion-row"; el.append(node("span",text)); parent.append(el); return el; };
+  const button = (parent, text, action) => {
+    const b = node("button",text); b.type="button"; b.className="button button-secondary";
+    b.addEventListener("click", async () => { b.disabled=true; try { await action(); } catch (_) { fail(); } finally { b.disabled=false; } });
+    parent.append(b);
+  };
+  async function query(promise) { const {data,error} = await promise; if(error) throw error; return data; }
+  async function services() {
+    const list=$("serviceList"); list.replaceChildren();
+    const data=await query(db.from("ponto_services").select("*").order("title"));
+    if (!data.length) list.append(node("p","Aucune prestation disponible pour le moment."));
+    data.forEach(s => {
+      const r=row(list,s.title+" — "+s.description+(s.price?" · "+s.price:"")+(admin&&!s.active?" (masquée)":""));
+      if(admin) button(r,"Modifier",() => {
+        $("serviceId").value=s.id; $("serviceTitle").value=s.title; $("serviceDescription").value=s.description;
+        $("servicePrice").value=s.price; $("serviceActive").checked=s.active; $("serviceTitle").focus();
+      });
+    });
+  }
+  async function bookings(user) {
+    const list=$("bookingList"); list.replaceChildren();
+    if(!user) { list.append(node("p","Connectez-vous pour retrouver vos rendez-vous.")); return; }
+    let q=db.from("ponto_bookings").select("id,user_id,status,created_at,ponto_slots(starts_at)").order("created_at",{ascending:false});
+    if(!admin) q=q.eq("user_id",user.id);
+    const data=await query(q);
+    if(!data.length) list.append(node("p","Aucun rendez-vous pour le moment."));
+    data.forEach(b => {
+      const r=row(list,(b.ponto_slots?date(b.ponto_slots.starts_at):"Créneau")+" · "+(labels[b.status]||b.status)+" · "+b.id.slice(0,8)+(admin?" · Compte "+b.user_id:""));
+      if(admin) {
+        const select=document.createElement("select"); select.setAttribute("aria-label","Statut du rendez-vous "+b.id);
+        Object.entries(labels).forEach(([v,l])=>{const o=node("option",l);o.value=v;o.selected=v===b.status;select.append(o);});
+        select.addEventListener("change",async()=>{select.disabled=true;try{await query(db.from("ponto_bookings").update({status:select.value}).eq("id",b.id));msg("Statut mis à jour.");await bookings(user);}catch(_){select.value=b.status;fail();}finally{select.disabled=false;}});
+        r.append(select);
+      }
+    });
+  }
+  async function slots() {
+    if(admin) {
+      const list=$("slotList"); list.replaceChildren();
+      const data=await query(db.from("ponto_slots").select("*").gte("starts_at",new Date().toISOString()).order("starts_at"));
+      if(!data.length) list.append(node("p","Aucun créneau futur."));
+      data.forEach(s=>{
+        const r=row(list,date(s.starts_at)+(s.enabled?" · Ouvert":" · Fermé"));
+        button(r,s.enabled?"Fermer":"Ouvrir",async()=>{await query(db.from("ponto_slots").update({enabled:!s.enabled}).eq("id",s.id));await slots();});
+      });
+    } else {
+      const select=$("slotSelect"); select.replaceChildren();
+      const data=await query(db.rpc("ponto_available_slots"));
+      const placeholder=node("option",data.length?"Choisir un créneau":"Aucun créneau disponible");placeholder.value="";select.append(placeholder);
+      data.forEach(s=>{const o=node("option",date(s.starts_at));o.value=s.id;select.append(o);});
+    }
+  }
+  async function init() {
+    if(!db) { fail(); return; }
+    const {data,error}=await db.auth.getUser();
+    const user=error?null:data.user;
+    if(admin) {
+      if(!user) { msg("Connectez-vous à un compte administrateur."); return; }
+      const profile=await query(db.from("profiles").select("role").eq("id",user.id).single());
+      if(profile?.role!=="admin") { msg("Accès réservé à l’administration."); return; }
+      $("gestionContent").hidden=false;
+      $("slotForm").addEventListener("submit",async e=>{
+        e.preventDefault(); const b=e.submitter; if(b)b.disabled=true;
+        try { const d=new Date($("slotDate").value); if(!Number.isFinite(d.getTime())||d<=new Date()) throw Error();
+          await query(db.from("ponto_slots").insert({starts_at:d.toISOString()})); $("slotForm").reset();msg("Créneau ajouté.");await slots();
+        } catch(_){fail();} finally{if(b)b.disabled=false;}
+      });
+      $("resetService").addEventListener("click",()=>{$("serviceForm").reset();$("serviceId").value="";});
+      $("serviceForm").addEventListener("submit",async e=>{
+        e.preventDefault();const b=e.submitter;if(b)b.disabled=true;
+        try{const id=$("serviceId").value;const value={title:$("serviceTitle").value.trim(),description:$("serviceDescription").value.trim(),price:$("servicePrice").value.trim(),active:$("serviceActive").checked};
+          if(!value.title||!value.description) throw Error();
+          await query(id?db.from("ponto_services").update(value).eq("id",id):db.from("ponto_services").insert(value));
+          $("serviceForm").reset();$("serviceId").value="";msg("Prestation enregistrée.");await services();
+        }catch(_){fail();}finally{if(b)b.disabled=false;}
+      });
+    } else {
+      $("bookingForm").addEventListener("submit",async e=>{
+        e.preventDefault(); if(!user){msg("Connectez-vous avant de demander un rendez-vous.");return;}
+        const b=e.submitter;if(b)b.disabled=true;
+        try{await query(db.rpc("ponto_book_slot",{p_slot:$("slotSelect").value}));msg("Demande envoyée, en attente de confirmation.");await slots();await bookings(user);}
+        catch(_){fail();try{await slots();}catch(_){}}
+        finally{if(b)b.disabled=false;}
+      });
+    }
+    await Promise.all([services(),slots(),bookings(user)]);
+    if(admin)msg("Gestion prête.");
+  }
+  init().catch(fail);
+})();

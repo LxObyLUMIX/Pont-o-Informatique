@@ -1,0 +1,16 @@
+/* Shared layout for appointment and service management */
+.gestion-page { padding-top: 3rem; padding-bottom: 4rem; }
+.gestion-page h1 { font-family: var(--font-display); margin: .5rem 0 1rem; }
+.gestion-panel { border: 1px solid var(--border, #465773); border-radius: 18px; padding: 1.5rem; margin: 1.5rem 0; background: #141e30; color: #f4f7ff; }
+.gestion-panel h2 { margin: 0 0 .75rem; }
+.gestion-panel form { display: grid; gap: .7rem; margin: 1rem 0; }
+.gestion-panel label { font-weight: 600; }
+.gestion-panel input:not([type=checkbox]):not([type=hidden]), .gestion-panel select, .gestion-panel textarea { width: 100%; padding: .8rem; border: 1px solid #71829a; border-radius: 10px; background: #101a2b; color: #f4f7ff; font: inherit; }
+.gestion-panel button { justify-self: start; }
+.gestion-row { border-top: 1px solid #71829a; padding: .8rem 0; display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+.gestion-row span { flex: 1 1 200px; overflow-wrap: anywhere; }
+html[data-theme=light] .gestion-panel { background: #fff; color: #17243b; border-color: #b7c9e0; }
+html[data-theme=light] .gestion-panel input:not([type=checkbox]):not([type=hidden]), html[data-theme=light] .gestion-panel select, html[data-theme=light] .gestion-panel textarea { background: #f5f8ff; color: #17243b; border-color: #8297b6; }
+.gestion-page :focus-visible { outline: 3px solid #508bff; outline-offset: 3px; }
+.gestion-page [hidden] { display: none !important; }
+@media(max-width:600px) { .gestion-page { padding-top: 2rem; } .gestion-panel { padding: 1rem; } }

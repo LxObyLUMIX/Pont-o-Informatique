@@ -1,0 +1,113 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../js/shared/theme.js" defer></script><link rel="stylesheet" href="../css/global/styles.css"><link rel="stylesheet" href="../css/pages/gestion.css"><link rel="stylesheet" href="../css/global/light-theme.css"><title>Rendez-vous et prestations | Pont'o'Informatique</title></head><body data-management="client"><a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header">
+  <div class="container header-inner">
+
+    <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <path d="M11 33V11h12a8 8 0 0 1 0 16H11"/>
+          <path d="M23 27h10"/>
+        </svg>
+      </span>
+
+      <span class="brand-copy">
+        <strong>Pont'o'Informatique</strong>
+        <small>Assistance & services numériques</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="navlinks" aria-label="Navigation principale" inert>
+      <a href="index.html" data-page="index">Accueil</a>
+      <a href="services.html" data-page="services">Services</a>
+      <a href="contact.html" data-page="contact">Contact</a>
+      <a class="mobile-nav-cta" href="reservation.html">
+        Demander une intervention <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <a class="button button-primary header-cta" href="reservation.html">
+      Demander une intervention <span aria-hidden="true">↗</span>
+    </a>
+
+  </div>
+</header>
+
+
+
+<main id="contenu" class="container gestion-page"><p class="eyebrow">VOTRE INTERVENTION</p><h1>Rendez-vous et prestations</h1>
+<p>Consultez les prestations et demandez un créneau disponible. La confirmation dépend de notre validation.</p>
+<section class="gestion-panel"><h2>Prestations</h2><div id="serviceList" role="status">Chargement…</div></section>
+<section class="gestion-panel"><h2>Demander un rendez-vous</h2><p>Connectez-vous pour réserver un créneau. Les horaires sont affichés dans votre fuseau horaire.</p>
+<form id="bookingForm"><label for="slotSelect">Créneau disponible</label><select id="slotSelect" required><option value="">Chargement…</option></select><button class="button button-primary">Envoyer la demande</button></form>
+<p id="gestionMessage" role="status" aria-live="polite"></p><a href="connexion.html">Se connecter</a></section>
+<section class="gestion-panel"><h2>Mes rendez-vous</h2><div id="bookingList"></div><p><a href="espace-client.html">Mon espace client</a></p></section>
+</main><footer class="site-footer">
+  <div class="container">
+
+    <div class="footer-main">
+
+      <div class="footer-identity">
+
+        <a class="brand" href="index.html" aria-label="Pont'o'Informatique — Accueil">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44">
+              <path d="M11 33V11h12a8 8 0 0 1 0 16H11"/>
+              <path d="M23 27h10"/>
+            </svg>
+          </span>
+
+          <span class="brand-copy">
+            <strong>Pont'o'Informatique</strong>
+            <small>Assistance & services numériques</small>
+          </span>
+        </a>
+
+        <p>
+          Des solutions informatiques étudiées avec méthode,
+          clarté et attention.
+        </p>
+
+      </div>
+
+      <div class="footer-column">
+        <h2>Navigation</h2>
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="reservation.html">Demander une intervention</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Prestations</h2>
+        <a href="services.html#assistance">Dépannage</a>
+        <a href="services.html#systemes">Systèmes</a>
+        <a href="services.html#optimisation">Optimisation</a>
+        <a href="services.html#donnees">Données & sauvegardes</a>
+        <a href="services.html#reseaux">Réseaux & périphériques</a>
+        <a href="services.html#web">Création web</a>
+      </div>
+
+      <div class="footer-column footer-info">
+        <h2>Informations</h2>
+        <p>Pontault-Combault et communes voisines.</p>
+        <p>Zone d'intervention étudiée selon la demande et les modalités convenues.</p>
+        <a class="footer-text-link" href="contact.html">
+          Consulter les informations pratiques
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Pont'o'Informatique.</span>
+      <span>Les demandes sont étudiées selon leur faisabilité et les modalités convenues.</span>
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/shared/supabase-config.js"></script><script src="../js/pages/gestion.js"></script></body></html>
