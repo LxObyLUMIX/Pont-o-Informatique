@@ -70,7 +70,13 @@
         const q = editing ? db.from("client_devices").update(values).eq("id", editing).eq("user_id", user.id) : db.from("client_devices").insert({...values, user_id:user.id});
         const {error} = await q; if (error) throw error;
         reset(); await load(); status("Appareil enregistré.");
-      } catch (_) { status("Impossible d’enregistrer cet appareil. Vérifiez la configuration Supabase."); }
+      } catch (err) {
+        console.error("Enregistrement appareil :", err);
+        if (err?.code === "PGRST205" || err?.code === "42P01") status("La table des appareils est absente. Exécutez le script SQL supabase-client-devices.sql dans Supabase.");
+        else if (err?.code === "42501") status("Accès refusé : vérifiez les autorisations de la table des appareils et votre connexion.");
+        else if (err?.message === "Failed to fetch") status("Connexion à Supabase impossible. Vérifiez votre connexion Internet et réessayez.");
+        else status("Enregistrement impossible : " + (err?.message || "erreur inconnue") + ". Réessayez ou contactez-nous.");
+      }
       finally { $("saveDevice").disabled = false; }
     });
   }
