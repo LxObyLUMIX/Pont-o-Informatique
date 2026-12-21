@@ -1674,3 +1674,9 @@
   outline-color: #1768d8;
 }
 
+
+/* Contrast correction for the one page-level !important eyebrow rule. */
+:root[data-theme="light"] .admin-welcome-label,
+:root[data-theme="light"] .admin-section-eyebrow {
+  color: #1768d8 !important;
+}
