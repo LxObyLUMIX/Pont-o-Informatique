@@ -1889,3 +1889,19 @@
 :root[data-theme="light"] .reviews-empty > span { color: #1768d8; }
 :root[data-theme="light"] .reviews-empty h3 { color: #172b45; }
 :root[data-theme="light"] .reviews-empty p { color: #43536b; }
+
+/* Administration : carte de bienvenue en thème clair */
+:root[data-theme="light"] .admin-welcome {
+  background: radial-gradient(circle at 85% 20%, rgba(57,136,255,.12), transparent 35%), linear-gradient(120deg, #ffffff, #edf4ff);
+  border: 1px solid #cbdcf5;
+  box-shadow: 0 12px 32px rgba(28,48,77,.08);
+  color: #17243a;
+}
+:root[data-theme="light"] .admin-welcome h2 { color: #17243a; }
+:root[data-theme="light"] .admin-welcome p { color: #43536b; }
+:root[data-theme="light"] .admin-welcome-label { color: #2164bc !important; }
+:root[data-theme="light"] .admin-welcome-icon {
+  background: #e0edff;
+  border-color: #b8d3fa;
+  color: #2164bc;
+}
