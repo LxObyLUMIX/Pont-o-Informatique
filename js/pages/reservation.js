@@ -148,6 +148,7 @@ async function saveRequestForConnectedClient(form, getValue) {
 
     const request = {
       user_id: user.id,
+      slot_id: form.elements.namedItem("available_slot")?.selectedOptions?.[0]?.dataset.slotId || null,
       contact_name: getValue("fullname"),
       contact_email: getValue("email"),
       contact_phone: getValue("phone") || null,
@@ -688,7 +689,11 @@ function setupBookingWizard() {
     const renderHours = () => {
       const matches = slots.filter(s => localDay(new Date(s.starts_at)) === dateField.value);
       slot.replaceChildren(option("", "Sélectionner une heure"));
-      matches.forEach(s => slot.append(option(new Date(s.starts_at).toISOString(), timeLabel(new Date(s.starts_at)))));
+      matches.forEach(s => {
+        const item = option(new Date(s.starts_at).toISOString(), timeLabel(new Date(s.starts_at)));
+        item.dataset.slotId = s.id;
+        slot.append(item);
+      });
       slot.disabled = !dateField.value || !matches.length;
       help.textContent = dateField.value ? "Choisissez une heure disponible pour cette date. Votre demande reste à confirmer." : "Sélectionnez d’abord une date disponible.";
     };
