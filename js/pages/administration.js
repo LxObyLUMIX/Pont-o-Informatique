@@ -116,7 +116,9 @@
         console.error("Erreur de mise à jour :", error);
         select.value = previousStatus;
         select.className = "admin-status-select status-" + previousStatus;
-        alert("Impossible de modifier le statut. Réessayez.");
+        alert(error.code === "23505" || /créneau/i.test(error.message || "")
+          ? "Ce créneau est déjà réservé ou indisponible. Actualisez les demandes et choisissez un autre créneau."
+          : "Impossible de modifier le statut. Réessayez.");
         select.disabled = false;
         return;
       }
