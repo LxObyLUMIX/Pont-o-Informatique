@@ -43,7 +43,7 @@ revoke all on function public.ponto_available_slots() from public;
 grant execute on function public.ponto_available_slots() to anon, authenticated;
 -- Also prevent the older booking RPC from taking a slot held by a request.
 create or replace function public.ponto_validate_booking_slot() returns trigger
-language plpgsql set search_path = '' as $
+language plpgsql set search_path = '' as $$
 begin
   if new.status <> 'cancelled' then
     perform 1 from public.ponto_slots where id = new.slot_id and enabled and starts_at > now() for update;
@@ -53,7 +53,7 @@ begin
     end if;
   end if;
   return new;
-end $;
+end $$;
 drop trigger if exists ponto_validate_booking_slot on public.ponto_bookings;
 create trigger ponto_validate_booking_slot before insert or update on public.ponto_bookings
 for each row execute function public.ponto_validate_booking_slot();
