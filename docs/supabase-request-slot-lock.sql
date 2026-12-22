@@ -41,4 +41,20 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.ponto_available_slots() from public;
 grant execute on function public.ponto_available_slots() to anon, authenticated;
+-- Also prevent the older booking RPC from taking a slot held by a request.
+create or replace function public.ponto_validate_booking_slot() returns trigger
+language plpgsql set search_path = '' as $
+begin
+  if new.status <> 'cancelled' then
+    perform 1 from public.ponto_slots where id = new.slot_id and enabled and starts_at > now() for update;
+    if not found then raise exception 'Créneau indisponible'; end if;
+    if exists (select 1 from public.requests where slot_id = new.slot_id and status in ('accepted','completed')) then
+      raise exception 'Créneau déjà réservé';
+    end if;
+  end if;
+  return new;
+end $;
+drop trigger if exists ponto_validate_booking_slot on public.ponto_bookings;
+create trigger ponto_validate_booking_slot before insert or update on public.ponto_bookings
+for each row execute function public.ponto_validate_booking_slot();
 commit;
